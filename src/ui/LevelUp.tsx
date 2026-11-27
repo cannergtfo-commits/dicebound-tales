@@ -1,3 +1,4 @@
+import { ASI_LEVELS } from '../engine/srd';
 import { useState } from 'react';
 import type { GameApi } from './App';
 import type { Ability } from '../engine/types';
@@ -13,7 +14,7 @@ export function LevelUp({ api, onDone }: { api: GameApi; onDone: () => void }) {
   const s = api.s; const h = s.hero;
   const lvl = h.level + 1;
   const c = CLASSES[h.cls];
-  const asiLevel = lvl === 4;
+  const asiLevel = ASI_LEVELS.includes(lvl);
   const [asi, setAsi] = useState<Ability[]>([]);
   const [result, setResult] = useState<LevelUpResult | null>(null);
   const [rolling, setRolling] = useState(false);

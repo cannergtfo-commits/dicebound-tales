@@ -1,13 +1,25 @@
 import { readdirSync } from 'node:fs';
-import { ADVENTURES } from '../src/stories';
+import { ADVENTURES, MISSIONS } from '../src/stories';
 import { simulate, staticCheck } from './storycheck';
 
 const art = new Set(readdirSync(new URL('../public/art', import.meta.url)).map((f) => f.replace(/\.webp$/, '')));
 let fail = false;
 const runs = Number(process.env.RUNS ?? 2000);
-for (const a of ADVENTURES) {
+const missionStats: string[] = [];
+for (const a of [...ADVENTURES, ...MISSIONS]) {
   const st = staticCheck(a, art);
-  const sim = simulate(a, runs);
+  const isMission = a.kind === 'mission';
+  const sim = simulate(a, isMission ? Math.max(200, Math.floor(runs / 5)) : runs);
+  if (isMission) {
+    const f = Object.values(sim.fights)[0];
+    const missedM = st.endings.filter((e) => !sim.endingsHit[e]);
+    const unv = a.nodes.map((n) => n.id).filter((id) => !sim.nodesHit.has(id));
+    const tot = f ? f.win + f.lose + f.fled : 0;
+    missionStats.push(`  ${a.id.padEnd(16)} Lv ${a.mission!.minLevel}-${a.mission!.maxLevel}  static ${st.errors.length ? 'X' : 'ok'}  endings ${st.endings.length - missedM.length}/${st.endings.length}  nodes ${sim.nodesHit.size}/${st.nodes}  fight win ${tot ? Math.round((f!.win / tot) * 100) : 0}%`);
+    st.errors.forEach((e) => missionStats.push('    X ' + e));
+    if (st.errors.length || missedM.length || sim.stuck.length || sim.errors.length || sim.loops || unv.length) { fail = true; missionStats.push(`    X missed: ${missedM.join(',')} unvisited: ${unv.join(',')} stuck: ${sim.stuck.length} errors: ${sim.errors.slice(0, 2).join(' | ')}`); }
+    continue;
+  }
   const missed = st.endings.filter((e) => !sim.endingsHit[e]);
   const unvisited = a.nodes.map((n) => n.id).filter((id) => !sim.nodesHit.has(id));
   console.log(`\n=== ${a.title} (${a.id}) ===`);
@@ -20,5 +32,7 @@ for (const a of ADVENTURES) {
   sim.errors.slice(0, 5).forEach((e) => console.log('  ✖ ' + e));
   if (st.errors.length || missed.length || sim.stuck.length || sim.errors.length || sim.loops || unvisited.length) fail = true;
 }
+console.log(`\n=== Guild missions (${MISSIONS.length}) ===`);
+missionStats.forEach((l) => console.log(l));
 console.log(fail ? '\nSTORY CHECK: FAILED' : '\nSTORY CHECK: ALL GOOD');
 process.exit(fail ? 1 : 0);

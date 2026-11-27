@@ -18,7 +18,7 @@ export function Play({ api }: { api: GameApi }) {
   const node = currentNode(s);
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => { scroller.current?.scrollTo({ top: 0 }); }, [node?.id]);
-  useEffect(() => { if (!node) api.go('select'); }, [node, api]);
+  useEffect(() => { if (!node) api.go('hub'); }, [node, api]);
   if (!node || !s.adventure) return null;
   const adv = adventure(s.adventure);
   const showLevelUp = !fx.busy && !!s.pendingLevels && !s.combat;
@@ -28,8 +28,11 @@ export function Play({ api }: { api: GameApi }) {
   const backToTales = () => {
     s.adventure = undefined; s.node = undefined; api.save('auto');
     const l = dmLine('outro'); if (l) setDm(l.text, l.mood);
-    api.go('select');
+    api.go(adv.kind === 'mission' ? 'missions' : 'hub');
   };
+  const clock = adv.clock;
+  const day = clock ? (s.counters[clock.key] ?? 1) : 0;
+  const stage = clock ? [...clock.stages].reverse().find((st) => day >= st.at) : undefined;
 
   return (
     <div className="page play" data-testid="play">
@@ -38,6 +41,14 @@ export function Play({ api }: { api: GameApi }) {
         <h2 className="adv-title">{adv.title}</h2>
         <span className="gold">🪙 {s.gold}</span>
       </header>
+      {clock && (
+        <div className={`clock-bar ${day >= clock.max - 2 ? 'urgent' : ''}`} data-testid="clock">
+          <span className="clock-label">⏳ {clock.label} {day}<small>/{clock.max}</small></span>
+          <span className="clock-pips">{Array.from({ length: clock.max }).map((_, i) => <i key={i} className={i < day ? 'on' : ''} />)}</span>
+          {stage && <span className="clock-stage">{stage.text}</span>}
+        </div>
+      )}
+      {adv.kind === 'mission' && <div className="clock-bar mission-bar">📜 Mission · {adv.mission?.giver}</div>}
       {s.combat ? (
         <Combat api={api} />
       ) : (
@@ -62,7 +73,7 @@ export function Play({ api }: { api: GameApi }) {
                     <button key={c.index} className={`choice ${c.enabled ? '' : 'locked'} ${k ? 'has-check' : ''}`} disabled={!c.enabled || fx.busy}
                       onClick={() => api.act((g, ev) => choose(g, c.index, ev))}>
                       <span className="choice-text">{c.enabled ? '' : '🔒 '}{c.label}</span>
-                      {c.tag && <span className="choice-tag">🎲 {c.tag}{adv && <em className="adv"> ADV</em>}{dis && <em className="dis"> DIS</em>}</span>}
+                      {c.tag && <span className="choice-tag">{k ? '🎲 ' : '◆ '}{c.tag}{adv && <em className="adv"> ADV</em>}{dis && <em className="dis"> DIS</em>}</span>}
                       {c.hint && <span className="choice-hint">{c.hint}</span>}
                     </button>
                   );

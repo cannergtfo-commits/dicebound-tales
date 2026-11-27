@@ -75,6 +75,13 @@ export const WEAPONS: Record<string, WeaponDef> = {
   longsword1: { id: 'longsword1', name: 'Ironhart Longsword +1', dice: '1d8', type: 'slashing', bonus: 1, desc: 'Forged by Borin Ironhart. +1 to hit and damage.' },
   thornbow: { id: 'thornbow', name: 'Thornwood Bow +1', dice: '1d8', type: 'piercing', ranged: true, bonus: 1, desc: 'Living yew that still buds in spring.' },
   emberblade: { id: 'emberblade', name: 'Emberblade', dice: '1d8+1d6', type: 'fire', finesse: true, bonus: 1, desc: 'A dragon-forged blade. +1, deals extra fire.' },
+  rapier1: { id: 'rapier1', name: 'Duskfang Rapier +1', dice: '1d8', type: 'piercing', finesse: true, bonus: 1, desc: 'A slim elven blade that never catches the light. +1.' },
+  warhammer1: { id: 'warhammer1', name: 'Deepsilver Warhammer +1', dice: '1d8', type: 'bludgeoning', bonus: 1, desc: 'Dwarf-forged, inlaid with deepsilver. +1.' },
+  greatsword1: { id: 'greatsword1', name: 'Sunsteel Greatsword +1', dice: '2d6', type: 'slashing', heavy: true, bonus: 1, desc: 'Warm to the touch. +1.' },
+  longbow2: { id: 'longbow2', name: 'Ilsaveli Moonbow +2', dice: '1d8', type: 'piercing', ranged: true, bonus: 2, desc: 'Strung with silver hair-fine wire. +2.' },
+  mace1: { id: 'mace1', name: 'Dawnmace +1', dice: '1d6+1d4', type: 'radiant', bonus: 1, desc: 'Glows faintly at dusk. +1, deals radiant damage.' },
+  staff1: { id: 'staff1', name: 'Starwood Staff +1', dice: '1d6', type: 'bludgeoning', bonus: 1, desc: 'A wizard\'s staff of pale starwood. +1.' },
+  moonsilver: { id: 'moonsilver', name: 'Moonsilver Blade +2', dice: '1d8+1d4', type: 'radiant', finesse: true, bonus: 2, desc: 'Queen Aerineth\'s gift. +2, radiant; the dead fear it.' },
   clawaxe: { id: 'clawaxe', name: 'Red Claw Axe +1', dice: '1d12', type: 'slashing', heavy: true, bonus: 1, desc: 'Skarn\'s own axe. Heavy with history.' },
 };
 
@@ -87,6 +94,10 @@ export const ARMOR: Record<string, ArmorDef> = {
   chainmail: { id: 'chainmail', name: 'Chain Mail', base: 16, dexCap: 0, stealthDis: true },
   splint: { id: 'splint', name: 'Splint Armor', base: 17, dexCap: 0, stealthDis: true },
   elvenchain: { id: 'elvenchain', name: 'Elven Chain', base: 14, dexCap: 2 },
+  breastplate: { id: 'breastplate', name: 'Breastplate', base: 14, dexCap: 2 },
+  halfplate: { id: 'halfplate', name: 'Half Plate', base: 15, dexCap: 2, stealthDis: true },
+  plate: { id: 'plate', name: 'Plate Armor', base: 18, dexCap: 0, stealthDis: true },
+  silverplate: { id: 'silverplate', name: 'Silver Guard Plate', base: 18, dexCap: 0 },
   shield: { id: 'shield', name: 'Shield', base: 2, shield: true },
 };
 
@@ -121,6 +132,16 @@ export const ITEMS: Record<string, ItemDef> = {
   hrolvatoken: { id: 'hrolvatoken', name: 'Stonehorn Token', kind: 'quest', icon: '🐂', desc: 'A carved horn tip. Proof of friendship with the herd.' },
   dragonegg: { id: 'dragonegg', name: "Cindermaw's Egg", kind: 'quest', icon: '🥚', desc: 'Warm as a hearthstone. Something inside is moving.' },
   oilflask: { id: 'oilflask', name: 'Cultist Oil Flask', kind: 'quest', icon: '🛢️', desc: 'Lamp oil stamped with a flame sigil. Proof the fires were set.' },
+  superiorpotion: { id: 'superiorpotion', name: 'Potion of Superior Healing', kind: 'potion', heal: '8d4+8', combat: true, value: 450, icon: '🍷', desc: 'Restores 8d4+8 HP.' },
+  amuletvigor: { id: 'amuletvigor', name: 'Amulet of Vigor', kind: 'trinket', acBonus: 0, saveBonus: 2, value: 900, icon: '📿', desc: '+2 to saving throws.' },
+  cloakprot2: { id: 'cloakprot2', name: 'Mantle of the Nine Falls', kind: 'trinket', acBonus: 2, saveBonus: 1, value: 0, icon: '🌊', desc: 'Woven from waterfall mist. +2 AC, +1 saves.' },
+  boneledger: { id: 'boneledger', name: 'Bone-Bound Ledger', kind: 'quest', icon: '📓', desc: 'Morvaine\'s ritual ledger: names of the dead he raised, in his own hand.' },
+  whisperstone: { id: 'whisperstone', name: 'Whisper-Stone', kind: 'quest', icon: '🟢', desc: 'A green stone that hums with Snivvik\'s voice. Its twin is in Morvaine\'s study.' },
+  confession: { id: 'confession', name: "Courier's Confession", kind: 'quest', icon: '📜', desc: 'A goblin courier\'s signed (well, pawprinted) confession.' },
+  testimony: { id: 'testimony', name: "Ithiel's Testimony", kind: 'quest', icon: '🪶', desc: 'The loremaster\'s sworn account of Morvaine\'s forbidden studies.' },
+  minemap: { id: 'minemap', name: 'Deepsilver Survey Map', kind: 'quest', icon: '🗺️', desc: 'Old dwarven survey of the mine. Shows the goblin breach.' },
+  morvainering: { id: 'morvainering', name: 'Morvaine Signet', kind: 'quest', icon: '💍', desc: 'A violet signet. Doors in Vesper Ridge open for it.' },
+  queenwrit: { id: 'queenwrit', name: "Queen's Writ", kind: 'quest', icon: '📜', desc: 'Sealed in silver: you act in the Queen\'s name.' },
   veskledger: { id: 'veskledger', name: "Vesk's Ledger", kind: 'quest', icon: '📒', desc: 'Lists every farm the cult burned "in Cindermaw\'s name".' },
 };
 
@@ -157,10 +178,24 @@ export const SPELLS: Record<string, SpellDef> = {
 };
 
 // Spell slot tables (SRD)
-export const FULL_SLOTS: number[][] = [[], [2], [3], [4, 2], [4, 3], [4, 3, 2]];
-export const HALF_SLOTS: number[][] = [[], [], [2], [3], [3], [4, 2]];
-export const XP_LEVELS = [0, 0, 300, 900, 2700, 6500];
-export const MAX_LEVEL = 5;
+export const FULL_SLOTS: number[][] = [[], [2], [3], [4, 2], [4, 3], [4, 3, 2], [4, 3, 3], [4, 3, 3, 1], [4, 3, 3, 2], [4, 3, 3, 3, 1], [4, 3, 3, 3, 2]];
+export const HALF_SLOTS: number[][] = [[], [], [2], [3], [3], [4, 2], [4, 2], [4, 3], [4, 3], [4, 3, 2], [4, 3, 2]];
+export const XP_LEVELS = [0, 0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000];
+export const MAX_LEVEL = 10;
+export const ASI_LEVELS = [4, 8];
+
+// Levels 6-10 (summarised from the SRD class tables; some effects simplified for this game)
+const HIGH_FEATURES: Record<ClassId, Record<number, string[]>> = {
+  fighter: { 6: ['Combat Veteran (+1 attack)'], 7: ['Remarkable Athlete'], 8: ['Ability Score Improvement'], 9: ['Indomitable (+2 saves)'], 10: ['Second Fighting Style (+1 AC)'] },
+  barbarian: { 6: ['Mindless Rage (4 rages)'], 7: ['Feral Instinct'], 8: ['Ability Score Improvement'], 9: ['Brutal Critical'], 10: ['Intimidating Presence'] },
+  rogue: { 6: ['Expertise II'], 7: ['Evasion'], 8: ['Ability Score Improvement'], 9: ['Supreme Sneak'], 10: ['Reliable Edge (+1 attack)'] },
+  paladin: { 6: ['Aura of Protection (+2 saves)'], 7: ['Aura of Devotion'], 8: ['Ability Score Improvement'], 9: ['3rd-level spells'], 10: ['Aura of Courage'] },
+  ranger: { 6: ['Favored Enemy II'], 7: ['Multiattack Defense'], 8: ['Ability Score Improvement', "Land's Stride"], 9: ['3rd-level spells'], 10: ['Hide in Plain Sight'] },
+  cleric: { 6: ['Blessed Healer'], 7: ['4th-level slots'], 8: ['Ability Score Improvement', 'Divine Strike'], 9: ['5th-level slots'], 10: ['Divine Intervention'] },
+  wizard: { 6: ['Potent Cantrip'], 7: ['4th-level slots'], 8: ['Ability Score Improvement'], 9: ['5th-level slots'], 10: ['Empowered Evocation (+INT to spell damage)'] },
+  bard: { 6: ['Countercharm'], 7: ['4th-level slots'], 8: ['Ability Score Improvement'], 9: ['5th-level slots', 'Song of Rest II'], 10: ['Magical Secrets'] },
+};
+for (const c of Object.keys(HIGH_FEATURES) as ClassId[]) Object.assign(CLASSES[c].features, HIGH_FEATURES[c]);
 
 export interface MonsterAttack { name: string; bonus: number; dice: string; type: DamageType; save?: { ability: Ability; dc: number; dice: string; type: DamageType; half?: boolean; cond?: 'prone' | 'poisoned' | 'frightened' }; }
 export interface MonsterDef {
@@ -192,8 +227,32 @@ export const MONSTERS: Record<string, MonsterDef> = {
   cultist: { id: 'cultist', name: 'Ember Tongue Cultist', art: 'foe_kobold', ac: 12, hp: 9, cr: '1/8', xp: 25, scores: S(11, 12, 10, 10, 11, 10), attacks: [{ name: 'Scimitar', bonus: 3, dice: '1d6+1', type: 'slashing' }], humanoid: true, srd: true, desc: 'SRD Cultist.' },
   fanatic: { id: 'fanatic', name: 'Vesk the Ashspeaker', art: 'foe_kobold', ac: 13, hp: 33, cr: '2', xp: 450, scores: S(11, 14, 12, 10, 13, 14), attacks: [{ name: 'Dagger', bonus: 4, dice: '1d4+2', type: 'piercing' }, { name: 'Inflict Wounds', bonus: 4, dice: '3d10', type: 'necrotic' }], multi: 2, special: ['heal'], humanoid: true, srd: true, desc: 'Cult Fanatic (SRD).' },
   dragon: { id: 'dragon', name: 'Cindermaw', art: 'foe_dragon', ac: 17, hp: 110, cr: '4+', xp: 1800, scores: S(19, 10, 17, 12, 11, 15), attacks: [{ name: 'Bite', bonus: 6, dice: '1d10+4+1d6', type: 'piercing' }], special: ['breath'], breath: { name: 'Fire Breath', dc: 13, dice: '7d6', type: 'fire', ability: 'dex' }, immune: ['fire'], srd: true, desc: 'Red Dragon Wyrmling (SRD) with boosted HP: a young dragon, barely grown.' },
+  // Tale 4: Ilsavel
+  skeleton: { id: 'skeleton', name: 'Risen Guardsman', art: 'foe_undead', ac: 13, hp: 13, cr: '1/4', xp: 50, scores: S(10, 14, 15, 6, 8, 5), attacks: [{ name: 'Old Blade', bonus: 4, dice: '1d6+2', type: 'piercing' }], special: ['undeadish'], vuln: ['bludgeoning', 'radiant'], immune: ['poison'], srd: true, desc: 'SRD Skeleton. An elven guardsman, a thousand years dead.' },
+  zombie: { id: 'zombie', name: 'Crypt Shambler', art: 'foe_undead', ac: 8, hp: 22, cr: '1/4', xp: 50, scores: S(13, 6, 16, 3, 6, 5), attacks: [{ name: 'Slam', bonus: 3, dice: '1d6+1', type: 'bludgeoning' }], special: ['undeadish'], vuln: ['radiant'], immune: ['poison'], srd: true, desc: 'SRD Zombie. Undead Fortitude, simplified.' },
+  ghoul: { id: 'ghoul', name: 'Crypt Ghoul', art: 'foe_undead', ac: 12, hp: 22, cr: '1', xp: 200, scores: S(13, 15, 10, 7, 10, 6), attacks: [{ name: 'Claws', bonus: 4, dice: '2d4+2', type: 'slashing', save: { ability: 'con', dc: 10, dice: '0', type: 'poison', cond: 'poisoned' } }], special: ['undeadish'], vuln: ['radiant'], immune: ['poison'], srd: true, desc: 'SRD Ghoul. Claws that numb (poisoned instead of paralysis here).' },
+  barrowknight: { id: 'barrowknight', name: 'Barrow Knight', art: 'foe_undead', ac: 14, hp: 45, cr: '3', xp: 700, scores: S(15, 14, 16, 10, 13, 15), attacks: [{ name: 'Longsword', bonus: 4, dice: '1d8+2', type: 'slashing' }, { name: 'Life Drain', bonus: 4, dice: '1d6+2+1d6', type: 'necrotic' }], multi: 2, special: ['undeadish'], resist: ['necrotic', 'piercing'], vuln: ['radiant'], srd: true, desc: 'SRD Wight, as an elven knight bound in violet light.' },
+  warrengoblin: { id: 'warrengoblin', name: 'Gnawhole Goblin', art: 'foe_warren_goblin', ac: 15, hp: 7, cr: '1/4', xp: 50, scores: S(8, 14, 10, 10, 8, 8), attacks: [{ name: 'Scimitar', bonus: 4, dice: '1d6+2', type: 'slashing' }, { name: 'Shortbow', bonus: 4, dice: '1d6+2', type: 'piercing' }], special: ['nimble'], humanoid: true, srd: true, desc: 'SRD Goblin. Tunnel-born, giggling, very sneaky.' },
+  goblinsneak: { id: 'goblinsneak', name: 'Gnawhole Knife-Boss', art: 'foe_warren_goblin', ac: 17, hp: 21, cr: '1', xp: 200, scores: S(10, 14, 10, 10, 8, 10), attacks: [{ name: 'Twin Knives', bonus: 4, dice: '1d6+2', type: 'slashing' }], multi: 2, special: ['nimble'], humanoid: true, srd: true, desc: 'SRD Goblin Boss.' },
+  orcraider: { id: 'orcraider', name: 'Ironjaw Raider', art: 'foe_orc_raider', ac: 13, hp: 15, cr: '1/2', xp: 100, scores: S(16, 12, 16, 7, 11, 10), attacks: [{ name: 'Greataxe', bonus: 5, dice: '1d12+3', type: 'slashing' }], special: ['aggressive'], humanoid: true, srd: true, desc: 'SRD Orc. Aggressive.' },
+  snivvik: { id: 'snivvik', name: 'Snivvik Velvet-Tongue', art: 'npc_snivvik', ac: 15, hp: 52, cr: '3', xp: 700, scores: S(8, 16, 12, 16, 12, 16), attacks: [{ name: 'Whisper Hex', bonus: 6, dice: '3d6', type: 'psychic', save: { ability: 'wis', dc: 13, dice: '0', type: 'psychic', cond: 'frightened' } }, { name: 'Green Flame', bonus: 6, dice: '2d8', type: 'fire' }], multi: 2, special: ['illusion', 'nimble', 'heal'], humanoid: true, srd: false, desc: 'Goblin shaman (homebrew, built on SRD Goblin Boss + Mage). The real master.' },
+  grizzik: { id: 'grizzik', name: 'Grizzik the Apprentice', art: 'foe_warren_goblin', ac: 14, hp: 40, cr: '2', xp: 450, scores: S(8, 16, 12, 14, 10, 14), attacks: [{ name: 'Green Flame', bonus: 5, dice: '2d8', type: 'fire' }, { name: 'Knife', bonus: 5, dice: '1d4+3', type: 'piercing' }], multi: 2, special: ['nimble'], humanoid: true, srd: false, desc: 'Goblin shaman apprentice (homebrew on SRD Goblin Boss).' },
+  morvaine: { id: 'morvaine', name: 'Lord Caelith Morvaine', art: 'npc_morvaine', ac: 15, hp: 66, cr: '5', xp: 1800, scores: S(9, 14, 12, 18, 12, 15), attacks: [{ name: 'Grave Bolt', bonus: 7, dice: '3d8', type: 'necrotic' }, { name: 'Bone Lantern', bonus: 7, dice: '2d6', type: 'cold', save: { ability: 'con', dc: 15, dice: '0', type: 'cold', cond: 'frightened' } }], multi: 2, special: ['heal'], resist: ['necrotic'], humanoid: true, srd: true, desc: 'SRD Mage, turned necromancer. Mage Armor, grave magic.' },
+  ghorza: { id: 'ghorza', name: 'Warlord Ghorza Ironjaw', art: 'npc_ghorza', ac: 16, hp: 93, cr: '4', xp: 1100, scores: S(18, 12, 18, 11, 11, 16), attacks: [{ name: 'Cleaver-Axe', bonus: 6, dice: '1d12+4', type: 'slashing' }], multi: 2, special: ['aggressive', 'battlecry'], humanoid: true, srd: true, desc: 'SRD Orc War Chief.' },
+  morvaineally: { id: 'morvaineally', name: 'Morvaine (penitent)', art: 'npc_morvaine', ac: 15, hp: 50, cr: '5', xp: 0, scores: S(9, 14, 12, 18, 12, 15), attacks: [{ name: 'Grave Bolt', bonus: 7, dice: '3d8', type: 'necrotic' }], humanoid: true, srd: true, desc: 'SRD Mage, fighting to undo what he began.' },
+  silverguard: { id: 'silverguard', name: 'Silver Guard', art: 'npc_seraphine', ac: 17, hp: 40, cr: '3', xp: 0, scores: S(16, 13, 14, 10, 11, 10), attacks: [{ name: 'Longsword', bonus: 5, dice: '1d8+3', type: 'slashing' }], multi: 2, humanoid: true, srd: true, desc: 'SRD Veteran. Elven city guard, fighting beside you.' },
+  // Missions (SRD stat blocks)
+  bandit: { id: 'bandit', name: 'Road Bandit', art: 'foe_bandit', ac: 12, hp: 11, cr: '1/8', xp: 25, scores: S(11, 12, 12, 10, 10, 10), attacks: [{ name: 'Scimitar', bonus: 3, dice: '1d6+1', type: 'slashing' }, { name: 'Light Crossbow', bonus: 3, dice: '1d8+1', type: 'piercing' }], humanoid: true, srd: true, desc: 'SRD Bandit.' },
+  thug: { id: 'thug', name: 'Bandit Thug', art: 'foe_bandit', ac: 11, hp: 32, cr: '1/2', xp: 100, scores: S(15, 11, 14, 10, 10, 11), attacks: [{ name: 'Mace', bonus: 4, dice: '1d6+2', type: 'bludgeoning' }], multi: 2, special: ['pack'], humanoid: true, srd: true, desc: 'SRD Thug.' },
+  banditcaptain: { id: 'banditcaptain', name: 'Bandit Captain', art: 'foe_bandit', ac: 15, hp: 65, cr: '2', xp: 450, scores: S(15, 16, 14, 14, 11, 14), attacks: [{ name: 'Scimitar', bonus: 5, dice: '1d6+3', type: 'slashing' }, { name: 'Dagger', bonus: 5, dice: '1d4+3', type: 'piercing' }], multi: 3, humanoid: true, srd: true, desc: 'SRD Bandit Captain.' },
+  direwolf: { id: 'direwolf', name: 'Dire Wolf', art: 'foe_wolf', ac: 14, hp: 37, cr: '1', xp: 200, scores: S(17, 15, 15, 3, 12, 7), attacks: [{ name: 'Bite', bonus: 5, dice: '2d6+3', type: 'piercing', save: { ability: 'str', dc: 13, dice: '0', type: 'piercing', cond: 'prone' } }], special: ['pack'], srd: true, desc: 'SRD Dire Wolf.' },
+  ogre: { id: 'ogre', name: 'Ogre', art: 'foe_ogre', ac: 11, hp: 59, cr: '2', xp: 450, scores: S(19, 8, 16, 5, 7, 7), attacks: [{ name: 'Greatclub', bonus: 6, dice: '2d8+4', type: 'bludgeoning' }], srd: true, desc: 'SRD Ogre.' },
+  owlbear: { id: 'owlbear', name: 'Owlbear', art: 'foe_owlbear', ac: 13, hp: 59, cr: '3', xp: 700, scores: S(20, 12, 17, 3, 12, 7), attacks: [{ name: 'Beak', bonus: 7, dice: '1d10+5', type: 'piercing' }, { name: 'Claws', bonus: 7, dice: '2d8+5', type: 'slashing' }], multi: 2, srd: true, desc: 'SRD Owlbear.' },
+  troll: { id: 'troll', name: 'Bridge Troll', art: 'foe_troll', ac: 15, hp: 84, cr: '5', xp: 1800, scores: S(18, 13, 20, 7, 9, 7), attacks: [{ name: 'Claw', bonus: 7, dice: '2d6+4', type: 'slashing' }, { name: 'Bite', bonus: 7, dice: '1d6+4', type: 'piercing' }], multi: 3, special: ['regrowth'], vuln: ['fire', 'acid'], srd: true, desc: 'SRD Troll. Regenerates unless burned.' },
+  hillgiant: { id: 'hillgiant', name: 'Hill Giant', art: 'foe_ogre', ac: 13, hp: 105, cr: '5', xp: 1800, scores: S(21, 8, 19, 5, 9, 6), attacks: [{ name: 'Greatclub', bonus: 8, dice: '3d8+5', type: 'bludgeoning' }, { name: 'Rock', bonus: 8, dice: '3d10+5', type: 'bludgeoning' }], multi: 2, srd: true, desc: 'SRD Hill Giant.' },
+  wight: { id: 'wight', name: 'Barrow Wight', art: 'foe_undead', ac: 14, hp: 45, cr: '3', xp: 700, scores: S(15, 14, 16, 10, 13, 15), attacks: [{ name: 'Longsword', bonus: 4, dice: '1d8+2', type: 'slashing' }, { name: 'Life Drain', bonus: 4, dice: '1d6+2', type: 'necrotic' }], multi: 2, special: ['undeadish'], resist: ['necrotic'], vuln: ['radiant'], srd: true, desc: 'SRD Wight.' },
 };
 
 export const ATTITUDE_NAMES: Record<string, string> = {
-  villagers: 'Emberhollow villagers', guild: 'The Gilded Griffin', stonehorn: 'Stonehorn herd', grimfang: 'Grimfang clans', sela: 'Sela', hallam: 'Guildmistress Hallam', mayor: 'Mayor Pell', odo: 'Farmer Odo', kib: 'Kib the kobold', cindermaw: 'Cindermaw',
+  villagers: 'Emberhollow villagers', guild: 'The Gilded Griffin', stonehorn: 'Stonehorn herd', grimfang: 'Grimfang clans', sela: 'Sela', hallam: 'Guildmistress Hallam', mayor: 'Mayor Pell', odo: 'Farmer Odo', kib: 'Kib the kobold', cindermaw: 'Cindermaw', aerineth: 'Queen Aerineth', council: 'High Council of Ilsavel', silverguard: 'The Silver Guard', moonwell: 'Moonwell Temple', ghorza: 'Ghorza Ironjaw',
 };

@@ -51,6 +51,7 @@ export type Cond = {
   world?: { key: string; eq?: string; ne?: string };
   counter?: { key: string; lt?: number; gte?: number };
   gold?: number; minLevel?: number; skill?: Skill;
+  ability?: { a: Ability; gte: number }; // hero ability score
   all?: Cond[]; any?: Cond[]; not?: Cond;
 };
 
@@ -69,6 +70,8 @@ export type Effect = {
   rest?: 'short' | 'long';
   consequence?: string; // recorded for summary
   toast?: string;
+  time?: number; // advance the adventure clock (days)
+  lyra?: string; mood?: Mood; // a scripted line from the DM
 };
 
 export interface CheckSpec {
@@ -126,6 +129,26 @@ export interface Adventure {
   minLevel: number;
   start: string;
   nodes: StoryNode[];
+  kind?: 'tale' | 'mission';
+  /** flags/counters with this prefix are cleared when the adventure starts (replays) */
+  resetPrefix?: string;
+  /** a visible day/doom counter */
+  clock?: { key: string; label: string; max: number; stages: { at: number; text: string }[] };
+  mission?: MissionMeta;
+}
+
+export interface MissionMeta {
+  band: number; // level band index 0..4 (1-2,3-4,5-6,7-8,9-10)
+  minLevel: number; maxLevel: number;
+  repeatable: boolean;
+  reward: { xp: number; gold: number; items?: string[] };
+  giver: string; icon: string;
+}
+
+export interface ProfileStats {
+  missions: number; tales: number; foes: number; goldEarned: number;
+  endings: string[]; // "adv:ending" ids discovered
+  missionsDone: Record<string, number>;
 }
 
 export interface LogEntry { t: string; kind: 'story' | 'roll' | 'combat' | 'loot' | 'dm' | 'party' | 'system' }
@@ -181,6 +204,9 @@ export interface GameState {
   rngSeed?: number;
   difficulty?: Difficulty;
   pendingLevels?: number;
+  stats?: ProfileStats;
+  board?: { offers: string[]; seed: number; refreshes: number; day: string };
+  profileVersion?: number;
 }
 
 // UI events emitted by the engine

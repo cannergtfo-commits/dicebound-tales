@@ -83,6 +83,30 @@ export const COMPANIONS: Record<string, CompanionDef> = {
     combatLines: ['Your mother was a goblin!', 'Encore!', 'Ooh, that was off-key.', 'Take a bow. Permanently.'],
     downLine: 'Tell them... I hit the high note...',
   },
+  seraphine: {
+    id: 'seraphine', name: 'Seraphine Thalendra', title: 'Captain of the Silver Guard', race: 'elf', cls: 'fighter', portrait: 'npc_seraphine', weapon: 'longsword',
+    base: S(15, 13, 14, 10, 12, 12), personality: 'Stern, honest to a fault, quietly funny once the gate is shut and the wine is poured.',
+    likes: 'Duty, plain truth, protecting the lower city.', dislikes: 'Nobles above the law, cowardice, being called "my lady".',
+    quest: 'Prove the Silver Guard answers to the city, not to the Houses.',
+    joinLine: 'The Guard does not take orders from visitors. Fortunately, I am off duty. Lead on.',
+    leaveLine: 'I swore an oath to this city. You just broke it. Go.',
+    lowApproval: 'Seraphine addresses you by your full name now. Every time.',
+    highApproval: 'Seraphine had your name entered in the Guard rolls as "honorary". She will say it was paperwork.',
+    combatLines: ['Silver and steel!', 'Hold the line!', 'For Ilsavel!', 'Yield, or fall.'],
+    downLine: 'Tell the Guard... I held...',
+  },
+  nyssa: {
+    id: 'nyssa', name: 'Nyssa Duskwhisper', title: 'Elven spy of the Veiled Court', race: 'elf', cls: 'rogue', portrait: 'npc_nyssa', weapon: 'rapier',
+    base: S(9, 16, 12, 13, 13, 14), personality: 'Wry, guarded, collects secrets the way others collect coins. Loyal only to people who earn it.',
+    likes: 'Cleverness, quiet solutions, letters that should not exist.', dislikes: 'Blunt force, loud heroes, being underestimated.',
+    quest: 'Find out who burned her network on Vesper Ridge.',
+    joinLine: 'You are noisy, obvious, and somehow still alive. Fascinating. I will come along.',
+    leaveLine: 'I do not stay with people who sell their friends. Goodbye, and do not look for me.',
+    lowApproval: 'Nyssa has started keeping her letters in her boot when you are near.',
+    highApproval: 'Nyssa told you her real name. Then said she was joking. She was not.',
+    combatLines: ['Behind you. No, the other behind.', 'Shh.', 'Too slow, darling.', 'That was a secret.'],
+    downLine: 'Well... this... was not in the plan...',
+  },
 };
 
 export function buildCompanion(id: string, level: number): Character {

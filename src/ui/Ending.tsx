@@ -8,6 +8,8 @@ const WORLD: Record<string, Record<string, [string, string]>> = {
   grimfang: { peace: ['🕊', 'Grimfang at peace'], broken: ['⚔', 'Grimfang Hold broken'], yours: ['👑', 'You rule Grimfang'], rampant: ['🐺', 'Grimfang raids unchecked'] },
   stonehorn: { allied: ['🐂', 'Stonehorn herd allied'], hostile: ['🐂', 'Stonehorn herd hostile'] },
   dragon: { ally: ['🐉', 'Cindermaw is an ally'], truce: ['🐉', 'Truce with Cindermaw'], slain: ['🗡', 'Cindermaw slain'], tribute: ['💰', 'Tribute paid to Cindermaw'], leashed: ['⛓', 'Cindermaw leashed'], raging: ['🔥', 'Cindermaw rages on'] },
+  ilsavel: { saved: ['🌊', 'Ilsavel saved in silence'], redeemed: ['🕯', 'Ilsavel saved; its lord redeemed'], justice: ['⚖', 'Ilsavel saved by stern justice'], defended: ['🛡', 'Ilsavel held its gates'], puppet: ['🎭', 'A goblin rules Ilsavel'], burned: ['🔥', 'Ilsavel was sacked'], exiled: ['⛓', 'You are exiled from Ilsavel'], fallen: ['💀', 'You fell in Ilsavel'] },
+  morvaine: { imprisoned: ['🔒', 'Morvaine imprisoned'], redeemed: ['🕯', 'Morvaine tends the graves'], executed: ['⚖', 'Morvaine executed'], fled: ['🌫', 'Morvaine vanished'], regent: ['👑', 'Morvaine rules as regent'] },
 };
 export function worldLines(s: GameState): [string, string][] {
   return Object.entries(s.world).map(([k, v]) => WORLD[k]?.[v] ?? ['•', `${k}: ${v}`]);
@@ -25,16 +27,32 @@ export function EndingCard({ s, node, onNext, onTitle }: { s: GameState; node: S
   const a = adventure(s.adventure!);
   const total = a.nodes.filter((n) => n.ending).length;
   const comps = companionsSummary(s);
+  if (a.kind === 'mission') {
+    const mm = a.mission!; const ok = e.tone === 'triumph' || e.tone === 'good';
+    return (
+      <div className={`ending-card tone-${e.tone}`} data-testid="ending">
+        <div className="ending-tone">{mm.icon} Mission</div>
+        <h2>{e.title}</h2>
+        <p className="small">{a.title} · {mm.giver}</p>
+        {ok ? <p>Reward: ⭐ {mm.reward.xp} XP · 🪙 {mm.reward.gold} gold{mm.reward.items?.length ? ' · and a special prize' : ''}. Your hero now has {s.gold} gold.</p> : <p>No reward this time. The notice is still on the board.</p>}
+        <div className="ending-buttons">
+          <button className="btn primary" onClick={onNext}>Back to the board ›</button>
+          <button className="btn ghost" onClick={onTitle}>Title screen</button>
+        </div>
+      </div>
+    );
+  }
+  const newConseq = s.consequences.slice(s.counters.conseqStart ?? 0);
   return (
     <div className={`ending-card tone-${e.tone}`} data-testid="ending">
       <div className="ending-tone">{TONE[e.tone]}</div>
       <h2>{e.title}</h2>
       <p className="small">{a.title} · one of {total} endings</p>
-      {s.consequences.length > 0 && (<><h4>What your choices did</h4><ul className="conseq">{s.consequences.slice(-10).map((c, i) => <li key={i}>{c}</li>)}</ul></>)}
+      {newConseq.length > 0 && (<><h4>What your choices did</h4><ul className="conseq">{newConseq.slice(-12).map((c, i) => <li key={i}>{c}</li>)}</ul></>)}
       {Object.keys(s.world).length > 0 && (<><h4>The state of Thalorin</h4><ul className="conseq world">{worldLines(s).map(([i, t]) => <li key={t}>{i} {t}</li>)}</ul></>)}
       {comps.length > 0 && (<><h4>Companions</h4><ul className="conseq">{comps.map((c) => <li key={c}>{c}</li>)}</ul></>)}
       <div className="ending-buttons">
-        <button className="btn primary" onClick={onNext}>Choose next tale ›</button>
+        <button className="btn primary" onClick={onNext}>Back to Hero Profile ›</button>
         <button className="btn ghost" onClick={onTitle}>Title screen</button>
       </div>
     </div>

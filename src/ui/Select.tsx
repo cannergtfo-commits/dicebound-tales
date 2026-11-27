@@ -14,7 +14,7 @@ export function Select({ api }: { api: GameApi }) {
   const begin = (id: string) => { api.act((g, ev) => startAdventure(g, id, ev)); api.go('play'); };
   return (
     <div className="page select" data-testid="select">
-      <header className="topbar"><button className="icon-btn" onClick={() => setPanel('menu')} aria-label="Menu">☰</button><h2>Choose a tale</h2><span className="gold">🪙 {s.gold}</span></header>
+      <header className="topbar"><button className="icon-btn" onClick={() => api.go('hub')} aria-label="Back">‹</button><h2>Choose a tale</h2><span className="gold">🪙 {s.gold}</span></header>
       <div className="scroll pad">
         <div className="hero-mini" onClick={() => setPanel('sheet')}>
           <img src={art(s.hero.portrait)} alt="" />
@@ -25,12 +25,12 @@ export function Select({ api }: { api: GameApi }) {
         <WorldChips s={s} />
         {ADVENTURES.map((a, i) => {
           const done = s.completed[a.id];
-          const end = done ? a.nodes.find((n) => n.id === done)?.ending : undefined;
+          const end = done ? a.nodes.find((n) => n.ending?.id === done || n.id === done)?.ending : undefined;
           return (
             <div key={a.id} className="adv-card">
               <img src={art(a.cover)} alt="" />
               <div className="adv-body">
-                <span className="adv-num">Tale {i + 1} · Level {a.minLevel}+</span>
+                <span className="adv-num">Tale {i + 1} · Level {a.minLevel}+{a.clock ? ' · ⏳ timed' : ''}</span>
                 <h3>{a.title}</h3>
                 <p>{a.blurb}</p>
                 {end && <span className={`ending-badge tone-${end.tone}`}>Last ending: {end.title}</span>}

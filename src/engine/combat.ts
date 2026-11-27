@@ -1,4 +1,5 @@
 import type { Ability, Character, CombatState, CombatantRef, ConditionId, DamageType, Difficulty, Encounter, FxEvent, GameState } from './types';
+import { advLevel } from './state';
 import { ITEMS, MONSTERS, SPELLS, type MonsterAttack, type SpellDef } from './srd';
 import { COMPANIONS } from './companions';
 import { d20, die, pick, rand, roll } from './dice';
@@ -53,6 +54,7 @@ function resistMult(s: GameState, u: CombatantRef, t: DamageType): number {
 
 export function applyDamage(s: GameState, target: CombatantRef, amount: number, t: DamageType, ev: FxEvent[], crit = false) {
   const mult = resistMult(s, target, t);
+  if ((t === 'fire' || t === 'acid') && target.side === 'enemy') target.recharge = { ...(target.recharge ?? {}), burned: true };
   let dmg = Math.floor(amount * mult);
   if (target.side === 'party' && s.combat?.dmgMult && dmg > 0) dmg = Math.max(1, Math.round(dmg * s.combat.dmgMult));
   const ch = charOf(s, target.id);
@@ -103,7 +105,10 @@ export function difficultyScale(s: GameState, partySize: number) {
   const d = DIFFICULTY[s.difficulty ?? 'normal'];
   const p = partySize <= 1 ? 0.75 : partySize === 2 ? 0.9 : 1;
   const hard = s.difficulty === 'hard';
-  return { hp: d.hp * (hard ? 1 : p), dmg: d.dmg * (hard ? 1 : p), boss: hard ? 1 : 0.7 };
+  // over-levelled heroes face tougher foes (tales can be replayed at any level up to 10)
+  const over = Math.max(0, (s.counters.advStartLevel ?? s.hero.level) - (advLevel(s) + 1));
+  const lv = { hp: 1 + 0.2 * over, dmg: 1 + 0.1 * over };
+  return { hp: d.hp * (hard ? 1 : p) * lv.hp, dmg: d.dmg * (hard ? 1 : p) * lv.dmg, boss: hard ? 1 : 0.7 };
 }
 
 export function startCombat(s: GameState, enc: Encounter, nodeId: string, ev: FxEvent[]) {
@@ -311,6 +316,11 @@ function enemyTurn(s: GameState, u: CombatantRef, ev: FxEvent[]) {
     addCond(u, 'mocked', 2, ev);
   }
   const partyAlive = allies(s).filter(alive);
+  // troll regeneration (stopped by fire or acid)
+  if (m.special?.includes('regrowth') && u.hp > 0 && u.hp < u.maxHp) {
+    if (u.recharge?.burned) u.recharge.burned = false;
+    else { healUnit(s, u, s.difficulty === 'hard' ? 10 : 6, ev); log(s, `${u.name} regenerates.`, 'combat'); }
+  }
   // dragon breath
   if (m.special?.includes('breath') && u.recharge?.breath && m.breath) {
     u.recharge.breath = false;

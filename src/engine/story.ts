@@ -1,13 +1,19 @@
 import type { Adventure, Choice, FxEvent, GameState, StoryNode } from './types';
 import { ABILITY_NAME, SKILL_NAME } from './srd';
 import { abilityCheckMod, check, longRest, saveMod, skillMod } from './rules';
-import { applyEffects, dm, ensureLevel, evalCond, hasItem, log, party } from './state';
+import { applyEffects, dm, ensureLevel, evalCond, hasItem, log, party, setAdvLevelResolver, setClockResolver, stats } from './state';
 import { startCombat } from './combat';
 import { COMPANIONS } from './companions';
-import { ADVENTURES } from '../stories';
+import { ADVENTURES, MISSIONS } from '../stories';
 import { rand } from './dice';
 
-export function adventure(id: string): Adventure { const a = ADVENTURES.find((x) => x.id === id); if (!a) throw new Error('No adventure ' + id); return a; }
+const extra = new Map<string, Adventure>();
+/** Register extra adventures (missions) so the story engine can run them. */
+export function registerAdventures(list: Adventure[]) { for (const a of list) { extra.set(a.id, a); nodeCache.delete(a.id); } }
+export function adventure(id: string): Adventure { const a = ADVENTURES.find((x) => x.id === id) ?? MISSIONS.find((x) => x.id === id) ?? extra.get(id); if (!a) throw new Error('No adventure ' + id); return a; }
+export function hasAdventure(id: string) { return !!(ADVENTURES.find((x) => x.id === id) ?? MISSIONS.find((x) => x.id === id) ?? extra.get(id)); }
+setAdvLevelResolver((s) => (s.adventure && hasAdventure(s.adventure) ? (adventure(s.adventure).mission?.minLevel ?? adventure(s.adventure).minLevel) : s.hero.level));
+setClockResolver((s) => (s.adventure && hasAdventure(s.adventure) ? adventure(s.adventure).clock : undefined));
 const nodeCache = new Map<string, Map<string, StoryNode>>();
 export function getNode(advId: string, nodeId: string): StoryNode {
   let m = nodeCache.get(advId);
@@ -31,7 +37,14 @@ export function startAdventure(s: GameState, advId: string, ev: FxEvent[]) {
   s.adventure = advId;
   // clear visited flags for this adventure (replay)
   for (const k of Object.keys(s.visited)) if (k.startsWith(advId + ':')) delete s.visited[k];
-  ensureLevel(s, a.minLevel, ev);
+  if (a.kind !== 'mission') ensureLevel(s, a.minLevel, ev);
+  if (a.resetPrefix) {
+    for (const k of Object.keys(s.flags)) if (k.startsWith(a.resetPrefix)) delete s.flags[k];
+    for (const k of Object.keys(s.counters)) if (k.startsWith(a.resetPrefix)) delete s.counters[k];
+  }
+  if (a.clock) s.counters[a.clock.key] = 1;
+  s.counters.advStartLevel = s.hero.level;
+  s.counters.conseqStart = s.consequences.length;
   for (const ch of party(s)) longRest(ch);
   s.counters['rests_' + advId] = 0;
   log(s, `— ${a.title} —`, 'system');
@@ -53,6 +66,10 @@ export function enterNode(s: GameState, id: string, ev: FxEvent[]) {
   }
   if (n.ending) {
     s.completed[s.adventure!] = n.ending.id;
+    const st = stats(s); const eid = `${s.adventure}:${n.ending.id}`;
+    const a = adventure(s.adventure!);
+    if (a.kind === 'mission') { if (n.ending.tone === 'triumph' || n.ending.tone === 'good') { st.missions += 1; st.missionsDone[a.id] = (st.missionsDone[a.id] ?? 0) + 1; } }
+    else { st.tales += 1; if (!st.endings.includes(eid)) st.endings.push(eid); }
     const cat = n.ending.tone === 'defeat' ? 'death' : n.ending.tone === 'dark' ? 'endingDark' : n.ending.tone === 'bitter' ? 'endingBitter' : 'endingGood';
     dm(ev, cat);
   }
@@ -128,7 +145,7 @@ export function finishCombat(s: GameState, ev: FxEvent[]) {
     // catch your breath: a quarter of max HP back after a victory
     for (const ch of party(s)) { const b = ch.hp; ch.hp = Math.min(ch.maxHp, ch.hp + Math.ceil(ch.maxHp / 4)); if (ch.hp > b) ev.push({ type: 'heal', target: ch.id, amount: ch.hp - b, hpAfter: ch.hp }); }
   }
-  if (c.over === 'win') enterNode(s, enc.win, ev);
+  if (c.over === 'win') { stats(s).foes += c.units.filter((u) => u.side === 'enemy').length; enterNode(s, enc.win, ev); }
   else if (c.over === 'fled') enterNode(s, enc.flee ?? enc.lose, ev);
   else { s.hero.hp = 1; enterNode(s, enc.lose, ev); }
 }

@@ -1,4 +1,4 @@
-import type { Character, Cond, Effect, FxEvent, GameState, LogEntry } from './types';
+import type { Adventure, Character, Cond, Effect, FxEvent, GameState, LogEntry, ProfileStats } from './types';
 import { BACKGROUNDS, CLASSES, MAX_LEVEL, RACES, XP_LEVELS } from './srd';
 import { itemInfo } from './items';
 import { COMPANIONS, buildCompanion } from './companions';
@@ -16,6 +16,7 @@ export function newGame(hero: Character, gold = 15): GameState {
     version: 1, id: 'g' + now.toString(36), created: now, updated: now, hero, gold,
     inventory: Object.entries(inv).map(([id, qty]) => ({ id, qty })),
     companions: {}, flags: {}, counters: {}, attitudes: {}, world: {}, log: [], consequences: [], completed: {}, visited: {},
+    profileVersion: 2, stats: { missions: 0, tales: 0, foes: 0, goldEarned: 0, endings: [], missionsDone: {} },
   };
 }
 
@@ -64,6 +65,7 @@ export function evalCond(s: GameState, c?: Cond): boolean {
   if (c.gold !== undefined && s.gold < c.gold) return false;
   if (c.minLevel !== undefined && s.hero.level < c.minLevel) return false;
   if (c.skill && !s.hero.skills.includes(c.skill)) return false;
+  if (c.ability && s.hero.scores[c.ability.a] < c.ability.gte) return false;
   if (c.all && !c.all.every((x) => evalCond(s, x))) return false;
   if (c.any && !c.any.some((x) => evalCond(s, x))) return false;
   if (c.not && evalCond(s, c.not)) return false;
@@ -171,7 +173,7 @@ export function applyEffects(s: GameState, effects: Effect[] | undefined, ev: Fx
       log(s, `Got ${it.name}${q > 1 ? ' ×' + q : ''}.`, 'loot');
     }
     if (e.removeItem) { if (removeItem(s, e.removeItem)) ev.push({ type: 'toast', text: `Lost ${itemInfo(e.removeItem).name}`, kind: 'bad' }); }
-    if (e.gold) { s.gold = Math.max(0, s.gold + e.gold); ev.push({ type: 'toast', text: `${e.gold > 0 ? '+' : ''}${e.gold} gold`, kind: 'gold' }); log(s, `${e.gold > 0 ? 'Gained' : 'Spent'} ${Math.abs(e.gold)} gold.`, 'loot'); }
+    if (e.gold) { if (e.gold > 0) stats(s).goldEarned += e.gold; s.gold = Math.max(0, s.gold + e.gold); ev.push({ type: 'toast', text: `${e.gold > 0 ? '+' : ''}${e.gold} gold`, kind: 'gold' }); log(s, `${e.gold > 0 ? 'Gained' : 'Spent'} ${Math.abs(e.gold)} gold.`, 'loot'); }
     if (e.heal !== undefined) {
       for (const ch of party(s)) {
         const amt = e.heal === 'full' ? ch.maxHp - ch.hp : Math.min(e.heal, ch.maxHp - ch.hp);
@@ -198,6 +200,8 @@ export function applyEffects(s: GameState, effects: Effect[] | undefined, ev: Fx
     if (e.rest === 'long') { for (const ch of party(s)) { const before = ch.hp; longRest(ch); if (ch.hp > before) ev.push({ type: 'heal', target: ch.id, amount: ch.hp - before, hpAfter: ch.hp }); } ev.push({ type: 'toast', text: '🌙 Long rest: fully restored', kind: 'info' }); log(s, 'The party took a long rest.', 'system'); }
     if (e.consequence) { s.consequences.push(e.consequence); }
     if (e.toast) ev.push({ type: 'toast', text: e.toast, kind: 'info' });
+    if (e.time) advanceClock(s, e.time, ev);
+    if (e.lyra) ev.push({ type: 'dm', text: fill2(s, e.lyra), mood: e.mood ?? 'smug' });
     if (e.xp) grantXp(s, e.xp, ev);
   }
 }
@@ -212,3 +216,29 @@ export function beginCampaign(hero: Character, difficulty: GameState['difficulty
   log(s, `${hero.name} the ${RACES[hero.race].name} ${CLASSES[hero.cls].name} sets out.`, 'system');
   return s;
 }
+
+// ---------- adventure clock ----------
+let clockResolver: (s: GameState) => Adventure['clock'] | undefined = () => undefined;
+export function setClockResolver(f: typeof clockResolver) { clockResolver = f; }
+export function clockOf(s: GameState) { return clockResolver(s); }
+export function advanceClock(s: GameState, n: number, ev: FxEvent[]) {
+  const c = clockResolver(s); if (!c || n <= 0) return;
+  const before = s.counters[c.key] ?? 1;
+  const after = Math.min(c.max, before + n);
+  s.counters[c.key] = after;
+  ev.push({ type: 'toast', text: `⏳ ${c.label} ${after}${n > 1 ? ` (+${n})` : ''}`, kind: 'bad' });
+  log(s, `Time passes: ${c.label} ${after}.`, 'system');
+  for (const st of c.stages) if (before < st.at && after >= st.at) { ev.push({ type: 'toast', text: `⚠️ ${st.text}`, kind: 'bad' }); log(s, st.text, 'system'); }
+}
+
+// ---------- profile stats ----------
+export function stats(s: GameState): ProfileStats {
+  if (!s.stats) s.stats = { missions: 0, tales: 0, foes: 0, goldEarned: 0, endings: [], missionsDone: {} };
+  return s.stats;
+}
+
+let levelResolver: (s: GameState) => number = (s) => s.hero.level;
+export function setAdvLevelResolver(f: typeof levelResolver) { levelResolver = f; }
+/** The level an adventure is designed for (used to scale foes for over-levelled heroes). */
+export function advLevel(s: GameState) { return levelResolver(s); }
+function fill2(s: GameState, t: string) { return t.replace(/\{name\}/g, s.hero.name); }

@@ -56,7 +56,7 @@ describe('characters', () => {
     expect(slotsFor('fighter', 5)).toEqual([]);
   });
   it('XP thresholds and level up', () => {
-    expect([0, 299, 300, 900, 2700, 6500, 99999].map(levelForXp)).toEqual([1, 1, 2, 3, 4, 5, 5]);
+    expect([0, 299, 300, 900, 2700, 6500, 14000, 63999, 64000, 999999].map(levelForXp)).toEqual([1, 1, 2, 3, 4, 5, 6, 9, 10, 10]);
     const w = hero('wizard'); const hp = w.maxHp;
     const r = levelUp(w, 'avg');
     expect(r.level).toBe(2); expect(w.maxHp).toBe(hp + 4 + mod(w.scores.con));

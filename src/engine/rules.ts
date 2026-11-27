@@ -1,5 +1,5 @@
 import { ABILITIES, type Ability, type Character, type ClassId, type RaceId, type Scores, type Skill } from './types';
-import { ARMOR, BACKGROUNDS, CLASSES, FULL_SLOTS, HALF_SLOTS, ITEMS, MAX_LEVEL, RACES, SKILL_ABILITY, SPELLS, WEAPONS, XP_LEVELS, type SpellDef, type WeaponDef } from './srd';
+import { ARMOR, BACKGROUNDS, CLASSES, ASI_LEVELS, FULL_SLOTS, HALF_SLOTS, ITEMS, MAX_LEVEL, RACES, SKILL_ABILITY, SPELLS, WEAPONS, XP_LEVELS, type SpellDef, type WeaponDef } from './srd';
 import { d20, die, roll } from './dice';
 
 export const mod = (score: number) => Math.floor((score - 10) / 2);
@@ -40,7 +40,7 @@ export function slotsFor(cls: ClassId, level: number): number[] {
 export function resourcesFor(ch: Pick<Character, 'cls' | 'level' | 'race' | 'scores'>): Record<string, number> {
   const r: Record<string, number> = {};
   if (ch.cls === 'fighter') { r.secondWind = 1; if (ch.level >= 2) r.actionSurge = 1; }
-  if (ch.cls === 'barbarian') r.rage = ch.level >= 3 ? 3 : 2;
+  if (ch.cls === 'barbarian') r.rage = ch.level >= 6 ? 4 : ch.level >= 3 ? 3 : 2;
   if (ch.cls === 'paladin') r.layOnHands = 5 * ch.level;
   if (ch.cls === 'bard') r.inspiration = Math.max(1, mod(ch.scores.cha));
   if (ch.cls === 'wizard') r.arcaneRecovery = 1;
@@ -83,7 +83,7 @@ export interface LevelUpResult { level: number; hpGain: number; hpRoll?: number;
 export function levelUp(ch: Character, hpMode: 'avg' | 'roll' = 'avg', asi?: Ability[]): LevelUpResult {
   if (ch.level >= MAX_LEVEL) return { level: ch.level, hpGain: 0, features: [], asi: false };
   ch.level += 1;
-  if (ch.level === 4) {
+  if (ASI_LEVELS.includes(ch.level)) {
     const picks = asi && asi.length ? asi : [CLASSES[ch.cls].priority[0], CLASSES[ch.cls].priority[0]];
     for (const a of picks) { ch.base[a] += 1; ch.scores[a] = Math.min(20, ch.scores[a] + 1); }
   }
@@ -95,7 +95,7 @@ export function levelUp(ch: Character, hpMode: 'avg' | 'roll' = 'avg', asi?: Abi
   ch.slots = [...ch.maxSlots];
   const old = ch.resources; ch.resources = { ...resourcesFor(ch) };
   for (const k of Object.keys(old)) if (k in ch.resources && k !== 'layOnHands') ch.resources[k] = Math.min(ch.resources[k], Math.max(old[k], ch.resources[k]));
-  return { level: ch.level, hpGain: gain, hpRoll: hpMode === 'roll' ? r : undefined, features: CLASSES[ch.cls].features[ch.level] ?? [], asi: ch.level === 4 };
+  return { level: ch.level, hpGain: gain, hpRoll: hpMode === 'roll' ? r : undefined, features: CLASSES[ch.cls].features[ch.level] ?? [], asi: ASI_LEVELS.includes(ch.level) };
 }
 
 export function levelForXp(xp: number): number {
@@ -114,6 +114,7 @@ export function armorClass(ch: Character, trinketAc = 0): number {
   else ac = 10 + dex;
   if (ch.equipped.shield) ac += 2;
   if (ch.cls === 'fighter' && armor) ac += 1; // Defense style
+  if (ch.cls === 'fighter' && ch.level >= 10) ac += 1; // second style
   const t = ch.equipped.trinket ? ITEMS[ch.equipped.trinket] : undefined;
   if (t?.acBonus) ac += t.acBonus;
   if (ch.conditions.some((c) => c.id === 'shielded')) ac += 2;
@@ -130,6 +131,7 @@ export function attackBonus(ch: Character, w = weaponOf(ch)): number {
   const a = attackAbility(ch, w);
   let b = mod(ch.scores[a]) + profBonus(ch.level) + (w.bonus ?? 0);
   if (w.ranged && ch.cls === 'ranger' && ch.level >= 2) b += 2;
+  if ((ch.cls === 'fighter' && ch.level >= 6) || (ch.cls === 'rogue' && ch.level >= 10)) b += 1;
   return b;
 }
 export function damageMod(ch: Character, w = weaponOf(ch)): number { return mod(ch.scores[attackAbility(ch, w)]) + (w.bonus ?? 0); }
@@ -139,7 +141,7 @@ export function skillMod(ch: Character, s: Skill): number {
   const base = mod(ch.scores[SKILL_ABILITY[s]]);
   const prof = ch.skills.includes(s);
   let m = base + (prof ? profBonus(ch.level) : 0);
-  if (prof && ch.cls === 'rogue' && (s === 'stealth' || s === 'sleight')) m += profBonus(ch.level); // Expertise
+  if (prof && ch.cls === 'rogue' && (s === 'stealth' || s === 'sleight' || (ch.level >= 6 && (s === 'perception' || s === 'deception')))) m += profBonus(ch.level); // Expertise
   if (!prof && ch.cls === 'bard' && ch.level >= 2) m += Math.floor(profBonus(ch.level) / 2); // Jack of all trades
   return m;
 }
@@ -147,6 +149,8 @@ export function saveMod(ch: Character, a: Ability): number {
   let m = mod(ch.scores[a]) + (ch.saves.includes(a) ? profBonus(ch.level) : 0);
   const t = ch.equipped.trinket ? ITEMS[ch.equipped.trinket] : undefined;
   if (t?.saveBonus) m += t.saveBonus;
+  if (ch.cls === 'fighter' && ch.level >= 9) m += 2;
+  if (ch.cls === 'paladin' && ch.level >= 6) m += Math.max(1, mod(ch.scores.cha));
   return m;
 }
 export function abilityCheckMod(ch: Character, a: Ability): number { return mod(ch.scores[a]); }

@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "verify:stories": "vite-node scripts/verify-stories.ts",
-    "apk": "bash scripts/build-apk.sh",
+    "apk": "bash scripts/build-apk.sh"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

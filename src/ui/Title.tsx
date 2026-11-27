@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { art, Modal } from './common';
 import { DmBubble } from './Overlays';
 import { slotMeta, SLOTS, type SlotId, loadGame } from '../engine/save';
-import { CLASSES } from '../engine/srd';
+import { CLASSES, RACES } from '../engine/srd';
 
 export const GAME_NAME = 'Dicebound Tales';
 
@@ -25,7 +25,8 @@ export function SlotList({ mode, onPick }: { mode: 'load' | 'save'; onPick: (slo
 
 export function Title({ onNew, onLoad, onAbout }: { onNew: () => void; onLoad: (s: SlotId) => boolean; onAbout: () => void }) {
   const [loading, setLoading] = useState(false);
-  const hasAuto = !!loadGame('auto');
+  const auto = loadGame('auto');
+  const hasAuto = !!auto;
   return (
     <div className="title-screen" data-testid="title">
       <img className="title-bg" src={art('cover')} alt="" />
@@ -37,6 +38,13 @@ export function Title({ onNew, onLoad, onAbout }: { onNew: () => void; onLoad: (
           <p className="tagline">Tales of Thalorin · narrated by Lyra</p>
         </div>
         <DmBubble />
+        {auto && (
+          <button className="title-profile" onClick={() => onLoad('auto')} data-testid="title-profile">
+            <img src={art(auto.hero.portrait)} alt="" />
+            <span><b>{auto.hero.name}</b><small>Lv {auto.hero.level} {RACES[auto.hero.race].name} {CLASSES[auto.hero.cls].name} · 🪙 {auto.gold}</small><small>📜 {auto.stats?.missions ?? 0} missions · 📖 {auto.stats?.tales ?? 0} tales · ✦ {auto.stats?.endings.length ?? 0} endings</small></span>
+            <em>Profile ›</em>
+          </button>
+        )}
         <div className="title-buttons">
           {hasAuto && <button className="btn primary" onClick={() => onLoad('auto')}>Continue</button>}
           <button className={`btn ${hasAuto ? '' : 'primary'}`} onClick={onNew}>New Hero</button>

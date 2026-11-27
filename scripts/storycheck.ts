@@ -63,7 +63,7 @@ export function staticCheck(a: Adventure, artFiles?: Set<string>): StaticReport 
 const CLS = Object.keys(CLASSES) as ClassId[];
 const RCS = Object.keys(RACES) as RaceId[];
 const WORLD_OPTIONS: Record<string, string[]> = {
-  gloamwood: ['healed', 'wild', 'burned', 'bound'], emberhollow: ['safe', 'burned', 'fearful'], grimfang: ['peace', 'broken', 'yours', 'rampant'], stonehorn: ['allied', 'hostile'],
+  gloamwood: ['healed', 'wild', 'burned', 'bound'], emberhollow: ['safe', 'burned', 'fearful'], grimfang: ['peace', 'broken', 'yours', 'rampant'], stonehorn: ['allied', 'hostile'], dragon: ['ally', 'truce', 'slain', 'tribute'],
 };
 
 /** A reasonable 'average player' policy used for simulation & balance stats. */
@@ -110,7 +110,9 @@ export function simulate(a: Adventure, runs = 1500, seed = 1234, forced = 0.3): 
     try {
       const cls = CLS[Math.floor(rng() * CLS.length)], race = RCS[Math.floor(rng() * RCS.length)];
       const bg = BACKGROUNDS[Math.floor(rng() * BACKGROUNDS.length)].id;
-      const hero = createCharacter({ name: 'Sim', race, cls, background: bg, portrait: CLASSES[cls].portrait, base: assignByPriority(STANDARD_ARRAY, cls) });
+      const mm = a.mission;
+      const lvl = mm ? mm.minLevel + Math.floor(rng() * (mm.maxLevel - mm.minLevel + 1)) : 1;
+      const hero = createCharacter({ name: 'Sim', race, cls, background: bg, portrait: CLASSES[cls].portrait, base: assignByPriority(STANDARD_ARRAY, cls), level: lvl });
       const s: GameState = newGame(hero, Math.floor(rng() * 60));
       for (const it of CLASSES[cls].kit) s.inventory.push({ id: it, qty: 1 });
       if (rng() < 0.5) s.inventory.push({ id: 'torch', qty: 1 });

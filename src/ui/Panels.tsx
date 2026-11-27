@@ -182,7 +182,7 @@ function Menu({ api, close }: { api: GameApi; close: () => void }) {
       <div className="setting"><span>Screen shake</span><Tabs value={st.shake ? 'on' : 'off'} onChange={(v) => api.setSettings({ ...st, shake: v === 'on' })} items={[{ id: 'on', label: 'On' }, { id: 'off', label: 'Off' }]} /></div>
       <div className="setting"><span>Difficulty</span><Tabs value={api.s.difficulty ?? 'normal'} onChange={(v: Difficulty) => { api.s.difficulty = v; api.refresh(); }} items={(Object.keys(DIFFICULTY) as Difficulty[]).map((d) => ({ id: d, label: DIFFICULTY[d].name }))} /></div>
       <p className="hint">Autosave is on: progress is saved after every choice.</p>
-      {api.s.adventure && !api.s.combat && <button className="btn wide" onClick={() => { api.s.adventure = undefined; api.s.node = undefined; api.go('select'); close(); }}>🗺 Abandon tale (back to tale list)</button>}
+      {api.s.adventure && !api.s.combat && <button className="btn wide" onClick={() => { api.s.adventure = undefined; api.s.node = undefined; api.s.combat = undefined; api.save('auto'); api.go('hub'); close(); }}>🗺 Abandon (back to Hero Profile)</button>}
       <button className="btn wide" onClick={() => { api.go('about'); close(); }}>📜 About & Credits</button>
       <button className="btn ghost wide" onClick={() => { api.save('auto'); api.go('title'); close(); }}>⏏ Title screen</button>
     </div>

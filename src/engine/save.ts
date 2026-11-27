@@ -1,5 +1,6 @@
 import type { GameState } from './types';
-import { ADVENTURES } from '../stories';
+import { ADVENTURES, MISSIONS } from '../stories';
+import { migrateProfile } from './profile';
 
 const PREFIX = 'dicebound.';
 export const SLOTS = ['auto', '1', '2', '3'] as const;
@@ -14,7 +15,7 @@ export function deserialize(raw: string): GameState | null {
     const s = JSON.parse(raw) as GameState;
     if (!s || s.version !== 1 || !s.hero) return null;
     s.log ??= []; s.flags ??= {}; s.world ??= {}; s.counters ??= {}; s.attitudes ??= {}; s.companions ??= {}; s.visited ??= {}; s.completed ??= {}; s.consequences ??= [];
-    return s;
+    return migrateProfile(s);
   } catch { return null; }
 }
 
@@ -31,8 +32,8 @@ export function loadGame(slot: SlotId): GameState | null {
 export function deleteSave(slot: SlotId) { store()?.removeItem(PREFIX + slot); }
 export function slotMeta(slot: SlotId): SlotMeta | null {
   const s = loadGame(slot); if (!s) return null;
-  const adv = ADVENTURES.find((a) => a.id === s.adventure);
-  return { slot, name: s.hero.name, cls: s.hero.cls, level: s.hero.level, where: adv ? adv.title : 'Between tales', updated: s.updated };
+  const adv = ADVENTURES.find((a) => a.id === s.adventure) ?? MISSIONS.find((a) => a.id === s.adventure);
+  return { slot, name: s.hero.name, cls: s.hero.cls, level: s.hero.level, where: adv ? (adv.kind === 'mission' ? `Mission: ${adv.title}` : adv.title) : 'Between tales', updated: s.updated };
 }
 export function hasAnySave(): boolean { return SLOTS.some((k) => !!store()?.getItem(PREFIX + k)); }
 

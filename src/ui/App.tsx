@@ -11,8 +11,11 @@ import { Create } from './Create';
 import { Select } from './Select';
 import { Play } from './Play';
 import { About } from './About';
+import { Hub } from './Hub';
+import { Missions } from './Missions';
+import { Shop } from './Shop';
 
-export type Screen = 'title' | 'create' | 'select' | 'play' | 'about';
+export type Screen = 'title' | 'create' | 'hub' | 'select' | 'missions' | 'shop' | 'play' | 'about';
 export interface GameApi {
   s: GameState;
   act: (fn: (s: GameState, ev: FxEvent[]) => void) => void;
@@ -62,21 +65,24 @@ export function App() {
   const api: GameApi | null = game.current ? {
     s: game.current, act, refresh: force, go: setScreen,
     save: (slot) => saveGame(game.current!, slot),
-    load: (slot) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen(g.adventure && g.node ? 'play' : 'select'); force(); return true; },
+    load: (slot) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen(g.adventure && g.node ? 'play' : 'hub'); force(); return true; },
     settings, setSettings: (x) => { setSettingsState(x); saveSettings(x); },
   } : null;
 
-  const startGame = (g: GameState) => { game.current = g; saveGame(g, 'auto'); setScreen('select'); force(); };
-  const loadSlot = (slot: SlotId) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen(g.adventure && g.node ? 'play' : 'select'); force(); return true; };
+  const startGame = (g: GameState) => { game.current = g; saveGame(g, 'auto'); setScreen('hub'); force(); };
+  const loadSlot = (slot: SlotId) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen(g.adventure && g.node ? 'play' : 'hub'); force(); return true; };
 
   return (
     <div className={`app ${fx.busy ? 'fx-busy' : ''}`}>
       <div className={`stage ${shakeKey ? 'shake-' + (shakeKey % 2) : ''}`} key={screen}>
         {screen === 'title' && <Title onNew={() => setScreen('create')} onLoad={loadSlot} onAbout={() => setScreen('about')} />}
         {screen === 'create' && <Create onDone={startGame} onBack={() => setScreen('title')} />}
+        {screen === 'hub' && api && <Hub api={api} />}
         {screen === 'select' && api && <Select api={api} />}
+        {screen === 'missions' && api && <Missions api={api} />}
+        {screen === 'shop' && api && <Shop api={api} />}
         {screen === 'play' && api && <Play api={api} />}
-        {screen === 'about' && <About onBack={() => setScreen(game.current ? (game.current.node ? 'play' : 'select') : 'title')} />}
+        {screen === 'about' && <About onBack={() => setScreen(game.current ? (game.current.node ? 'play' : 'hub') : 'title')} />}
       </div>
       <SpellFlash />
       <Floats />
