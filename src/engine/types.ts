@@ -178,6 +178,7 @@ export interface CombatState {
   actionsLeft?: number;
   xp?: number;
   dmgMult?: number;
+  snapKey?: string;
 }
 
 export type Difficulty = 'story' | 'normal' | 'hard';
@@ -207,7 +208,15 @@ export interface GameState {
   stats?: ProfileStats;
   board?: { offers: string[]; seed: number; refreshes: number; day: string };
   profileVersion?: number;
+  /** Redo charges (0..2). */
+  redo?: number;
+  /** Snapshot taken just before the last choice / combat turn; restored by a Redo. */
+  redoPoint?: { snap: string; label: string; at: number };
+  /** Set when the hero has died; the UI shows the death screen until a Redo or the archive. */
+  dead?: DeathInfo;
 }
+
+export interface DeathInfo { cause: string; place: string; tale: string; taleId: string; node: string; at: number; mission: boolean }
 
 // UI events emitted by the engine
 export type FxEvent =

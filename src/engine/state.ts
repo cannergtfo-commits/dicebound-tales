@@ -13,10 +13,10 @@ export function newGame(hero: Character, gold = 15): GameState {
   const now = Date.now();
   const inv: Record<string, number> = {};
   return {
-    version: 1, id: 'g' + now.toString(36), created: now, updated: now, hero, gold,
+    version: 1, id: 'g' + now.toString(36) + Math.floor(Math.random() * 1e6).toString(36), created: now, updated: now, hero, gold,
     inventory: Object.entries(inv).map(([id, qty]) => ({ id, qty })),
     companions: {}, flags: {}, counters: {}, attitudes: {}, world: {}, log: [], consequences: [], completed: {}, visited: {},
-    profileVersion: 2, stats: { missions: 0, tales: 0, foes: 0, goldEarned: 0, endings: [], missionsDone: {} },
+    profileVersion: 3, redo: 2, stats: { missions: 0, tales: 0, foes: 0, goldEarned: 0, endings: [], missionsDone: {} },
   };
 }
 
@@ -72,8 +72,8 @@ export function evalCond(s: GameState, c?: Cond): boolean {
   return true;
 }
 
-export function dm(ev: FxEvent[], cat: string) {
-  const l = dmLine(cat);
+export function dm(ev: FxEvent[], cat: string, vars: Record<string, string> = {}) {
+  const l = dmLine(cat, vars);
   if (l) ev.push({ type: 'dm', text: l.text, mood: l.mood });
 }
 

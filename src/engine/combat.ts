@@ -1,4 +1,5 @@
 import type { Ability, Character, CombatState, CombatantRef, ConditionId, DamageType, Difficulty, Encounter, FxEvent, GameState } from './types';
+import { markRedoPoint } from './redo';
 import { advLevel } from './state';
 import { ITEMS, MONSTERS, SPELLS, type MonsterAttack, type SpellDef } from './srd';
 import { COMPANIONS } from './companions';
@@ -205,6 +206,8 @@ export function advance(s: GameState, ev: FxEvent[]) {
     if (u.id === 'hero') {
       if (u.down) { deathSave(s, u, ev); if (checkOver(s, ev)) return; endTurn(s, ev); continue; }
       if (has(u, 'paralyzed') || has(u, 'stunned') || has(u, 'asleep')) { ev.push({ type: 'toast', text: `${u.name} can't act!`, kind: 'cond' }); endTurn(s, ev); continue; }
+      const key = `${s.combat.round}:${s.combat.turn}`;
+      if (s.combat.snapKey !== key) { s.combat.snapKey = key; markRedoPoint(s, `the start of your turn (round ${s.combat.round})`); }
       return; // wait for player input
     }
     if (!alive(u) || has(u, 'paralyzed') || has(u, 'stunned') || has(u, 'asleep')) { endTurn(s, ev); continue; }

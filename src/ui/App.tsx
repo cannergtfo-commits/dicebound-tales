@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import type { FxEvent, GameState } from '../engine/types';
 import { hpSnapshot, play, onIdle, useFx, setDm, setFxOptions, resetBanter, skipFx } from './fx';
-import { loadGame, saveGame, loadSettings, saveSettings, type Settings, type SlotId } from '../engine/save';
+import { archiveFallen, loadGame, saveGame, SLOTS, loadSettings, saveSettings, type Settings, type SlotId } from '../engine/save';
 import { dmLine } from '../dm/dm';
 import { DiceOverlay, Floats, MiniRoll, SpellFlash, Toasts } from './Overlays';
 import { Title } from './Title';
 import { enterNode } from '../engine/story';
 import { grantXp, joinCompanion } from '../engine/state';
+import { killHero } from '../engine/redo';
 import { Create } from './Create';
 import { Select } from './Select';
 import { Play } from './Play';
@@ -14,8 +15,10 @@ import { About } from './About';
 import { Hub } from './Hub';
 import { Missions } from './Missions';
 import { Shop } from './Shop';
+import { Death } from './Death';
+import { Fallen } from './Fallen';
 
-export type Screen = 'title' | 'create' | 'hub' | 'select' | 'missions' | 'shop' | 'play' | 'about';
+export type Screen = 'title' | 'create' | 'hub' | 'select' | 'missions' | 'shop' | 'play' | 'about' | 'fallen';
 export interface GameApi {
   s: GameState;
   act: (fn: (s: GameState, ev: FxEvent[]) => void) => void;
@@ -25,6 +28,8 @@ export interface GameApi {
   load: (slot: SlotId) => boolean;
   settings: Settings;
   setSettings: (x: Settings) => void;
+  /** Permadeath: archive the dead hero and go to hero creation. */
+  endHero: () => void;
 }
 
 export function App() {
@@ -42,10 +47,13 @@ export function App() {
     const s = game.current; if (!s) return;
     const before = hpSnapshot(s);
     const node = s.node;
+    const wasDead = !!s.dead;
     const ev: FxEvent[] = [];
     fn(s, ev);
     if (s.node !== node) resetBanter();
     saveGame(s, 'auto');
+    // death (and a Redo out of it) applies to every save slot of this hero: no reloading around permadeath
+    if (s.dead || wasDead) for (const slot of SLOTS) if (slot !== 'auto' && loadGame(slot)?.id === s.id) saveGame(s, slot);
     if (!ev.length) { force(); return; }
     play(ev, before);
     onIdle(force);
@@ -59,29 +67,38 @@ export function App() {
       xp: (n: number) => act((s, ev) => grantXp(s, n, ev)),
       join: (id: string) => act((s, ev) => joinCompanion(s, id, ev)),
       refresh: force,
+      kill: () => act((s, ev) => { killHero(s, { cause: 'Slain by a test hook', place: 'Somewhere', tale: 'Test', taleId: s.adventure ?? '', node: s.node ?? '', mission: false }, ev); }),
     };
   }, [act]);
 
   const api: GameApi | null = game.current ? {
     s: game.current, act, refresh: force, go: setScreen,
     save: (slot) => saveGame(game.current!, slot),
-    load: (slot) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen(g.adventure && g.node ? 'play' : 'hub'); force(); return true; },
+    load: (slot) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen((g.adventure && g.node) || g.dead ? 'play' : 'hub'); force(); return true; },
     settings, setSettings: (x) => { setSettingsState(x); saveSettings(x); },
+    endHero: () => {
+      const g = game.current; if (!g) return;
+      archiveFallen(g);
+      game.current = null; resetBanter();
+      const l = dmLine('newHeroAfterDeath'); if (l) setDm(l.text, l.mood);
+      setScreen('create'); force();
+    },
   } : null;
 
   const startGame = (g: GameState) => { game.current = g; saveGame(g, 'auto'); setScreen('hub'); force(); };
-  const loadSlot = (slot: SlotId) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen(g.adventure && g.node ? 'play' : 'hub'); force(); return true; };
+  const loadSlot = (slot: SlotId) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen((g.adventure && g.node) || g.dead ? 'play' : 'hub'); force(); return true; };
 
   return (
     <div className={`app ${fx.busy ? 'fx-busy' : ''}`}>
       <div className={`stage ${shakeKey ? 'shake-' + (shakeKey % 2) : ''}`} key={screen}>
-        {screen === 'title' && <Title onNew={() => setScreen('create')} onLoad={loadSlot} onAbout={() => setScreen('about')} />}
+        {screen === 'title' && <Title onNew={() => setScreen('create')} onLoad={loadSlot} onAbout={() => setScreen('about')} onFallen={() => setScreen('fallen')} />}
         {screen === 'create' && <Create onDone={startGame} onBack={() => setScreen('title')} />}
         {screen === 'hub' && api && <Hub api={api} />}
         {screen === 'select' && api && <Select api={api} />}
         {screen === 'missions' && api && <Missions api={api} />}
         {screen === 'shop' && api && <Shop api={api} />}
-        {screen === 'play' && api && <Play api={api} />}
+        {screen === 'play' && api && (api.s.dead ? <Death api={api} /> : <Play api={api} />)}
+        {screen === 'fallen' && <Fallen onBack={() => setScreen(game.current ? 'hub' : 'title')} />}
         {screen === 'about' && <About onBack={() => setScreen(game.current ? (game.current.node ? 'play' : 'hub') : 'title')} />}
       </div>
       <SpellFlash />

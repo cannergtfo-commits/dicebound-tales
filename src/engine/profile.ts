@@ -6,11 +6,11 @@ import { itemInfo } from './items';
 import { ITEMS } from './srd';
 import { mulberry32 } from './dice';
 
-export const PROFILE_VERSION = 2;
+export const PROFILE_VERSION = 3;
 
 /** Bring an older save up to the profile format (stats, board). Safe to call repeatedly. */
 export function migrateProfile(s: GameState): GameState {
-  if ((s.profileVersion ?? 1) < PROFILE_VERSION) {
+  if ((s.profileVersion ?? 1) < 2) {
     const st = stats(s);
     for (const [adv, end] of Object.entries(s.completed)) {
       if (!ADVENTURES.find((x) => x.id === adv)) continue;
@@ -19,6 +19,10 @@ export function migrateProfile(s: GameState): GameState {
     }
     s.profileVersion = PROFILE_VERSION;
   }
+  // v3: Redo charges (existing heroes start full), permadeath state
+  if (typeof s.redo !== 'number' || Number.isNaN(s.redo)) s.redo = 2;
+  s.redo = Math.max(0, Math.min(2, Math.floor(s.redo)));
+  s.profileVersion = PROFILE_VERSION;
   stats(s);
   return s;
 }

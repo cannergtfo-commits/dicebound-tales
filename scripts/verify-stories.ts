@@ -15,7 +15,7 @@ for (const a of [...ADVENTURES, ...MISSIONS]) {
     const missedM = st.endings.filter((e) => !sim.endingsHit[e]);
     const unv = a.nodes.map((n) => n.id).filter((id) => !sim.nodesHit.has(id));
     const tot = f ? f.win + f.lose + f.fled : 0;
-    missionStats.push(`  ${a.id.padEnd(16)} Lv ${a.mission!.minLevel}-${a.mission!.maxLevel}  static ${st.errors.length ? 'X' : 'ok'}  endings ${st.endings.length - missedM.length}/${st.endings.length}  nodes ${sim.nodesHit.size}/${st.nodes}  fight win ${tot ? Math.round((f!.win / tot) * 100) : 0}%`);
+    missionStats.push(`  ${a.id.padEnd(16)} Lv ${a.mission!.minLevel}-${a.mission!.maxLevel}  static ${st.errors.length ? 'X' : 'ok'}  endings ${st.endings.length - missedM.length}/${st.endings.length}  nodes ${sim.nodesHit.size}/${st.nodes}  fight win ${tot ? Math.round((f!.win / tot) * 100) : 0}%  deaths ${sim.deaths}/${sim.runs} redos ${sim.redos}`);
     st.errors.forEach((e) => missionStats.push('    X ' + e));
     if (st.errors.length || missedM.length || sim.stuck.length || sim.errors.length || sim.loops || unv.length) { fail = true; missionStats.push(`    X missed: ${missedM.join(',')} unvisited: ${unv.join(',')} stuck: ${sim.stuck.length} errors: ${sim.errors.slice(0, 2).join(' | ')}`); }
     continue;
@@ -28,7 +28,7 @@ for (const a of [...ADVENTURES, ...MISSIONS]) {
   console.log(`simulated runs: ${runs}; endings reached:`);
   for (const e of st.endings) console.log(`  ${sim.endingsHit[e] ? '✔' : '✖'} ${e}: ${sim.endingsHit[e] ?? 0}`);
   console.log(`nodes visited in simulation: ${sim.nodesHit.size}/${st.nodes}${unvisited.length ? '  (never visited: ' + unvisited.join(', ') + ')' : ''}`);
-  console.log(`stuck states: ${sim.stuck.length}${sim.stuck.length ? ' ' + [...new Set(sim.stuck)].join(', ') : ''}; loops: ${sim.loops}; runtime errors: ${sim.errors.length}`);
+  console.log(`stuck states: ${sim.stuck.length}${sim.stuck.length ? ' ' + [...new Set(sim.stuck)].join(', ') : ''}; loops: ${sim.loops}; runtime errors: ${sim.errors.length}; hero deaths (permadeath): ${sim.deaths}; redos used: ${sim.redos}`);
   sim.errors.slice(0, 5).forEach((e) => console.log('  ✖ ' + e));
   if (st.errors.length || missed.length || sim.stuck.length || sim.errors.length || sim.loops || unvisited.length) fail = true;
 }

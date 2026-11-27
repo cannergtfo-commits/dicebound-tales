@@ -5,6 +5,7 @@ import { CLASSES, ITEMS, MONSTERS, RACES, BACKGROUNDS, WEAPONS, ARMOR } from '..
 import { COMPANIONS } from '../src/engine/companions';
 import { createCharacter, assignByPriority, STANDARD_ARRAY } from '../src/engine/rules';
 import { newGame, applyLevelUp } from '../src/engine/state';
+import { canRedo, spendRedo } from '../src/engine/redo';
 import { startAdventure, choicesFor, choose, finishCombat, currentNode, campRest } from '../src/engine/story';
 import { isPlayerTurn, playerAct, enemies, allies, unit } from '../src/engine/combat';
 import { knownSpells } from '../src/engine/rules';
@@ -99,10 +100,10 @@ export function autoTurn(s: GameState, ev: FxEvent[]) {
   if (isPlayerTurn(s) && c.turn === before && ev.length === n0) playerAct(s, { kind: 'dodge' }, ev);
 }
 
-export interface SimReport { id: string; runs: number; endingsHit: Record<string, number>; nodesHit: Set<string>; stuck: string[]; loops: number; errors: string[]; fights: Record<string, { win: number; lose: number; fled: number; party: number }> }
+export interface SimReport { id: string; runs: number; endingsHit: Record<string, number>; nodesHit: Set<string>; stuck: string[]; loops: number; errors: string[]; deaths: number; redos: number; fights: Record<string, { win: number; lose: number; fled: number; party: number }> }
 
 export function simulate(a: Adventure, runs = 1500, seed = 1234, forced = 0.3): SimReport {
-  const rep: SimReport = { id: a.id, runs, endingsHit: {}, nodesHit: new Set(), stuck: [], loops: 0, errors: [], fights: {} };
+  const rep: SimReport = { id: a.id, runs, endingsHit: {}, nodesHit: new Set(), stuck: [], loops: 0, errors: [], deaths: 0, redos: 0, fights: {} };
   const master = mulberry32(seed);
   for (let r = 0; r < runs; r++) {
     const rng = mulberry32(Math.floor(master() * 2 ** 31));
@@ -145,6 +146,10 @@ export function simulate(a: Adventure, runs = 1500, seed = 1234, forced = 0.3): 
           if (!s.combat.over) { rep.errors.push(`${a.id}: combat stalled at ${s.node}`); break; }
           if (natural) { const f = (rep.fights[fnode] ??= { win: 0, lose: 0, fled: 0, party: 0 }); f[s.combat.over]++; f.party += psize; }
           finishCombat(s, ev);
+          if (s.dead) {
+            if (canRedo(s)) { spendRedo(s, ev); rep.redos++; continue; }
+            rep.deaths++; break;
+          }
           continue;
         }
         if (node.ending) { rep.endingsHit[node.id] = (rep.endingsHit[node.id] ?? 0) + 1; break; }

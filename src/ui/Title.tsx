@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { art, Modal } from './common';
 import { DmBubble } from './Overlays';
-import { slotMeta, SLOTS, type SlotId, loadGame } from '../engine/save';
+import { slotMeta, SLOTS, type SlotId, loadGame, loadFallen } from '../engine/save';
 import { CLASSES, RACES } from '../engine/srd';
 
 export const GAME_NAME = 'Dicebound Tales';
@@ -23,7 +23,8 @@ export function SlotList({ mode, onPick }: { mode: 'load' | 'save'; onPick: (slo
   );
 }
 
-export function Title({ onNew, onLoad, onAbout }: { onNew: () => void; onLoad: (s: SlotId) => boolean; onAbout: () => void }) {
+export function Title({ onNew, onLoad, onAbout, onFallen }: { onNew: () => void; onLoad: (s: SlotId) => boolean; onAbout: () => void; onFallen: () => void }) {
+  const fallen = loadFallen().length;
   const [loading, setLoading] = useState(false);
   const auto = loadGame('auto');
   const hasAuto = !!auto;
@@ -49,6 +50,7 @@ export function Title({ onNew, onLoad, onAbout }: { onNew: () => void; onLoad: (
           {hasAuto && <button className="btn primary" onClick={() => onLoad('auto')}>Continue</button>}
           <button className={`btn ${hasAuto ? '' : 'primary'}`} onClick={onNew}>New Hero</button>
           <button className="btn" onClick={() => setLoading(true)}>Load Game</button>
+          {fallen > 0 && <button className="btn ghost" onClick={onFallen} data-testid="title-fallen">🕯 Hall of the Fallen ({fallen})</button>}
           <button className="btn ghost" onClick={onAbout}>About & Credits</button>
         </div>
       </div>

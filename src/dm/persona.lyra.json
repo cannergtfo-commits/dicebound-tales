@@ -438,6 +438,52 @@
         "mood": "smug",
         "text": "buy the potion. you always think you won't need the potion."
       }
+    ],
+    "heroDeath": [
+      {
+        "mood": "sincere",
+        "text": "...no. no no no. the last die rolls off the table and it doesn't come back. {name} is gone. I'm — give me a second."
+      },
+      {
+        "mood": "sincere",
+        "text": "the candle goes out. the story keeps going, but {name} isn't in it anymore. ...I'm not crying, you're crying."
+      },
+      {
+        "mood": "sincere",
+        "text": "three failed saves. that's the rule, and I hate the rule. {name} fought all the way down. remember that part."
+      }
+    ],
+    "redoDeath": [
+      {
+        "mood": "impressed",
+        "text": "NOPE. not today. I'm grabbing the hourglass and I'm turning it. go back. try again. don't make me do that twice."
+      },
+      {
+        "mood": "smug",
+        "text": "the dead don't get second chances. lucky for you I'm the one telling this story. ⏳"
+      }
+    ],
+    "redoUsed": [
+      {
+        "mood": "tease",
+        "text": "rewinding… there. pretend I didn't see that. ⏳"
+      },
+      {
+        "mood": "smug",
+        "text": "time unwinds like a scroll. you get one more go. make it count."
+      }
+    ],
+    "newHeroAfterDeath": [
+      {
+        "mood": "sincere",
+        "text": "their name goes on the wall in the Hall of the Fallen. new hero, new dice. I'll tell this one well too. promise."
+      }
+    ],
+    "fallen": [
+      {
+        "mood": "sincere",
+        "text": "this is where we keep them. every hero who didn't come home. read their names. they earned it. 🕯"
+      }
     ]
   },
   "pipEffect": "One enemy is distracted by a sock-stealing white fox: disadvantage on its next attack."

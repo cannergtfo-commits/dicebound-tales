@@ -43,3 +43,61 @@ export function loadSettings(): Settings {
   try { return { fxSpeed: 'normal', shake: true, ...JSON.parse(store()?.getItem(SETTINGS_KEY) ?? '{}') }; } catch { return { fxSpeed: 'normal', shake: true }; }
 }
 export function saveSettings(x: Settings) { store()?.setItem(SETTINGS_KEY, JSON.stringify(x)); }
+
+// ---------------- Hall of the Fallen (read-only archive of dead heroes) ----------------
+export const FALLEN_KEY = PREFIX + 'fallen';
+export const FALLEN_VERSION = 1;
+export interface FallenHero {
+  v: number;
+  id: string;
+  hero: GameState['hero'];
+  gold: number;
+  inventory: GameState['inventory'];
+  stats: NonNullable<GameState['stats']>;
+  companions: { id: string; name: string; approval: number; inParty: boolean }[];
+  completed: Record<string, string>;
+  consequences: string[];
+  difficulty: string;
+  death: NonNullable<GameState['dead']>;
+  archived: number;
+}
+
+function migrateFallen(x: Partial<FallenHero>): FallenHero | null {
+  if (!x || typeof x !== 'object' || !x.hero || !x.death) return null;
+  return {
+    v: FALLEN_VERSION, id: x.id ?? `fallen-${x.archived ?? Date.now()}`, hero: x.hero, gold: x.gold ?? 0, inventory: x.inventory ?? [],
+    stats: { missions: 0, tales: 0, foes: 0, goldEarned: 0, endings: [], missionsDone: {}, ...(x.stats ?? {}) },
+    companions: x.companions ?? [], completed: x.completed ?? {}, consequences: x.consequences ?? [], difficulty: x.difficulty ?? 'normal',
+    death: x.death, archived: x.archived ?? x.death.at ?? Date.now(),
+  };
+}
+export function loadFallen(): FallenHero[] {
+  try {
+    const raw = JSON.parse(store()?.getItem(FALLEN_KEY) ?? '[]');
+    const list = Array.isArray(raw) ? raw : Array.isArray(raw?.heroes) ? raw.heroes : [];
+    return list.map(migrateFallen).filter((x: FallenHero | null): x is FallenHero => !!x).sort((a: FallenHero, b: FallenHero) => b.archived - a.archived);
+  } catch { return []; }
+}
+function writeFallen(list: FallenHero[]) { try { store()?.setItem(FALLEN_KEY, JSON.stringify(list)); } catch { /* storage full */ } }
+
+/** Snapshot the dead hero into the archive (read-only from then on). */
+export function fallenRecord(s: GameState): FallenHero {
+  return {
+    v: FALLEN_VERSION, id: `${s.id}-${s.dead?.at ?? Date.now()}`,
+    hero: JSON.parse(JSON.stringify(s.hero)), gold: s.gold, inventory: JSON.parse(JSON.stringify(s.inventory)),
+    stats: JSON.parse(JSON.stringify(s.stats ?? { missions: 0, tales: 0, foes: 0, goldEarned: 0, endings: [], missionsDone: {} })),
+    companions: Object.values(s.companions).filter((c) => c.met).map((c) => ({ id: c.id, name: c.char?.name ?? c.id, approval: c.approval, inParty: c.inParty })),
+    completed: { ...s.completed }, consequences: s.consequences.slice(-12), difficulty: s.difficulty ?? 'normal',
+    death: s.dead ?? { cause: 'Unknown', place: 'Unknown', tale: '', taleId: '', node: '', at: Date.now(), mission: false },
+    archived: Date.now(),
+  };
+}
+/** Permadeath: move the hero into the Hall of the Fallen and wipe every save slot holding them. */
+export function archiveFallen(s: GameState): FallenHero {
+  const rec = fallenRecord(s);
+  const list = loadFallen().filter((x) => x.id !== rec.id);
+  writeFallen([rec, ...list]);
+  for (const slot of SLOTS) { const g = loadGame(slot); if (g && g.id === s.id) deleteSave(slot); }
+  return rec;
+}
+export function deleteFallen(id: string) { writeFallen(loadFallen().filter((x) => x.id !== id)); }

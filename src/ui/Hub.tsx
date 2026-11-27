@@ -2,6 +2,9 @@ import { useState } from 'react';
 import type { GameApi } from './App';
 import { art, Modal } from './common';
 import { DmBubble } from './Overlays';
+import { RedoPips } from './Redo';
+import { MAX_REDO, redoCount } from '../engine/redo';
+import { loadFallen } from '../engine/save';
 import { Panels, PartyStrip, type PanelId } from './Panels';
 import { WorldChips } from './Ending';
 import { CLASSES, RACES, XP_LEVELS, MAX_LEVEL } from '../engine/srd';
@@ -15,6 +18,7 @@ import { GAME_NAME } from './Title';
 /** The Hero Profile: the persistent home screen between tales and missions. */
 export function Hub({ api }: { api: GameApi }) {
   const s = api.s; const h = s.hero; const st = stats(s);
+  const fallenN = loadFallen().length;
   const [panel, setPanel] = useState<PanelId | null>(null);
   const [edit, setEdit] = useState(false);
   const [showEnds, setShowEnds] = useState(false);
@@ -35,7 +39,7 @@ export function Hub({ api }: { api: GameApi }) {
             <h2 className="profile-name">{h.name} <button className="link-btn" onClick={() => setEdit(true)}>✎</button></h2>
             <div className="profile-sub">{RACES[h.race].name} {CLASSES[h.cls].name} · Level {h.level}{h.level >= MAX_LEVEL ? ' (max)' : ''}</div>
             <div className="xpbar"><i style={{ width: `${xpPct}%` }} /><span>{nxt ? `${h.xp} / ${nxt} XP` : `${h.xp} XP · max level`}</span></div>
-            <div className="profile-vitals"><span>❤️ {h.hp}/{h.maxHp}</span><span>🛡 AC {armorClass(h)}</span><span>🪙 {s.gold}</span></div>
+            <div className="profile-vitals"><span>❤️ {h.hp}/{h.maxHp}</span><span>🛡 AC {armorClass(h)}</span><span>🪙 {s.gold}</span><span className="hub-redo" data-testid="hub-redo">⏪ <RedoPips n={redoCount(s)} /> {redoCount(s)}/{MAX_REDO}</span></div>
           </div>
         </div>
         <div className="equip-strip">
@@ -54,6 +58,7 @@ export function Hub({ api }: { api: GameApi }) {
           <button className="btn" onClick={() => setPanel('bag')}>🎒 Inventory</button>
           <button className="btn" onClick={() => setPanel('party')}>👥 Party</button>
         </div>
+        <button className="btn wide fallen-btn" onClick={() => api.go('fallen')} data-testid="go-fallen">🕯 Hall of the Fallen{fallenN ? ` (${fallenN})` : ''}<small>Heroes who did not come home. Death is permanent here.</small></button>
         <h3 className="sec-title">Deeds</h3>
         <div className="stat-grid" data-testid="stats">
           <div><b>{st.missions}</b><small>Missions completed</small></div>

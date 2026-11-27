@@ -10,6 +10,8 @@ import { EndingCard } from './Ending';
 import { Combat } from './Combat';
 import { LevelUp } from './LevelUp';
 import { dmLine } from '../dm/dm';
+import { RedoBar } from './Redo';
+import { clearRedoPoint } from '../engine/redo';
 
 export function Play({ api }: { api: GameApi }) {
   const s = api.s;
@@ -26,7 +28,7 @@ export function Play({ api }: { api: GameApi }) {
   useEffect(() => { if (showLevelUp) setLvlOpen(true); }, [showLevelUp]);
 
   const backToTales = () => {
-    s.adventure = undefined; s.node = undefined; api.save('auto');
+    s.adventure = undefined; s.node = undefined; clearRedoPoint(s); api.save('auto');
     const l = dmLine('outro'); if (l) setDm(l.text, l.mood);
     api.go(adv.kind === 'mission' ? 'missions' : 'hub');
   };
@@ -49,6 +51,7 @@ export function Play({ api }: { api: GameApi }) {
         </div>
       )}
       {adv.kind === 'mission' && <div className="clock-bar mission-bar">📜 Mission · {adv.mission?.giver}</div>}
+      <div className="redo-row"><RedoBar api={api} /></div>
       {s.combat ? (
         <Combat api={api} />
       ) : (

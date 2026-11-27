@@ -7,6 +7,8 @@ import { art, Tabs } from './common';
 import { itemInfo } from '../engine/items';
 import { SHOP, SHOP_CATS, buy, sell, sellPrice, type ShopCat } from '../engine/profile';
 import { itemQty } from '../engine/state';
+import { buyRedo, MAX_REDO, redoCount, redoPrice } from '../engine/redo';
+import { RedoPips } from './Redo';
 import { ITEMS } from '../engine/srd';
 
 export function Shop({ api }: { api: GameApi }) {
@@ -24,6 +26,7 @@ export function Shop({ api }: { api: GameApi }) {
           <DmBubble compact />
           <Tabs value={mode} onChange={setMode} items={[{ id: 'buy', label: 'Buy' }, { id: 'sell', label: `Sell (${sellable.length})` }]} />
           {mode === 'buy' && <>
+            <Hourglass api={api} />
             <div className="cat-row">{SHOP_CATS.map((c) => <button key={c} className={`chip ${c === cat ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>
             <div className="items shop-items">
               {SHOP.filter((x) => x.cat === cat).map((x) => { const it = itemInfo(x.id); const locked = s.hero.level < x.minLevel; const owned = itemQty(s, x.id); return (
@@ -48,6 +51,22 @@ export function Shop({ api }: { api: GameApi }) {
           </div>}
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Redo charges for sale: hard cap of 2. */
+function Hourglass({ api }: { api: GameApi }) {
+  const s = api.s; const n = redoCount(s); const price = redoPrice(s.hero.level); const full = n >= MAX_REDO;
+  return (
+    <div className={`item hourglass ${full ? 'full' : ''}`} data-testid="shop-redo">
+      <span className="item-icon">⏳</span>
+      <div className="item-body">
+        <b>Hourglass of Second Chances <RedoPips n={n} /></b>
+        <small>Adds 1 Redo charge: rewind your last choice, dice roll or combat turn, even a fatal one. You can hold at most {MAX_REDO}.</small>
+        {full ? <small className="req ok">Your hourglass is full ({n}/{MAX_REDO}). Use a Redo before buying another.</small> : <small className="req">You hold {n}/{MAX_REDO}. Price rises with your level.</small>}
+      </div>
+      <div className="item-acts"><button className="btn tiny primary" disabled={full || s.gold < price} onClick={() => api.act((g, ev) => { buyRedo(g, ev); })} data-testid="buy-redo">{full ? 'Full' : `🪙 ${price}`}</button></div>
     </div>
   );
 }
