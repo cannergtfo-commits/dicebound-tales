@@ -1,0 +1,154 @@
+import type { Adventure, Choice, FxEvent, GameState, StoryNode } from './types';
+import { ABILITY_NAME, SKILL_NAME } from './srd';
+import { abilityCheckMod, check, longRest, saveMod, skillMod } from './rules';
+import { applyEffects, dm, ensureLevel, evalCond, hasItem, log, party } from './state';
+import { startCombat } from './combat';
+import { COMPANIONS } from './companions';
+import { ADVENTURES } from '../stories';
+import { rand } from './dice';
+
+export function adventure(id: string): Adventure { const a = ADVENTURES.find((x) => x.id === id); if (!a) throw new Error('No adventure ' + id); return a; }
+const nodeCache = new Map<string, Map<string, StoryNode>>();
+export function getNode(advId: string, nodeId: string): StoryNode {
+  let m = nodeCache.get(advId);
+  if (!m) { m = new Map(adventure(advId).nodes.map((n) => [n.id, n])); nodeCache.set(advId, m); }
+  const n = m.get(nodeId); if (!n) throw new Error(`Missing node ${advId}/${nodeId}`);
+  return n;
+}
+export function currentNode(s: GameState): StoryNode | undefined { return s.adventure && s.node ? getNode(s.adventure, s.node) : undefined; }
+
+export function fill(s: GameState, t: string): string {
+  return t.replace(/\{name\}/g, s.hero.name).replace(/\{class\}/g, s.hero.cls).replace(/\{race\}/g, s.hero.race);
+}
+export function nodeText(s: GameState, n: StoryNode): string[] {
+  const out = [...n.text];
+  for (const v of n.variants ?? []) if (evalCond(s, v.if)) out.push(v.text);
+  return out.map((t) => fill(s, t));
+}
+
+export function startAdventure(s: GameState, advId: string, ev: FxEvent[]) {
+  const a = adventure(advId);
+  s.adventure = advId;
+  // clear visited flags for this adventure (replay)
+  for (const k of Object.keys(s.visited)) if (k.startsWith(advId + ':')) delete s.visited[k];
+  ensureLevel(s, a.minLevel, ev);
+  for (const ch of party(s)) longRest(ch);
+  s.counters['rests_' + advId] = 0;
+  log(s, `— ${a.title} —`, 'system');
+  dm(ev, 'adventureStart');
+  enterNode(s, a.start, ev);
+}
+
+export function enterNode(s: GameState, id: string, ev: FxEvent[]) {
+  const n = getNode(s.adventure!, id);
+  s.node = id;
+  const key = `${s.adventure}:${id}`;
+  const first = !s.visited[key];
+  s.visited[key] = true;
+  if (n.title) log(s, n.title, 'system');
+  log(s, nodeText(s, n).join(' '), 'story');
+  if (first) applyEffects(s, n.onEnter, ev);
+  for (const b of n.banter ?? []) {
+    if (s.companions[b.who]?.inParty && evalCond(s, b.if)) ev.push({ type: 'banter', who: b.who, text: fill(s, b.text) });
+  }
+  if (n.ending) {
+    s.completed[s.adventure!] = n.ending.id;
+    const cat = n.ending.tone === 'defeat' ? 'death' : n.ending.tone === 'dark' ? 'endingDark' : n.ending.tone === 'bitter' ? 'endingBitter' : 'endingGood';
+    dm(ev, cat);
+  }
+  if (n.combat) startCombat(s, n.combat, id, ev);
+}
+
+export interface ChoiceView { choice: Choice; index: number; enabled: boolean; label: string; tag?: string; hint?: string }
+export function choicesFor(s: GameState): ChoiceView[] {
+  const n = currentNode(s); if (!n || s.combat) return [];
+  const list = n.choices ?? (n.next ? [{ text: 'Continue', goto: n.next }] : []);
+  const out: ChoiceView[] = [];
+  list.forEach((c, i) => {
+    const ok = evalCond(s, c.if);
+    if (!ok && !c.lockedHint) return;
+    out.push({ choice: c, index: i, enabled: ok, label: fill(s, c.text), tag: c.tag ?? checkTag(s, c), hint: ok ? undefined : c.lockedHint });
+  });
+  return out;
+}
+
+export function checkTag(s: GameState, c: Choice): string | undefined {
+  if (!c.check) return undefined;
+  const k = c.check;
+  const name = k.skill ? SKILL_NAME[k.skill] : k.save ? `${ABILITY_NAME[k.save]} save` : ABILITY_NAME[k.ability!];
+  const m = checkMod(s, c);
+  return `${name} ${m >= 0 ? '+' : ''}${m} · DC ${k.dc}`;
+}
+function checkMod(s: GameState, c: Choice) {
+  const k = c.check!;
+  return k.skill ? skillMod(s.hero, k.skill) : k.save ? saveMod(s.hero, k.save) : abilityCheckMod(s.hero, k.ability!);
+}
+
+export function choose(s: GameState, index: number, ev: FxEvent[]) {
+  const n = currentNode(s)!;
+  const list = n.choices ?? (n.next ? [{ text: 'Continue', goto: n.next }] : []);
+  const c = list[index];
+  if (!c || !evalCond(s, c.if)) return;
+  log(s, `▸ ${fill(s, c.text)}`, 'party');
+  applyEffects(s, c.effects, ev);
+  let goto = c.goto;
+  if (c.check) {
+    const k = c.check;
+    const adv = !!k.adv && evalCond(s, k.adv);
+    const dis = !!k.dis && evalCond(s, k.dis);
+    const bootsAdv = k.skill === 'stealth' && hasItem(s, 'elvenboots');
+    const m = checkMod(s, c);
+    const r = check(m, k.dc, adv || bootsAdv, dis, s.hero.race === 'halfling');
+    const notes: string[] = [];
+    if (adv && k.advNote) notes.push(fill(s, k.advNote));
+    if (bootsAdv) notes.push('Boots of Elvenkind');
+    if (dis && k.disNote) notes.push(fill(s, k.disNote));
+    if (r.d.rerolledOne) notes.push('Lucky! rerolled a 1');
+    const label = k.skill ? SKILL_NAME[k.skill] : k.save ? `${ABILITY_NAME[k.save]} save` : `${ABILITY_NAME[k.ability!]} check`;
+    ev.push({ type: 'roll', label, dice: r.d.dice, kept: r.d.kept, mod: m, total: r.total, dc: k.dc, vsLabel: 'DC', success: r.success, crit: r.crit, fumble: r.fumble, adv: r.d.adv, notes, who: 'hero' });
+    log(s, `${label}: ${r.d.kept}${m >= 0 ? '+' : ''}${m} = ${r.total} vs DC ${k.dc} → ${r.success ? 'success' : 'fail'}`, 'roll');
+    if (r.crit) dm(ev, 'crit');
+    else if (r.fumble) { dm(ev, 'fumble'); dm(ev, 'fumbleSave'); }
+    else if (c.clever && r.success) dm(ev, 'clever');
+    else if (rand() < 0.55) dm(ev, r.success ? 'checkSuccess' : 'checkFail');
+    applyEffects(s, r.success ? k.successEffects : k.failEffects, ev);
+    goto = r.success ? k.success : k.fail;
+  } else if (c.clever) dm(ev, 'clever');
+  else if (list.length > 1 && rand() < 0.18) dm(ev, 'choice');
+  if (goto) enterNode(s, goto, ev);
+}
+
+/** Called by the UI once combat events have been shown. */
+export function finishCombat(s: GameState, ev: FxEvent[]) {
+  const c = s.combat; if (!c || !c.over) return;
+  const enc = c.encounter;
+  s.combat = undefined;
+  for (const ch of party(s)) { ch.hp = Math.max(1, ch.hp); ch.conditions = []; }
+  if (c.over === 'win') {
+    // catch your breath: a quarter of max HP back after a victory
+    for (const ch of party(s)) { const b = ch.hp; ch.hp = Math.min(ch.maxHp, ch.hp + Math.ceil(ch.maxHp / 4)); if (ch.hp > b) ev.push({ type: 'heal', target: ch.id, amount: ch.hp - b, hpAfter: ch.hp }); }
+  }
+  if (c.over === 'win') enterNode(s, enc.win, ev);
+  else if (c.over === 'fled') enterNode(s, enc.flee ?? enc.lose, ev);
+  else { s.hero.hp = 1; enterNode(s, enc.lose, ev); }
+}
+
+export const RESTS_PER_ADVENTURE = 2;
+export function restsLeft(s: GameState): number { return s.adventure ? RESTS_PER_ADVENTURE - (s.counters['rests_' + s.adventure] ?? 0) : 0; }
+/** Player-initiated short rest (limited per adventure; not allowed in combat or at endings). */
+export function campRest(s: GameState, ev: FxEvent[]): boolean {
+  const n = currentNode(s);
+  if (s.combat || !n || n.ending || restsLeft(s) <= 0) return false;
+  s.counters['rests_' + s.adventure] = (s.counters['rests_' + s.adventure] ?? 0) + 1;
+  applyEffects(s, [{ rest: 'short' }], ev);
+  dm(ev, 'rest');
+  return true;
+}
+
+export function companionsSummary(s: GameState): string[] {
+  return Object.values(s.companions).filter((c) => c.met).map((c) => {
+    const d = COMPANIONS[c.id];
+    const mood = c.left ? 'left you' : c.approval >= 5 ? 'devoted' : c.approval >= 2 ? 'friendly' : c.approval <= -2 ? 'wary' : 'neutral';
+    return `${d.name}: ${mood}${c.inParty ? ' (in party)' : ''}`;
+  });
+}

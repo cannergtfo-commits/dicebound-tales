@@ -1,0 +1,9 @@
+node_modules
+dist
+android/app/build
+android/.gradle
+android/build
+android/local.properties
+*.apk
+!release-apk/*.apk
+art-src

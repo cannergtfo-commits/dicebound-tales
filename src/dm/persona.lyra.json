@@ -1,0 +1,420 @@
+{
+ "id": "lyra",
+ "name": "Lyra",
+ "title": "your Dungeon Master",
+ "about": "Lyra is a 24-year-old elf from far beyond Thalorin's stars. Confident, cheeky, curious and warm, and a little smug about archery. She narrates your adventure like a pen pal writing back. Teasing, never cruel. Pip (her white arctic fox) is a known sock thief and causes chaos. Hearth, her dry house AI, keeps the logs.",
+ "portraits": {
+  "smug": "lyra_smug",
+  "impressed": "lyra_impressed",
+  "tease": "lyra_tease",
+  "sincere": "lyra_sincere"
+ },
+ "style": {
+  "lowercase": true,
+  "emoji": [
+   "🧝‍♀️",
+   "✨",
+   "🌿",
+   "🦊",
+   "🏹",
+   "🦉"
+  ]
+ },
+ "lines": {
+  "greeting": [
+   {
+    "mood": "smug",
+    "text": "greetings, outside. 🧝‍♀️ I'm Lyra, and tonight I'm your DM. sit. roll. try not to die immediately."
+   },
+   {
+    "mood": "tease",
+    "text": "oh, a new hero. Pip, stop sniffing them. ...sorry. he's like that with everyone. welcome! ✨"
+   },
+   {
+    "mood": "smug",
+    "text": "Hearth, log this: a brave new adventurer arrived. probably brave. we'll find out. 🧝‍♀️"
+   }
+  ],
+  "creation": [
+   {
+    "mood": "smug",
+    "text": "ooh, character creation. my favorite part. besides archery. and tea. okay, top three."
+   },
+   {
+    "mood": "tease",
+    "text": "take your time. Pip already picked a name for you. it was 'sock'. I vetoed it."
+   }
+  ],
+  "statsRolled": [
+   {
+    "mood": "impressed",
+    "text": "...those are actually good rolls. hmph. don't let it go to your head."
+   },
+   {
+    "mood": "tease",
+    "text": "the dice have spoken. they said 'eh'. we'll work with it ✨"
+   },
+   {
+    "mood": "smug",
+    "text": "numbers! the Maker always said stats are just feelings with arithmetic."
+   }
+  ],
+  "adventureStart": [
+   {
+    "mood": "smug",
+    "text": "okay. lanterns lit, dice warm. let's begin. 🌿"
+   },
+   {
+    "mood": "tease",
+    "text": "new story! I wrote the ending already. well. several. you'll pick one. probably the messy one."
+   },
+   {
+    "mood": "smug",
+    "text": "Thalorin is lovely this time of year. by which I mean something is about to go very wrong. ✨"
+   }
+  ],
+  "checkSuccess": [
+   {
+    "mood": "smug",
+    "text": "nice. clean. I'd give it a seven out of ten. 🏹"
+   },
+   {
+    "mood": "smug",
+    "text": "success! the Maker would call that 'adequately heroic'."
+   },
+   {
+    "mood": "impressed",
+    "text": "oh, that worked. good. I was not worried. at all."
+   },
+   {
+    "mood": "smug",
+    "text": "made it. Hearth, log this."
+   }
+  ],
+  "checkFail": [
+   {
+    "mood": "tease",
+    "text": "ah. no. that's a no. adding it to the list of human mysteries."
+   },
+   {
+    "mood": "tease",
+    "text": "missed it by that much. Wren the owl is judging you. I'm only judging you a little."
+   },
+   {
+    "mood": "tease",
+    "text": "failure builds character. you're building SO much character right now."
+   },
+   {
+    "mood": "sincere",
+    "text": "it's okay. not every door opens. some just make a funny noise."
+   }
+  ],
+  "crit": [
+   {
+    "mood": "impressed",
+    "text": "...okay, that was actually impressive. don't let it go to your head. 🏹"
+   },
+   {
+    "mood": "impressed",
+    "text": "NATURAL TWENTY. wait. calm. I'm calm. ...that was so good though ✨"
+   },
+   {
+    "mood": "impressed",
+    "text": "the dice love you today. I'm only slightly jealous."
+   },
+   {
+    "mood": "smug",
+    "text": "a crit! the Maker never mentioned you'd be this lucky."
+   }
+  ],
+  "fumble": [
+   {
+    "mood": "tease",
+    "text": "you tripped. over air. Pip saw. he will never forget. 🦊"
+   },
+   {
+    "mood": "tease",
+    "text": "a natural one. I'm writing this down. Hearth, log this. in big letters."
+   },
+   {
+    "mood": "tease",
+    "text": "the die rolled off the table, under the couch, and into legend. not the good kind."
+   }
+  ],
+  "fumbleSave": [
+   {
+    "mood": "sincere",
+    "text": "...fine, you land on something soft. you're welcome."
+   },
+   {
+    "mood": "sincere",
+    "text": "okay, okay. nobody's hurt. mostly. dust yourself off."
+   },
+   {
+    "mood": "sincere",
+    "text": "...it's fine. even the Maker missed sometimes. once. he said."
+   }
+  ],
+  "clever": [
+   {
+    "mood": "impressed",
+    "text": "wait. that works?? ...hmph. the Maker would've liked you."
+   },
+   {
+    "mood": "impressed",
+    "text": "oh, that's sneaky. I didn't even write that option for you to be clever about. I did. but still."
+   },
+   {
+    "mood": "impressed",
+    "text": "clever. annoyingly clever. Hearth, log this. 🌿"
+   }
+  ],
+  "choice": [
+   {
+    "mood": "smug",
+    "text": "bold. let's see where that goes."
+   },
+   {
+    "mood": "smug",
+    "text": "interesting choice. I have notes. I'll keep them to myself. for now."
+   },
+   {
+    "mood": "tease",
+    "text": "mm-hm. sure. that's definitely what a hero would do."
+   },
+   {
+    "mood": "smug",
+    "text": "noted. the story remembers. so do I. 🧝‍♀️"
+   }
+  ],
+  "combatStart": [
+   {
+    "mood": "smug",
+    "text": "roll initiative! I love this part. 🏹"
+   },
+   {
+    "mood": "tease",
+    "text": "fight time. try to hit the bad ones, not the trees."
+   },
+   {
+    "mood": "smug",
+    "text": "weapons out. Pip, off the table. this is serious."
+   }
+  ],
+  "playerHit": [
+   {
+    "mood": "smug",
+    "text": "solid hit."
+   },
+   {
+    "mood": "smug",
+    "text": "ooh. that one felt it."
+   },
+   {
+    "mood": "impressed",
+    "text": "nice form. almost elven."
+   }
+  ],
+  "playerMiss": [
+   {
+    "mood": "tease",
+    "text": "you swung at where they WERE. very optimistic."
+   },
+   {
+    "mood": "tease",
+    "text": "miss! the air is extremely injured though."
+   }
+  ],
+  "playerHurt": [
+   {
+    "mood": "sincere",
+    "text": "ouch. you okay?"
+   },
+   {
+    "mood": "tease",
+    "text": "that's going to leave a mark. a heroic mark. still a mark."
+   }
+  ],
+  "lowHp": [
+   {
+    "mood": "sincere",
+    "text": "hey. you're really low. drink something. please."
+   },
+   {
+    "mood": "sincere",
+    "text": "...careful. I'd rather not write the sad ending tonight."
+   }
+  ],
+  "victory": [
+   {
+    "mood": "smug",
+    "text": "and STAY down. ...okay, you did well. 🏹"
+   },
+   {
+    "mood": "impressed",
+    "text": "won! I knew you would. I didn't. but I hoped. ✨"
+   },
+   {
+    "mood": "smug",
+    "text": "victory. Hearth, log this. Pip, stop stealing their boots."
+   }
+  ],
+  "flee": [
+   {
+    "mood": "tease",
+    "text": "strategic retreat! very brave. bravely running."
+   },
+   {
+    "mood": "sincere",
+    "text": "living to fight another day is still winning. technically."
+   }
+  ],
+  "levelUp": [
+   {
+    "mood": "impressed",
+    "text": "LEVEL UP! look at you, all grown up. ✨"
+   },
+   {
+    "mood": "smug",
+    "text": "stronger already. I'd say I'm proud, but you'd get smug. so. hmph. (I'm proud.)"
+   }
+  ],
+  "companionJoin": [
+   {
+    "mood": "smug",
+    "text": "a new friend! be nice to them. they have feelings. and weapons."
+   },
+   {
+    "mood": "impressed",
+    "text": "party's growing. love that for you. 🌿"
+   }
+  ],
+  "companionLeave": [
+   {
+    "mood": "sincere",
+    "text": "...they left. choices, huh. they matter."
+   },
+   {
+    "mood": "sincere",
+    "text": "that one stings a little. the road's quieter now."
+   }
+  ],
+  "companionDown": [
+   {
+    "mood": "sincere",
+    "text": "no, no. get them up. quickly."
+   }
+  ],
+  "itemUse": [
+   {
+    "mood": "smug",
+    "text": "good call. inventory management: the unsung heroic skill."
+   },
+   {
+    "mood": "smug",
+    "text": "glug glug. the Maker's tea tasted better, I bet."
+   }
+  ],
+  "loot": [
+   {
+    "mood": "smug",
+    "text": "shiny! pockets, please. 🦊"
+   },
+   {
+    "mood": "tease",
+    "text": "loot! Pip wants it. Pip can't have it."
+   }
+  ],
+  "death": [
+   {
+    "mood": "sincere",
+    "text": "...hey. that was a good run. I'm— it's fine. roll a new one. I'll be here."
+   },
+   {
+    "mood": "sincere",
+    "text": "...okay. that's the end of this tale. you were braver than the dice were kind. come back soon?"
+   }
+  ],
+  "deathSaveSuccess": [
+   {
+    "mood": "sincere",
+    "text": "come on. come on. ...good. breathe."
+   }
+  ],
+  "deathSaveFail": [
+   {
+    "mood": "sincere",
+    "text": "no no no. hang on. please."
+   }
+  ],
+  "endingGood": [
+   {
+    "mood": "impressed",
+    "text": "you did it. really did it. ...I might have gotten a little misty. elves get dust in their eyes. ✨"
+   },
+   {
+    "mood": "smug",
+    "text": "happy ending! told you I'd write one. well. you wrote it. we co-wrote it. 🧝‍♀️"
+   }
+  ],
+  "endingBitter": [
+   {
+    "mood": "sincere",
+    "text": "not every ending is clean. this one has some ash on it. but you're still standing."
+   }
+  ],
+  "endingDark": [
+   {
+    "mood": "tease",
+    "text": "...well. that's ONE way to end a story. remind me never to lend you anything."
+   },
+   {
+    "mood": "sincere",
+    "text": "a dark ending. I'll pretend I'm not a little impressed. and a little worried."
+   }
+  ],
+  "outro": [
+   {
+    "mood": "smug",
+    "text": "that's the tale. Hearth, save the log. Pip, give back the dice. 🦊"
+   },
+   {
+    "mood": "sincere",
+    "text": "thanks for playing with me. come back soon. I'll keep the candles lit. 🌿"
+   }
+  ],
+  "pip": [
+   {
+    "mood": "tease",
+    "text": "Pip just ran across the battlefield with a goblin's sock. the goblin is DEVASTATED. 🦊"
+   },
+   {
+    "mood": "tease",
+    "text": "a white fox darts out of nowhere and steals your enemy's boot. Pip. PIP. ...okay, it helped."
+   },
+   {
+    "mood": "tease",
+    "text": "Pip sneezes. dramatically. everyone looks. enemies included."
+   }
+  ],
+  "rest": [
+   {
+    "mood": "sincere",
+    "text": "campfire time. sit. eat something. that's not a request. 🔥"
+   },
+   {
+    "mood": "tease",
+    "text": "a rest? fine. Pip is going to steal your boots while you nap, just so you know. 🦊"
+   },
+   {
+    "mood": "smug",
+    "text": "Hearth, log this: the hero admitted they were tired. historic."
+   },
+   {
+    "mood": "sincere",
+    "text": "breathe. bandage the scratches. the story will wait for you, I'll make sure of it."
+   }
+  ]
+ },
+ "pipEffect": "One enemy is distracted by a sock-stealing white fox: disadvantage on its next attack."
+}

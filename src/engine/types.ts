@@ -1,0 +1,203 @@
+export type Ability = 'str' | 'dex' | 'con' | 'int' | 'wis' | 'cha';
+export const ABILITIES: Ability[] = ['str', 'dex', 'con', 'int', 'wis', 'cha'];
+export type Scores = Record<Ability, number>;
+
+export type Skill =
+  | 'acrobatics' | 'animal' | 'arcana' | 'athletics' | 'deception' | 'history'
+  | 'insight' | 'intimidation' | 'investigation' | 'medicine' | 'nature' | 'perception'
+  | 'performance' | 'persuasion' | 'religion' | 'sleight' | 'stealth' | 'survival';
+
+export type ClassId = 'fighter' | 'barbarian' | 'rogue' | 'paladin' | 'ranger' | 'cleric' | 'wizard' | 'bard';
+export type RaceId = 'human' | 'elf' | 'dwarf' | 'halfling' | 'halforc' | 'dragonborn' | 'tiefling';
+export type DamageType = 'slashing' | 'piercing' | 'bludgeoning' | 'fire' | 'cold' | 'radiant' | 'necrotic' | 'poison' | 'acid' | 'psychic' | 'thunder' | 'force' | 'lightning';
+
+export type ConditionId = 'prone' | 'poisoned' | 'frightened' | 'paralyzed' | 'asleep' | 'blessed' | 'raging' | 'dodging' | 'hidden' | 'marked' | 'mocked' | 'shielded' | 'stunned' | 'guided' | 'charmed' | 'stable' | 'inspired' | 'reckless' | 'fireward';
+export interface Condition { id: ConditionId; rounds: number; source?: string; value?: number }
+
+export interface InvItem { id: string; qty: number }
+
+export interface Character {
+  id: string;
+  name: string;
+  race: RaceId;
+  cls: ClassId;
+  background: string;
+  portrait: string;
+  level: number;
+  xp: number;
+  base: Scores; // before racial bonus
+  scores: Scores; // final
+  maxHp: number;
+  hp: number;
+  tempHp: number;
+  skills: Skill[];
+  saves: Ability[];
+  equipped: { weapon?: string; armor?: string; shield?: string; trinket?: string };
+  slots: number[]; // current slots per level index 0 = 1st
+  maxSlots: number[];
+  resources: Record<string, number>; // secondWind, rage, layOnHands, actionSurge, inspiration, breath
+  conditions: Condition[];
+  deathSaves: { s: number; f: number };
+  isCompanion?: boolean;
+}
+
+export type Cond = {
+  flag?: string; notFlag?: string;
+  item?: string; notItem?: string;
+  cls?: ClassId[]; race?: RaceId[]; bg?: string[];
+  inParty?: string; notInParty?: string;
+  approval?: { id: string; gte?: number; lte?: number };
+  attitude?: { npc: string; gte?: number; lte?: number };
+  world?: { key: string; eq?: string; ne?: string };
+  counter?: { key: string; lt?: number; gte?: number };
+  gold?: number; minLevel?: number; skill?: Skill;
+  all?: Cond[]; any?: Cond[]; not?: Cond;
+};
+
+export type Effect = {
+  if?: Cond;
+  set?: string; unset?: string;
+  item?: string; qty?: number; removeItem?: string;
+  gold?: number; xp?: number;
+  heal?: number | 'full'; damage?: string; // dice expr
+  approve?: { id: string; n: number };
+  attitude?: { npc: string; n: number };
+  world?: { key: string; val: string };
+  inc?: string; // counter +1
+  join?: string; leave?: string;
+  condition?: ConditionId;
+  rest?: 'short' | 'long';
+  consequence?: string; // recorded for summary
+  toast?: string;
+};
+
+export interface CheckSpec {
+  skill?: Skill; ability?: Ability; save?: Ability;
+  dc: number;
+  adv?: Cond; advNote?: string; // when cond true -> advantage
+  dis?: Cond; disNote?: string;
+  success: string; fail: string;
+  successEffects?: Effect[]; failEffects?: Effect[];
+}
+
+export interface Choice {
+  text: string;
+  if?: Cond;
+  lockedHint?: string; // if provided, show disabled when cond fails
+  tag?: string;
+  check?: CheckSpec;
+  effects?: Effect[];
+  goto?: string;
+  clever?: boolean; // DM reacts with admiration
+}
+
+export interface Encounter {
+  enemies: string[];
+  allies?: { id: string; if?: Cond }[];
+  weaken?: { if: Cond; hpPct: number; note: string };
+  win: string; lose: string; flee?: string;
+  fleeDc?: number;
+  boss?: boolean;
+}
+
+export interface Ending { id: string; title: string; tone: 'triumph' | 'good' | 'bitter' | 'dark' | 'defeat'; }
+
+export interface Banter { who: string; text: string; if?: Cond }
+
+export interface StoryNode {
+  id: string;
+  scene?: string;
+  title?: string;
+  text: string[];
+  variants?: { if: Cond; text: string }[];
+  onEnter?: Effect[];
+  banter?: Banter[];
+  choices?: Choice[];
+  combat?: Encounter;
+  ending?: Ending;
+  next?: string; // simple continue
+}
+
+export interface Adventure {
+  id: string;
+  title: string;
+  blurb: string;
+  cover: string;
+  minLevel: number;
+  start: string;
+  nodes: StoryNode[];
+}
+
+export interface LogEntry { t: string; kind: 'story' | 'roll' | 'combat' | 'loot' | 'dm' | 'party' | 'system' }
+
+export interface CompanionState { id: string; approval: number; inParty: boolean; met: boolean; left?: boolean; joinedAt?: number; char: Character }
+
+export interface CombatantRef {
+  id: string; name: string; side: 'party' | 'enemy'; kind: 'player' | 'companion' | 'monster';
+  monster?: string; art: string;
+  hp: number; maxHp: number; ac: number; init: number;
+  conditions: Condition[];
+  recharge?: Record<string, boolean>;
+  down?: boolean; fled?: boolean;
+}
+
+export interface CombatState {
+  encounter: Encounter;
+  nodeId: string;
+  round: number;
+  order: string[];
+  turn: number; // index in order
+  units: CombatantRef[];
+  over?: 'win' | 'lose' | 'fled';
+  actionSurge?: boolean;
+  pipUsed?: boolean;
+  bonusUsed?: boolean;
+  actionsLeft?: number;
+  xp?: number;
+  dmgMult?: number;
+}
+
+export type Difficulty = 'story' | 'normal' | 'hard';
+export interface GameState {
+  version: 1;
+  id: string;
+  created: number;
+  updated: number;
+  hero: Character;
+  gold: number;
+  inventory: InvItem[];
+  companions: Record<string, CompanionState>;
+  flags: Record<string, boolean>;
+  counters: Record<string, number>;
+  attitudes: Record<string, number>;
+  world: Record<string, string>;
+  adventure?: string;
+  node?: string;
+  combat?: CombatState;
+  log: LogEntry[];
+  consequences: string[];
+  completed: Record<string, string>; // adventure -> ending id
+  visited: Record<string, boolean>;
+  rngSeed?: number;
+  difficulty?: Difficulty;
+  pendingLevels?: number;
+}
+
+// UI events emitted by the engine
+export type FxEvent =
+  | { type: 'roll'; label: string; dice: number[]; kept: number; mod: number; total: number; dc?: number; vsLabel?: string; success?: boolean; crit?: boolean; fumble?: boolean; adv?: 'adv' | 'dis'; notes?: string[]; who?: string }
+  | { type: 'damage'; target: string; amount: number; hpAfter: number; dtype?: string; crit?: boolean }
+  | { type: 'heal'; target: string; amount: number; hpAfter: number }
+  | { type: 'miss'; target: string; by?: string }
+  | { type: 'spell'; caster: string; name: string; school: string; targets: string[] }
+  | { type: 'item'; who: string; name: string }
+  | { type: 'toast'; text: string; kind?: 'item' | 'xp' | 'cond' | 'party' | 'gold' | 'level' | 'info' | 'bad' }
+  | { type: 'dm'; text: string; mood: Mood }
+  | { type: 'banter'; who: string; text: string }
+  | { type: 'shake' }
+  | { type: 'down'; target: string }
+  | { type: 'condition'; target: string; cond: ConditionId; on: boolean }
+  | { type: 'levelup'; level: number }
+  | { type: 'turn'; who: string; name: string };
+
+export type Mood = 'smug' | 'impressed' | 'tease' | 'sincere';
