@@ -4,6 +4,12 @@ android/app/build
 android/.gradle
 android/build
 android/local.properties
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
 *.apk
 !release-apk/*.apk
 

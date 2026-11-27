@@ -1,19 +1,68 @@
 # Dicebound Tales
 
-An offline text RPG for Android with an automated narrator (Lyra). It uses SRD 5.1 rules and is set in the owner's world of Thalorin.
+An offline text RPG for Android with an automated narrator (Lyra). Roll dice, keep a character sheet, pick companions, and play branching stories in the original world of Thalorin.
 
-## Build & test
+Download the latest APK from [Releases](https://github.com/cannergtfo-commits/dicebound-tales/releases/latest). It is also listed on [Blazar Apps](https://blazarforce.net/blazar-apps.html#dicebound-tales).
+
+## Features
+
+- **Four branching tales** with choices that matter, companions who can join you, and multiple endings:
+  - *The Gloamwood Bargain*
+  - *Red Claw's Due*
+  - *The Ascent of Drakenspire*
+  - *The Nine Falls of Ilsavel* — a mountain elven kingdom, political, stealth, and fight paths, and a day clock
+- **Hero profile** saved on the device. One hero carries level (cap 10), XP, gold, and gear across tales, guild missions, and the shop.
+- **Guild missions** that rotate daily, scaled to your level, with gold, items, and XP rewards.
+- **SRD 5.1 rules**: ability checks, attacks, damage, death saves, and a character sheet with skills and inventory.
+- **Lots of UI feedback**: spinning dice, floating damage numbers, item use, level-up rolls, and combat turns.
+- **Redo charges** (max 2). A Redo rewinds the last story choice or combat turn — including a fatal one. Buy an Hourglass in the shop, or earn charges from good tale endings and every 3rd mission. Extra charges over the cap become gold.
+- **Permadeath.** If you run out of Redos (or decline one) after failed death saves, that hero moves to the read-only **Hall of the Fallen** and you create a new hero.
+- **Difficulty**: Story, Adventurer, or Heroic. Works fully offline. No account and no wallet.
+
+## Screenshots
+
+<p>
+  <img src="docs/screenshots/title.jpg" alt="Title screen" width="180" />
+  <img src="docs/screenshots/hero-profile.jpg" alt="Hero profile" width="180" />
+  <img src="docs/screenshots/tale-select.jpg" alt="Tale select" width="180" />
+  <img src="docs/screenshots/story.jpg" alt="Story and dialogue" width="180" />
+  <img src="docs/screenshots/combat.jpg" alt="Combat with damage numbers" width="180" />
+  <img src="docs/screenshots/missions.jpg" alt="Guild missions board" width="180" />
+</p>
+
+## Install the APK (Android)
+
+The published build is a debug-signed APK (`tales.dicebound.game`). It is not on the Play Store, so you sideload it:
+
+1. On your phone, download [DiceboundTales-1.0.apk](https://github.com/cannergtfo-commits/dicebound-tales/releases/download/v1.0.0/DiceboundTales-1.0.apk) from the latest release (about 4.0 MB).
+2. If Android blocks the install, allow installs from your browser or files app when prompted (Settings → Apps → Special app access → Install unknown apps).
+3. Open the APK and install. The first launch starts at the hero profile, where you create a character.
+
+SHA-256 of the v1.0.0 APK:
+
+```
+83121b461c7dd309dd2d726162de21fe165b1180189af90f1e91b103a5f5261b
+```
+
+Saves stay on the device (local storage). Uninstalling the app removes them.
+
+## Build from source
+
+You need Node.js 20+, JDK 17, and the Android SDK (for the APK).
+
 ```
 npm install
 npm run typecheck        # tsc --noEmit
 npm test                 # vitest: dice, rules, combat, story graphs, saves, persona
 npm run verify:stories   # static link/reachability check + 2000 simulated playthroughs per tale
-python3 scripts/shots.py # headless screenshots to /workspace/dnd-quest-shots (after npm run build)
+python3 scripts/shots.py # headless screenshots (after npm run build)
 npm run apk              # web build + Gradle assembleDebug + aapt/apksigner checks -> release-apk/
 ```
+
 Balance tools: `npx vite-node scripts/balance.ts` (win rate per encounter) and `scripts/arena.ts <foes> <level> [companions]`.
 
 ## Layout
+
 - `src/engine`: dice, SRD data, rules, combat AI, the story runner, companions, saves and items. The engine emits `FxEvent`s, which the UI animates.
 - `src/stories`: four data-driven tales (Gloamwood, Red Claw, Drakenspire, and *The Nine Falls of Ilsavel*: 96 nodes and 8 endings, with a day clock) plus `missions.ts`, which holds 29 generated guild missions across 5 level bands.
 - `src/engine/profile.ts`: the persistent hero profile. It covers save migration (v2), the missions board (daily rotation and refresh), the shop (buy/sell) and hero edits.
@@ -23,8 +72,18 @@ Balance tools: `npx vite-node scripts/balance.ts` (win rate per encounter) and `
 - `public/art`: 57 generated WebP images. The source JPGs are in `art-src/` (gitignored). Setting references for tale 4 are in `art-src/elven-city/REFERENCES.md` (also copied to `docs/`).
 
 ## Notes
+
 - **Redo and permadeath:** each hero holds up to 2 Redo charges (⏳). A Redo rewinds to just before the last story choice or combat turn, including a fatal one. If the party falls while the hero is dying, the hero rolls the remaining death saves alone. Failing them kills the hero, in tales and guild missions alike. The death screen offers **Use Redo** while a charge remains; otherwise (or if you decline) the hero is moved to the read-only **Hall of the Fallen** (`dicebound.fallen` in localStorage), every save slot holding that hero is erased, and you create a new hero. Charges come from the Outfitters (50 + 25×level gold), from finishing a tale with a good or triumphant ending, and from guild favour (every 3rd completed mission). Charges that would go over the cap of 2 become gold instead (15×level).
 - The main menu is the **Hero Profile** hub. One hero carries their level (cap 10), XP, gold and gear through tales, guild missions (Copper → Mithral bands; bounties can be repeated, contracts are one-time) and the Outfitters shop. Deeds and endings found are tracked there. Older saves are migrated on load.
 - Difficulty can be Story, Adventurer or Heroic. Foes are scaled to party size, because SRD stat blocks assume a party of four. Heroic uses the raw SRD numbers.
 - Sela and Thessaly share portraits with the ranger and bard player picks.
 - `window.__dbt` is a test hook used by the screenshot script.
+- The published APK is debug-signed and has not been run on a wide range of phones. There is no sound yet.
+
+## Credits
+
+This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.
+
+Mechanics, monster stat blocks, and spells used here are drawn from the SRD 5.1 and adapted (for example, encounters are scaled for a small party). Dicebound Tales is an independent fan-made game. It is not affiliated with, endorsed, sponsored, or specifically approved by Wizards of the Coast LLC. Product names from the SRD are used only as required for attribution; the setting, stories, and characters are original.
+
+The world of Thalorin (Emberhollow, the Gloamwood, Mount Drakenspire, Grimfang Hold, the Black Crags, Ilsavel, and their people) and the narrator Lyra are original creations. Character portraits, companions, monsters, and scenes were generated for this game and compressed to WebP.
