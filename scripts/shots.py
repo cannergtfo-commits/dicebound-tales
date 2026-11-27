@@ -41,6 +41,8 @@ with sync_playwright() as p:
     page.get_by_role('button', name='Next ›').click(); time.sleep(0.4)
     shot(page, '07_create_review')
     page.get_by_role('button', name='Begin the tale ›').click()
+    page.wait_for_selector('[data-testid=hub]'); time.sleep(0.8)
+    page.click('[data-testid=go-tales]')
     page.wait_for_selector('[data-testid=select]'); time.sleep(0.6)
     shot(page, '08_tale_select')
     page.locator('.adv-card').first.get_by_role('button').click()
