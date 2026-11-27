@@ -6,4 +6,9 @@ android/build
 android/local.properties
 *.apk
 !release-apk/*.apk
-art-src
+
+!art-src/
+art-src/*
+!art-src/elven-city/
+art-src/elven-city/*
+!art-src/elven-city/REFERENCES.md

@@ -15,13 +15,15 @@ Balance tools: `npx vite-node scripts/balance.ts` (win rate per encounter) and `
 
 ## Layout
 - `src/engine`: dice, SRD data, rules, combat AI, the story runner, companions, saves and items. The engine emits `FxEvent`s, which the UI animates.
-- `src/stories`: three data-driven story graphs.
+- `src/stories`: four data-driven tales (Gloamwood, Red Claw, Drakenspire, and *The Nine Falls of Ilsavel*: 96 nodes and 8 endings, with a day clock) plus `missions.ts`, which holds 29 generated guild missions across 5 level bands.
+- `src/engine/profile.ts`: the persistent hero profile. It covers save migration (v2), the missions board (daily rotation and refresh), the shop (buy/sell) and hero edits.
 - `src/dm/persona.lyra.json`: the swappable DM persona. It holds line categories and mood portraits. To use another persona, call `setPersona()`.
 - `src/ui`: the React UI (FX player, dice overlay, combat, sheet, panels).
 - `android/`: a plain Java WebView shell (no Capacitor, because Capacitor 7 needs JDK 21 and the box has JDK 17). It loads `dist/` from the APK assets.
-- `public/art`: 33 generated WebP images. The source JPGs are in `art-src/` (gitignored).
+- `public/art`: 57 generated WebP images. The source JPGs are in `art-src/` (gitignored). Setting references for tale 4 are in `art-src/elven-city/REFERENCES.md` (also copied to `docs/`).
 
 ## Notes
+- The main menu is the **Hero Profile** hub. One hero carries their level (cap 10), XP, gold and gear through tales, guild missions (Copper → Mithral bands; bounties can be repeated, contracts are one-time) and the Outfitters shop. Deeds and endings found are tracked there. Older saves are migrated on load.
 - Difficulty can be Story, Adventurer or Heroic. Foes are scaled to party size, because SRD stat blocks assume a party of four. Heroic uses the raw SRD numbers.
 - Sela and Thessaly share portraits with the ranger and bard player picks.
 - `window.__dbt` is a test hook used by the screenshot script.

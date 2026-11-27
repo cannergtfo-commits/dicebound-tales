@@ -1,4 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { dmLine } from '../dm/dm';
+import { DmBubble } from './Overlays';
+import { setDm } from './fx';
 import type { GameApi } from './App';
 import { art, Tabs } from './common';
 import { itemInfo } from '../engine/items';
@@ -9,6 +12,7 @@ import { ITEMS } from '../engine/srd';
 export function Shop({ api }: { api: GameApi }) {
   const s = api.s;
   const [mode, setMode] = useState<'buy' | 'sell'>('buy');
+  useEffect(() => { const l = dmLine('shop'); if (l) setDm(l.text, l.mood); }, []);
   const [cat, setCat] = useState<ShopCat>('Potions');
   const sellable = s.inventory.filter((i) => sellPrice(i.id) > 0 && ITEMS[i.id]?.kind !== 'quest');
   return (
@@ -17,6 +21,7 @@ export function Shop({ api }: { api: GameApi }) {
       <div className="scroll">
         <div className="board-hero"><img src={art('scene_shop')} alt="" /><div className="board-caption"><b>Brisk & Daughters Outfitters</b><small>"If it is sharp, shiny or saves your life, we stock it."</small></div></div>
         <div className="pad">
+          <DmBubble compact />
           <Tabs value={mode} onChange={setMode} items={[{ id: 'buy', label: 'Buy' }, { id: 'sell', label: `Sell (${sellable.length})` }]} />
           {mode === 'buy' && <>
             <div className="cat-row">{SHOP_CATS.map((c) => <button key={c} className={`chip ${c === cat ? 'on' : ''}`} onClick={() => setCat(c)}>{c}</button>)}</div>
