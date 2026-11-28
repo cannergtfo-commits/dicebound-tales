@@ -15,7 +15,7 @@ export function useBack(handler: (() => void) | null) {
 import { useFx } from './fx';
 import type { Condition } from '../engine/types';
 
-export const art = (name?: string) => (name ? `art/${name}.webp` : '');
+export const art = (name?: string) => (!name ? '' : name.startsWith('data:image/') ? name : `art/${name}.webp`);
 
 export function HpBar({ id, hp, max, temp = 0, small }: { id: string; hp: number; max: number; temp?: number; small?: boolean }) {
   const fx = useFx();

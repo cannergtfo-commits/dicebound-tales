@@ -5,6 +5,8 @@ import { addItem, itemQty, log, removeItem, stats } from './state';
 import { itemInfo } from './items';
 import { ITEMS } from './srd';
 import { mulberry32 } from './dice';
+import { isCustomPortrait } from './portrait';
+import { CLASSES } from './srd';
 
 export const PROFILE_VERSION = 3;
 
@@ -23,6 +25,9 @@ export function migrateProfile(s: GameState): GameState {
   if (typeof s.redo !== 'number' || Number.isNaN(s.redo)) s.redo = 2;
   s.redo = Math.max(0, Math.min(2, Math.floor(s.redo)));
   s.profileVersion = PROFILE_VERSION;
+  // custom portraits: drop anything that isn't a valid small image (corrupt / oversized) for the class sample
+  const pt = s.hero.portrait;
+  if (!pt || (pt.startsWith('data:') && !isCustomPortrait(pt))) s.hero.portrait = CLASSES[s.hero.cls]?.portrait ?? PORTRAITS[0];
   stats(s);
   return s;
 }
@@ -153,7 +158,7 @@ export function sell(s: GameState, id: string, ev: FxEvent[]): boolean {
 // ---------------- hero edits ----------------
 export const PORTRAITS = ['portrait_fighter', 'portrait_wizard', 'portrait_rogue', 'portrait_cleric', 'portrait_ranger', 'portrait_paladin', 'portrait_barbarian', 'portrait_bard'];
 export function renameHero(s: GameState, name: string) { const n = name.trim().slice(0, 24); if (n) s.hero.name = n; }
-export function setPortrait(s: GameState, p: string) { if (PORTRAITS.includes(p)) s.hero.portrait = p; }
+export function setPortrait(s: GameState, p: string) { if (PORTRAITS.includes(p) || isCustomPortrait(p)) s.hero.portrait = p; }
 
 /** Total distinct tale endings available, and found. */
 export function endingsProgress(s: GameState) {

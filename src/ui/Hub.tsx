@@ -3,6 +3,7 @@ import type { GameApi } from './App';
 import { art, Modal } from './common';
 import { DmBubble } from './Overlays';
 import { RedoPips } from './Redo';
+import { PortraitPicker } from './PortraitPicker';
 import { MAX_REDO, redoCount } from '../engine/redo';
 import { loadFallen } from '../engine/save';
 import { Panels, PartyStrip, type PanelId } from './Panels';
@@ -98,9 +99,7 @@ function EditHero({ api, onClose }: { api: GameApi; onClose: () => void }) {
     <Modal title="Edit hero" onClose={onClose}>
       <div className="edit-hero" data-testid="edit-hero">
         <label className="field">Name<input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} /></label>
-        <div className="portrait-grid">
-          {PORTRAITS.map((p) => <button key={p} className={`pg ${p === portrait ? 'on' : ''}`} onClick={() => setP(p)}><img src={art(p)} alt={p} /></button>)}
-        </div>
+        <PortraitPicker value={portrait} onChange={setP} samples={PORTRAITS} />
         <p className="hint">Race, class and ability scores are part of your hero's story. To play a different one, start a New Hero from the title screen (use a save slot to keep this one).</p>
         <button className="btn primary wide" onClick={() => { renameHero(s, name); setPortrait(s, portrait); api.save('auto'); api.refresh(); onClose(); }}>Save</button>
       </div>

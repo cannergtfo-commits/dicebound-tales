@@ -1,6 +1,8 @@
 import type { GameState } from './types';
 import { ADVENTURES, MISSIONS } from '../stories';
 import { migrateProfile } from './profile';
+import { isCustomPortrait } from './portrait';
+import { CLASSES } from './srd';
 
 const PREFIX = 'dicebound.';
 export const SLOTS = ['auto', '1', '2', '3'] as const;
@@ -24,8 +26,26 @@ export function saveGame(s: GameState, slot: SlotId): boolean {
   s.updated = Date.now();
   // keep log bounded so saves stay small
   if (s.log.length > 400) s.log = s.log.slice(-400);
-  try { st.setItem(PREFIX + slot, serialize(s)); return true; } catch { return false; }
+  try { st.setItem(PREFIX + slot, serialize(s)); return true; } catch { /* quota: try smaller */ }
+  // 1) shorter log
+  s.log = s.log.slice(-80);
+  if (s.redoPoint) { try { const snap = JSON.parse(s.redoPoint.snap); snap.log = (snap.log ?? []).slice(-40); s.redoPoint.snap = JSON.stringify(snap); } catch { /* keep */ } }
+  try { st.setItem(PREFIX + slot, serialize(s)); return true; } catch { /* still full */ }
+  // 2) give up the custom portrait for the class sample
+  const custom = s.hero.portrait;
+  if (isCustomPortrait(custom)) {
+    const fallback = CLASSES[s.hero.cls]?.portrait ?? 'portrait_fighter';
+    s.hero.portrait = fallback;
+    if (s.redoPoint) s.redoPoint.snap = s.redoPoint.snap.split(custom).join(fallback);
+    saveNotices.push('Storage is full, so your custom portrait was swapped for a sample portrait.');
+    try { st.setItem(PREFIX + slot, serialize(s)); return true; } catch { /* give up */ }
+  }
+  saveNotices.push('Could not save: device storage is full.');
+  return false;
 }
+const saveNotices: string[] = [];
+/** Messages from saves that had to fall back (quota). The UI shows them as toasts. */
+export function takeSaveNotices(): string[] { return saveNotices.splice(0); }
 export function loadGame(slot: SlotId): GameState | null {
   const raw = store()?.getItem(PREFIX + slot); return raw ? deserialize(raw) : null;
 }
@@ -64,6 +84,7 @@ export interface FallenHero {
 
 function migrateFallen(x: Partial<FallenHero>): FallenHero | null {
   if (!x || typeof x !== 'object' || !x.hero || !x.death) return null;
+  if (typeof x.hero.portrait !== 'string' || (x.hero.portrait.startsWith('data:') && !isCustomPortrait(x.hero.portrait))) x.hero = { ...x.hero, portrait: CLASSES[x.hero.cls]?.portrait ?? 'portrait_fighter' };
   return {
     v: FALLEN_VERSION, id: x.id ?? `fallen-${x.archived ?? Date.now()}`, hero: x.hero, gold: x.gold ?? 0, inventory: x.inventory ?? [],
     stats: { missions: 0, tales: 0, foes: 0, goldEarned: 0, endings: [], missionsDone: {}, ...(x.stats ?? {}) },
@@ -78,7 +99,19 @@ export function loadFallen(): FallenHero[] {
     return list.map(migrateFallen).filter((x: FallenHero | null): x is FallenHero => !!x).sort((a: FallenHero, b: FallenHero) => b.archived - a.archived);
   } catch { return []; }
 }
-function writeFallen(list: FallenHero[]) { try { store()?.setItem(FALLEN_KEY, JSON.stringify(list)); } catch { /* storage full */ } }
+function writeFallen(list: FallenHero[]): boolean {
+  const st = store(); if (!st) return false;
+  try { st.setItem(FALLEN_KEY, JSON.stringify(list)); return true; } catch { /* quota */ }
+  // storage full: keep the names, swap custom portraits (oldest first) for samples until it fits
+  const copy = list.map((f) => ({ ...f, hero: { ...f.hero } }));
+  for (let i = copy.length - 1; i >= 0; i--) {
+    if (!isCustomPortrait(copy[i].hero.portrait)) continue;
+    copy[i].hero.portrait = CLASSES[copy[i].hero.cls]?.portrait ?? 'portrait_fighter';
+    try { st.setItem(FALLEN_KEY, JSON.stringify(copy)); saveNotices.push('Storage is full: some fallen heroes now show a sample portrait.'); return true; } catch { /* keep going */ }
+  }
+  saveNotices.push('Could not update the Hall of the Fallen: device storage is full.');
+  return false;
+}
 
 /** Snapshot the dead hero into the archive (read-only from then on). */
 export function fallenRecord(s: GameState): FallenHero {
@@ -96,8 +129,10 @@ export function fallenRecord(s: GameState): FallenHero {
 export function archiveFallen(s: GameState): FallenHero {
   const rec = fallenRecord(s);
   const list = loadFallen().filter((x) => x.id !== rec.id);
+  // the dead hero's saves are erased first, which also frees room for the archive copy
+  const slots = SLOTS.filter((slot) => loadGame(slot)?.id === s.id);
+  for (const slot of slots) deleteSave(slot);
   writeFallen([rec, ...list]);
-  for (const slot of SLOTS) { const g = loadGame(slot); if (g && g.id === s.id) deleteSave(slot); }
   return rec;
 }
 export function deleteFallen(id: string) { writeFallen(loadFallen().filter((x) => x.id !== id)); }

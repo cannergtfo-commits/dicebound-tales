@@ -1,3 +1,5 @@
+import { PortraitPicker } from './PortraitPicker';
+import { isCustomPortrait } from '../engine/portrait';
 import { useMemo, useState } from 'react';
 import type { Ability, ClassId, Difficulty, GameState, RaceId, Scores } from '../engine/types';
 import { ABILITIES } from '../engine/types';
@@ -34,7 +36,7 @@ export function Create({ onDone, onBack }: { onDone: (g: GameState) => void; onB
 
   const pickClass = (c: ClassId) => {
     setCls(c);
-    if (portrait === CLASSES[cls].portrait || !PORTRAITS.includes(portrait)) setPortrait(CLASSES[c].portrait);
+    if (!isCustomPortrait(portrait) && (portrait === CLASSES[cls].portrait || !PORTRAITS.includes(portrait))) setPortrait(CLASSES[c].portrait);
     if (method === 'array') setBase(assignByPriority(STANDARD_ARRAY, c));
     else if (method === 'roll' && rolls) setBase(assignByPriority(rolls.map((r) => r.total), c));
     else if (method === 'point') setBase(assignByPriority([15, 15, 15, 8, 8, 8], c));
@@ -86,9 +88,7 @@ export function Create({ onDone, onBack }: { onDone: (g: GameState) => void; onB
           <section>
             <label className="field"><span>Name</span><input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} /></label>
             <h4>Portrait</h4>
-            <div className="portrait-grid">
-              {PORTRAITS.map((p) => <button key={p} className={`pg ${p === portrait ? 'on' : ''}`} onClick={() => setPortrait(p)}><img src={art(p)} alt={p} /></button>)}
-            </div>
+            <PortraitPicker value={portrait} onChange={setPortrait} samples={PORTRAITS} />
           </section>
         )}
         {step === 1 && (

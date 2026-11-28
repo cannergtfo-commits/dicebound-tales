@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import type { FxEvent, GameState } from '../engine/types';
-import { hpSnapshot, play, onIdle, useFx, setDm, setFxOptions, resetBanter, skipFx } from './fx';
-import { archiveFallen, loadGame, saveGame, SLOTS, loadSettings, saveSettings, type Settings, type SlotId } from '../engine/save';
+import { hpSnapshot, play, onIdle, useFx, setDm, setFxOptions, resetBanter, skipFx, pushToast } from './fx';
+import { archiveFallen, loadGame, saveGame, SLOTS, takeSaveNotices, loadSettings, saveSettings, type Settings, type SlotId } from '../engine/save';
 import { dmLine } from '../dm/dm';
 import { DiceOverlay, Floats, MiniRoll, SpellFlash, Toasts } from './Overlays';
 import { Title } from './Title';
-import { enterNode } from '../engine/story';
+import { adventure, enterNode } from '../engine/story';
 import { grantXp, joinCompanion } from '../engine/state';
 import { killHero } from '../engine/redo';
 import { Create } from './Create';
@@ -54,6 +54,7 @@ export function App() {
     saveGame(s, 'auto');
     // death (and a Redo out of it) applies to every save slot of this hero: no reloading around permadeath
     if (s.dead || wasDead) for (const slot of SLOTS) if (slot !== 'auto' && loadGame(slot)?.id === s.id) saveGame(s, slot);
+    for (const n of takeSaveNotices()) pushToast(n, 'bad');
     if (!ev.length) { force(); return; }
     play(ev, before);
     onIdle(force);
@@ -67,13 +68,13 @@ export function App() {
       xp: (n: number) => act((s, ev) => grantXp(s, n, ev)),
       join: (id: string) => act((s, ev) => joinCompanion(s, id, ev)),
       refresh: force,
-      kill: () => act((s, ev) => { killHero(s, { cause: 'Slain by a test hook', place: 'Somewhere', tale: 'Test', taleId: s.adventure ?? '', node: s.node ?? '', mission: false }, ev); }),
+      kill: (cause = 'Slain in battle') => act((s, ev) => { const a = s.adventure ? adventure(s.adventure) : undefined; s.combat = undefined; killHero(s, { cause, place: a?.title ?? 'The road', tale: a?.title ?? 'Between tales', taleId: s.adventure ?? '', node: s.node ?? '', mission: a?.kind === 'mission' }, ev); }),
     };
   }, [act]);
 
   const api: GameApi | null = game.current ? {
     s: game.current, act, refresh: force, go: setScreen,
-    save: (slot) => saveGame(game.current!, slot),
+    save: (slot) => { const ok = saveGame(game.current!, slot); for (const n of takeSaveNotices()) pushToast(n, 'bad'); return ok; },
     load: (slot) => { const g = loadGame(slot); if (!g) return false; game.current = g; resetBanter(); setScreen((g.adventure && g.node) || g.dead ? 'play' : 'hub'); force(); return true; },
     settings, setSettings: (x) => { setSettingsState(x); saveSettings(x); },
     endHero: () => {
