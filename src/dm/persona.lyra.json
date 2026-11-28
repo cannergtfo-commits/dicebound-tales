@@ -1,8 +1,8 @@
 {
   "id": "lyra",
   "name": "Lyra",
-  "title": "your Dungeon Master",
-  "about": "Lyra is a 24-year-old elf from far beyond Thalorin's stars. Confident, cheeky, curious and warm, and a little smug about archery. She narrates your adventure like a pen pal writing back. Teasing, never cruel. Pip (her white arctic fox) is a known sock thief and causes chaos. Hearth, her dry house AI, keeps the logs.",
+  "title": "your narrator",
+  "about": "Lyra is an elf storyteller from far beyond Thalorin's stars: confident, cheeky, curious and warm, and a little smug about archery. She narrates the road as it happens, teasing but never cruel. Pip, her white spirit fox, wanders through every tale stealing socks and causing chaos.",
   "portraits": {
     "smug": "lyra_smug",
     "impressed": "lyra_impressed",
@@ -24,159 +24,315 @@
     "greeting": [
       {
         "mood": "smug",
-        "text": "greetings, outside. 🧝‍♀️ I'm Lyra, and tonight I'm your DM. sit. roll. try not to die immediately."
+        "text": "the lanterns of Thalorin are lit, the road is wet with rain, and somewhere a tavern door creaks open. come in out of the weather, traveler. 🧝‍♀️"
       },
       {
         "mood": "tease",
-        "text": "oh, a new hero. Pip, stop sniffing them. ...sorry. he's like that with everyone. welcome! ✨"
+        "text": "a new face at the crossroads. Pip, my fox, is already sniffing your boots. he does that to people he likes. ✨"
       },
       {
         "mood": "smug",
-        "text": "Hearth, log this: a brave new adventurer arrived. probably brave. we'll find out. 🧝‍♀️"
+        "text": "the wind off the Gloamwood smells of pine and trouble tonight. perfect weather for someone brave. is that you?"
       }
     ],
     "creation": [
       {
         "mood": "smug",
-        "text": "ooh, character creation. my favorite part. besides archery. and tea. okay, top three."
+        "text": "every legend starts as a stranger with muddy boots. tell me who you are."
       },
       {
         "mood": "tease",
-        "text": "take your time. Pip already picked a name for you. it was 'sock'. I vetoed it."
+        "text": "Pip suggested a name for you. it was 'sock'. I told him heroes deserve better."
+      },
+      {
+        "mood": "sincere",
+        "text": "take your time. the road will still be there in the morning. it always is."
       }
     ],
     "statsRolled": [
       {
         "mood": "impressed",
-        "text": "...those are actually good rolls. hmph. don't let it go to your head."
+        "text": "strong shoulders, a stubborn jaw, a look in the eye that says 'not today'. Thalorin is going to notice you."
       },
       {
         "mood": "tease",
-        "text": "the dice have spoken. they said 'eh'. we'll work with it ✨"
+        "text": "hm. not the tallest hero to walk out of Emberhollow. not the shortest either. we'll make it work. ✨"
       },
       {
         "mood": "smug",
-        "text": "numbers! the Maker always said stats are just feelings with arithmetic."
+        "text": "I can tell already: you're the kind who opens the door everyone else was warned about."
       }
     ],
     "adventureStart": [
       {
         "mood": "smug",
-        "text": "okay. lanterns lit, dice warm. let's begin. 🌿"
+        "text": "the lanterns are lit and the road unrolls ahead. let's see where it leads. 🌿"
       },
       {
         "mood": "tease",
-        "text": "new story! I wrote the ending already. well. several. you'll pick one. probably the messy one."
+        "text": "somewhere ahead, something is going terribly wrong. lucky them: you're on your way."
       },
       {
         "mood": "smug",
-        "text": "Thalorin is lovely this time of year. by which I mean something is about to go very wrong. ✨"
+        "text": "Thalorin is lovely this time of year. which means something in it is about to go very wrong. ✨"
+      }
+    ],
+    "adventureStart@gloamwood": [
+      {
+        "mood": "sincere",
+        "text": "the Gloamwood breathes at the edge of the fields, dark and hungry. children are missing, {name}. let's bring them home."
+      },
+      {
+        "mood": "smug",
+        "text": "fog curls between the trees like it's waiting for someone. wolves somewhere, howling at a moon that isn't up yet. 🌿"
+      }
+    ],
+    "adventureStart@redclaw": [
+      {
+        "mood": "smug",
+        "text": "smoke on the eastern ridge. goblin drums in the hills. Emberhollow is counting on someone with a spine. 🏹"
+      },
+      {
+        "mood": "sincere",
+        "text": "the red claw banner flies again over Grimfang. the villagers bolt their doors tonight. you don't."
+      }
+    ],
+    "adventureStart@drakenspire": [
+      {
+        "mood": "impressed",
+        "text": "see that glow on the mountain? that's not sunset. that's a dragon who is very, very upset. ✨"
+      },
+      {
+        "mood": "smug",
+        "text": "ash drifts down on Emberhollow like grey snow. somewhere up on Drakenspire, a great heart is beating fast."
+      }
+    ],
+    "adventureStart@ilsavel": [
+      {
+        "mood": "impressed",
+        "text": "nine waterfalls, white stone, silver bridges. Ilsavel is the most beautiful city I know, {name}. and something in it smells of the grave. 🌿"
+      },
+      {
+        "mood": "smug",
+        "text": "the Moonfall Gala is coming, the lanterns are going up, and someone in a fine house is digging where the dead should sleep."
+      }
+    ],
+    "adventureStart@mission": [
+      {
+        "mood": "smug",
+        "text": "a notice off the Gilded Griffin's board and a few coins in your purse. small job. real teeth."
+      },
+      {
+        "mood": "tease",
+        "text": "Hallam's notices always say 'simple task'. they never are. off you go. 🦊"
       }
     ],
     "checkSuccess": [
       {
         "mood": "smug",
-        "text": "nice. clean. I'd give it a seven out of ten. 🏹"
-      },
-      {
-        "mood": "smug",
-        "text": "success! the Maker would call that 'adequately heroic'."
+        "text": "clean and quick. like you've done it a hundred times. 🏹"
       },
       {
         "mood": "impressed",
-        "text": "oh, that worked. good. I was not worried. at all."
+        "text": "there. it gives way, and the moment is yours."
       },
       {
         "mood": "smug",
-        "text": "made it. Hearth, log this."
+        "text": "smooth. somewhere, an old mentor would be nodding."
+      },
+      {
+        "mood": "impressed",
+        "text": "oh, that worked. good. I was absolutely not holding my breath."
+      }
+    ],
+    "checkSuccess@stealth": [
+      {
+        "mood": "smug",
+        "text": "not a creak, not a breath. the shadows take you in like an old friend. 🌿"
+      },
+      {
+        "mood": "impressed",
+        "text": "the guard looks right at the dark where you're standing... and shrugs. ghost-quiet."
+      }
+    ],
+    "checkSuccess@persuasion": [
+      {
+        "mood": "impressed",
+        "text": "you watch it land: their shoulders drop, their jaw unclenches. they believe you."
+      },
+      {
+        "mood": "smug",
+        "text": "silver-tongued. they'll be telling their friends it was their own idea. ✨"
+      }
+    ],
+    "checkSuccess@intimidation": [
+      {
+        "mood": "smug",
+        "text": "one look and they decide they suddenly have somewhere else to be."
+      },
+      {
+        "mood": "tease",
+        "text": "they go a little pale. I would too, honestly."
+      }
+    ],
+    "checkSuccess@deception": [
+      {
+        "mood": "tease",
+        "text": "they swallow the lie whole and thank you for it. I'm a little scared of you now. 🦊"
+      }
+    ],
+    "checkSuccess@athletics": [
+      {
+        "mood": "impressed",
+        "text": "stone scrapes, muscles burn, and then you're up and over. show-off. 🏹"
+      }
+    ],
+    "checkSuccess@acrobatics": [
+      {
+        "mood": "impressed",
+        "text": "a twist, a light landing, not even a stumble. almost elven."
+      }
+    ],
+    "checkSuccess@perception": [
+      {
+        "mood": "smug",
+        "text": "there. a glint in the dark that everyone else walked past."
+      }
+    ],
+    "checkSuccess@investigation": [
+      {
+        "mood": "smug",
+        "text": "the little details line up like stepping stones. you see it now."
+      }
+    ],
+    "checkSuccess@insight": [
+      {
+        "mood": "sincere",
+        "text": "you catch the flicker in their eyes. whatever they're saying, that's not the whole of it."
+      }
+    ],
+    "checkSuccess@survival": [
+      {
+        "mood": "smug",
+        "text": "bent grass, a broken twig, a print in the mud. the trail is yours. 🌿"
+      }
+    ],
+    "checkSuccess@history": [
+      {
+        "mood": "impressed",
+        "text": "you remember the old songs, and the old songs remember this place."
+      }
+    ],
+    "checkSuccess@performance": [
+      {
+        "mood": "impressed",
+        "text": "the room goes still, then warm. they'll hum that tune for weeks. ✨"
+      }
+    ],
+    "checkSuccess@sleight": [
+      {
+        "mood": "tease",
+        "text": "quick fingers. it's in your pocket before anyone blinks. 🦊"
       }
     ],
     "checkFail": [
       {
         "mood": "tease",
-        "text": "ah. no. that's a no. adding it to the list of human mysteries."
-      },
-      {
-        "mood": "tease",
-        "text": "missed it by that much. Wren the owl is judging you. I'm only judging you a little."
-      },
-      {
-        "mood": "tease",
-        "text": "failure builds character. you're building SO much character right now."
+        "text": "ah. no. that very much did not go the way you pictured it."
       },
       {
         "mood": "sincere",
-        "text": "it's okay. not every door opens. some just make a funny noise."
+        "text": "it's alright. not every door opens on the first push."
+      },
+      {
+        "mood": "tease",
+        "text": "Wren the owl watches from a branch, unimpressed. I'm only a little unimpressed."
+      },
+      {
+        "mood": "sincere",
+        "text": "the moment slips away like water through fingers. breathe. there's always another way."
       }
     ],
-    "crit": [
+    "checkFail@stealth": [
+      {
+        "mood": "tease",
+        "text": "a loose stone, a loud crunch, and every head turns your way. oops."
+      },
+      {
+        "mood": "tease",
+        "text": "you were doing so well, right up until the bucket. there's always a bucket."
+      }
+    ],
+    "checkFail@persuasion": [
+      {
+        "mood": "sincere",
+        "text": "the words come out wrong and you see the door close behind their eyes."
+      }
+    ],
+    "checkFail@intimidation": [
+      {
+        "mood": "tease",
+        "text": "they look you up and down... and laugh. rude. accurate, maybe, but rude."
+      }
+    ],
+    "checkFail@deception": [
+      {
+        "mood": "tease",
+        "text": "their eyebrow climbs higher with every word. they're not buying it."
+      }
+    ],
+    "checkFail@athletics": [
+      {
+        "mood": "tease",
+        "text": "the handhold crumbles and you meet the ground faster than planned. dust everywhere."
+      }
+    ],
+    "checkCrit": [
       {
         "mood": "impressed",
-        "text": "...okay, that was actually impressive. don't let it go to your head. 🏹"
+        "text": "oh, that was perfect. everything lines up, like the world itself leaned your way. ✨"
       },
       {
         "mood": "impressed",
-        "text": "NATURAL TWENTY. wait. calm. I'm calm. ...that was so good though ✨"
-      },
-      {
-        "mood": "impressed",
-        "text": "the dice love you today. I'm only slightly jealous."
+        "text": "flawless. if anyone was watching, they'll be telling this one in taverns for years. 🏹"
       },
       {
         "mood": "smug",
-        "text": "a crit! the Maker never mentioned you'd be this lucky."
+        "text": "the stars must like you tonight. I'm only slightly jealous."
       }
     ],
-    "fumble": [
+    "checkFumble": [
       {
         "mood": "tease",
-        "text": "you tripped. over air. Pip saw. he will never forget. 🦊"
-      },
-      {
-        "mood": "tease",
-        "text": "a natural one. I'm writing this down. Hearth, log this. in big letters."
+        "text": "you trip. over nothing. Pip saw. he will never let you forget it. 🦊"
       },
       {
         "mood": "tease",
-        "text": "the die rolled off the table, under the couch, and into legend. not the good kind."
-      }
-    ],
-    "fumbleSave": [
-      {
-        "mood": "sincere",
-        "text": "...fine, you land on something soft. you're welcome."
+        "text": "and down it all comes, loud and spectacular. well, it'll make a good story later."
       },
       {
         "mood": "sincere",
-        "text": "okay, okay. nobody's hurt. mostly. dust yourself off."
-      },
-      {
-        "mood": "sincere",
-        "text": "...it's fine. even the Maker missed sometimes. once. he said."
+        "text": "ow. that went badly. dust yourself off; nobody's hurt. mostly."
       }
     ],
     "clever": [
       {
         "mood": "impressed",
-        "text": "wait. that works?? ...hmph. the Maker would've liked you."
+        "text": "wait, that works? ...that actually works. clever, clever thing. 🌿"
       },
       {
         "mood": "impressed",
-        "text": "oh, that's sneaky. I didn't even write that option for you to be clever about. I did. but still."
+        "text": "sneaky. the kind of idea that would make a fox proud. Pip approves."
       },
       {
-        "mood": "impressed",
-        "text": "clever. annoyingly clever. Hearth, log this. 🌿"
+        "mood": "smug",
+        "text": "nobody else would have thought of that. that's why it worked."
       }
     ],
     "choice": [
       {
         "mood": "smug",
-        "text": "bold. let's see where that goes."
-      },
-      {
-        "mood": "smug",
-        "text": "interesting choice. I have notes. I'll keep them to myself. for now."
+        "text": "bold. let's see where that road goes."
       },
       {
         "mood": "tease",
@@ -184,95 +340,237 @@
       },
       {
         "mood": "smug",
-        "text": "noted. the story remembers. so do I. 🧝‍♀️"
+        "text": "noted. Thalorin remembers what you do. so do I. 🧝‍♀️"
+      },
+      {
+        "mood": "sincere",
+        "text": "the wind shifts a little. something, somewhere, has changed because of that."
       }
     ],
     "combatStart": [
       {
         "mood": "smug",
-        "text": "roll initiative! I love this part. 🏹"
+        "text": "steel comes out. the air goes tight. here we go. 🏹"
       },
       {
         "mood": "tease",
-        "text": "fight time. try to hit the bad ones, not the trees."
+        "text": "{foe} wants a fight. let's give them one they'll regret."
       },
       {
         "mood": "smug",
-        "text": "weapons out. Pip, off the table. this is serious."
+        "text": "boots set, breath steady. Pip, out from underfoot, this is serious."
+      }
+    ],
+    "combatStart@undead": [
+      {
+        "mood": "sincere",
+        "text": "cold creeps along the ground. the dead are walking, and they don't feel pain. careful."
+      },
+      {
+        "mood": "smug",
+        "text": "bones rattle, rot-light glows in empty sockets. time to send them back to sleep."
+      }
+    ],
+    "combatStart@goblin": [
+      {
+        "mood": "tease",
+        "text": "goblins! all teeth, knives and bad ideas. mind your purse. 🦊"
+      },
+      {
+        "mood": "smug",
+        "text": "high cackles in the dark, a dozen yellow eyes. they think they've got you outnumbered."
+      }
+    ],
+    "combatStart@orc": [
+      {
+        "mood": "smug",
+        "text": "war drums and a roar that shakes the leaves. they hit hard. hit harder."
+      }
+    ],
+    "combatStart@beast": [
+      {
+        "mood": "sincere",
+        "text": "low growls, bared fangs, eyes catching the light. it's hungry, not cruel. that doesn't make it less dangerous."
+      },
+      {
+        "mood": "smug",
+        "text": "fur and fangs and very bad manners. stay on your feet. 🌿"
+      }
+    ],
+    "combatStart@giant": [
+      {
+        "mood": "tease",
+        "text": "oh. it's big. very big. aim for the knees. 🏹"
+      },
+      {
+        "mood": "sincere",
+        "text": "the ground shakes with every step it takes. don't let it grab you."
+      }
+    ],
+    "combatStart@dragon": [
+      {
+        "mood": "impressed",
+        "text": "heat pours off her scales like a forge door opening. this is the fight the songs are written about. ✨"
+      }
+    ],
+    "combatStart@fey": [
+      {
+        "mood": "sincere",
+        "text": "the trees lean in and the light goes green and strange. fey things fight with tricks. keep your wits."
+      }
+    ],
+    "combatStart@ooze": [
+      {
+        "mood": "tease",
+        "text": "it glistens. it wobbles. it wants to eat your boots. I hate it already."
+      }
+    ],
+    "combatStart@outlaw": [
+      {
+        "mood": "smug",
+        "text": "cheap swords, cheaper grins. they picked the wrong traveler to rob. 🏹"
       }
     ],
     "playerHit": [
       {
         "mood": "smug",
-        "text": "solid hit."
+        "text": "steel bites deep. {foe} felt that one."
       },
       {
         "mood": "smug",
-        "text": "ooh. that one felt it."
+        "text": "a clean strike, right where it hurts. 🏹"
       },
       {
         "mood": "impressed",
         "text": "nice form. almost elven."
       }
     ],
+    "playerHit@undead": [
+      {
+        "mood": "smug",
+        "text": "bone cracks and something old and angry shrieks."
+      }
+    ],
+    "playerHit@giant": [
+      {
+        "mood": "impressed",
+        "text": "right in the knee. it bellows loud enough to shake the leaves."
+      }
+    ],
     "playerMiss": [
       {
         "mood": "tease",
-        "text": "you swung at where they WERE. very optimistic."
+        "text": "you strike where {foe} was a heartbeat ago. very optimistic."
       },
       {
         "mood": "tease",
-        "text": "miss! the air is extremely injured though."
+        "text": "a whistle of steel through empty air. the air is deeply wounded."
+      },
+      {
+        "mood": "sincere",
+        "text": "they twist away at the last instant. steady. again."
+      }
+    ],
+    "crit": [
+      {
+        "mood": "impressed",
+        "text": "the blade slips past every guard and finds its mark. {foe} reels. ✨"
+      },
+      {
+        "mood": "impressed",
+        "text": "a perfect blow. for one heartbeat, the whole fight holds its breath. 🏹"
+      },
+      {
+        "mood": "smug",
+        "text": "that one will be in the songs. {foe} certainly won't forget it."
+      }
+    ],
+    "fumble": [
+      {
+        "mood": "tease",
+        "text": "your foot finds the one slick stone on the whole battlefield. Pip saw. 🦊"
+      },
+      {
+        "mood": "tease",
+        "text": "your weapon snags, you stumble, and {foe} looks almost embarrassed for you."
       }
     ],
     "playerHurt": [
       {
         "mood": "sincere",
-        "text": "ouch. you okay?"
+        "text": "ouch. that one landed. stay up."
       },
       {
         "mood": "tease",
-        "text": "that's going to leave a mark. a heroic mark. still a mark."
+        "text": "that's going to leave a mark. a heroic mark, but still."
       }
     ],
     "lowHp": [
       {
         "mood": "sincere",
-        "text": "hey. you're really low. drink something. please."
+        "text": "hey. you're bleeding badly. drink something. please."
       },
       {
         "mood": "sincere",
-        "text": "...careful. I'd rather not write the sad ending tonight."
+        "text": "your vision blurs at the edges. careful, {name}. I don't want to lose you here."
+      },
+      {
+        "mood": "sincere",
+        "text": "knees shaking, breath ragged. one more hit like that and you're down."
       }
     ],
     "victory": [
       {
         "mood": "smug",
-        "text": "and STAY down. ...okay, you did well. 🏹"
+        "text": "and STAY down. ...you did well. really well. 🏹"
       },
       {
         "mood": "impressed",
-        "text": "won! I knew you would. I didn't. but I hoped. ✨"
+        "text": "the last one falls and the clearing goes quiet. you're still standing. ✨"
       },
       {
         "mood": "smug",
-        "text": "victory. Hearth, log this. Pip, stop stealing their boots."
+        "text": "silence, at last. Pip creeps out to steal their boots. let him."
+      }
+    ],
+    "victory@undead": [
+      {
+        "mood": "sincere",
+        "text": "the cold lifts. the dead lie still, the way they should. rest now, all of you."
+      }
+    ],
+    "victory@goblin": [
+      {
+        "mood": "tease",
+        "text": "the survivors scatter into the dark, squealing about you. you have a reputation now. 🦊"
+      }
+    ],
+    "victory@giant": [
+      {
+        "mood": "impressed",
+        "text": "it topples like a felled oak and the ground shakes one last time. wow."
+      }
+    ],
+    "victory@dragon": [
+      {
+        "mood": "impressed",
+        "text": "the great wings fold. the mountain is very, very quiet. you did that, {name}."
       }
     ],
     "flee": [
       {
         "mood": "tease",
-        "text": "strategic retreat! very brave. bravely running."
+        "text": "a strategic retreat! very brave. bravely running."
       },
       {
         "mood": "sincere",
-        "text": "living to fight another day is still winning. technically."
+        "text": "you break away and run, lungs burning. living to fight another day still counts."
       }
     ],
     "levelUp": [
       {
         "mood": "impressed",
-        "text": "LEVEL UP! look at you, all grown up. ✨"
+        "text": "something settles in you: steadier hands, sharper eyes. the road has been teaching you. ✨"
       },
       {
         "mood": "smug",
@@ -282,137 +580,185 @@
     "companionJoin": [
       {
         "mood": "smug",
-        "text": "a new friend! be nice to them. they have feelings. and weapons."
+        "text": "{companion} falls into step beside you. the road feels a little less lonely. 🌿"
       },
       {
         "mood": "impressed",
-        "text": "party's growing. love that for you. 🌿"
+        "text": "a new blade at your side. be kind to {companion}. they've had a hard road too."
       }
     ],
     "companionLeave": [
       {
         "mood": "sincere",
-        "text": "...they left. choices, huh. they matter."
+        "text": "{companion} walks away and doesn't look back. choices have weight."
       },
       {
         "mood": "sincere",
-        "text": "that one stings a little. the road's quieter now."
+        "text": "the fire seems smaller with {companion} gone. the road's quieter now."
       }
     ],
     "companionDown": [
       {
         "mood": "sincere",
-        "text": "no, no. get them up. quickly."
+        "text": "no, no. they're down. get to them. quickly."
       }
     ],
     "itemUse": [
       {
         "mood": "smug",
-        "text": "good call. inventory management: the unsung heroic skill."
+        "text": "a quick swallow, warmth spreading through tired limbs. better."
       },
       {
         "mood": "smug",
-        "text": "glug glug. the Maker's tea tasted better, I bet."
+        "text": "good thinking. the right thing at the right moment wins more fights than steel."
       }
     ],
     "loot": [
       {
         "mood": "smug",
-        "text": "shiny! pockets, please. 🦊"
+        "text": "something glints in the dirt. pockets, please. 🦊"
       },
       {
         "mood": "tease",
-        "text": "loot! Pip wants it. Pip can't have it."
+        "text": "Pip is eyeing that. Pip cannot have it."
       }
     ],
     "death": [
       {
         "mood": "sincere",
-        "text": "...hey. that was a good run. I'm— it's fine. roll a new one. I'll be here."
+        "text": "...it's over. not the ending you hoped for. but you're breathing, and breathing is a beginning."
       },
       {
         "mood": "sincere",
-        "text": "...okay. that's the end of this tale. you were braver than the dice were kind. come back soon?"
+        "text": "the tale closes on a dark page. you were braver than luck was kind. rest, and come back stronger."
       }
     ],
     "deathSaveSuccess": [
       {
         "mood": "sincere",
-        "text": "come on. come on. ...good. breathe."
+        "text": "come on. come on. ...a breath. good. hold on."
       }
     ],
     "deathSaveFail": [
       {
         "mood": "sincere",
-        "text": "no no no. hang on. please."
+        "text": "your heartbeat stutters. no no no. hang on. please."
       }
     ],
     "endingGood": [
       {
         "mood": "impressed",
-        "text": "you did it. really did it. ...I might have gotten a little misty. elves get dust in their eyes. ✨"
+        "text": "you did it. really did it. ...I might be a little misty. elves get dust in their eyes. ✨"
       },
       {
         "mood": "smug",
-        "text": "happy ending! told you I'd write one. well. you wrote it. we co-wrote it. 🧝‍♀️"
+        "text": "a happy ending. the bells ring, the bread is warm, and someone is already writing a song about you. 🧝‍♀️"
+      }
+    ],
+    "endingGood@gloamwood": [
+      {
+        "mood": "impressed",
+        "text": "dawn breaks over the Gloamwood and, for the first time in years, the birds sing there. 🌿"
+      }
+    ],
+    "endingGood@redclaw": [
+      {
+        "mood": "smug",
+        "text": "the drums on the ridge are silent. Emberhollow sleeps with its shutters open tonight."
+      }
+    ],
+    "endingGood@drakenspire": [
+      {
+        "mood": "impressed",
+        "text": "the mountain cools, the ash settles, and a great heart beats slower. Thalorin owes you one."
+      }
+    ],
+    "endingGood@ilsavel": [
+      {
+        "mood": "impressed",
+        "text": "nine waterfalls catch the morning light and the whole city sings. Ilsavel will remember your name, {name}. ✨"
+      }
+    ],
+    "endingGood@mission": [
+      {
+        "mood": "smug",
+        "text": "job done, coin earned, and Hallam even almost smiled. almost. 🦊"
       }
     ],
     "endingBitter": [
       {
         "mood": "sincere",
-        "text": "not every ending is clean. this one has some ash on it. but you're still standing."
+        "text": "not every ending is clean. this one has ash on it. but you're still standing."
+      },
+      {
+        "mood": "sincere",
+        "text": "you rescued what you could. some losses don't wash out. carry them gently."
+      }
+    ],
+    "endingBitter@ilsavel": [
+      {
+        "mood": "sincere",
+        "text": "smoke drifts over the white stone. the city lives, scarred. so do you."
       }
     ],
     "endingDark": [
       {
         "mood": "tease",
-        "text": "...well. that's ONE way to end a story. remind me never to lend you anything."
+        "text": "...well. that's ONE way it could have gone. remind me never to lend you anything."
       },
       {
         "mood": "sincere",
-        "text": "a dark ending. I'll pretend I'm not a little impressed. and a little worried."
+        "text": "a dark ending. I'm a little impressed. and a little worried about you."
       }
     ],
     "outro": [
       {
         "mood": "smug",
-        "text": "that's the tale. Hearth, save the log. Pip, give back the dice. 🦊"
+        "text": "the road winds back to the Gilded Griffin, warm fire and cold ale. rest your feet. 🦊"
       },
       {
         "mood": "sincere",
-        "text": "thanks for playing with me. come back soon. I'll keep the candles lit. 🌿"
+        "text": "the lanterns burn low. until the next road, traveler. 🌿"
+      }
+    ],
+    "outro@mission": [
+      {
+        "mood": "smug",
+        "text": "back to the Griffin. the board is already gathering new notices. Thalorin never runs out of trouble."
       }
     ],
     "pip": [
       {
         "mood": "tease",
-        "text": "Pip just ran across the battlefield with a goblin's sock. the goblin is DEVASTATED. 🦊"
+        "text": "Pip darts across the fight with an enemy's sock in his teeth. the enemy is DEVASTATED. 🦊"
       },
       {
         "mood": "tease",
-        "text": "a white fox darts out of nowhere and steals your enemy's boot. Pip. PIP. ...okay, it helped."
+        "text": "a white fox streaks out of nowhere and steals your foe's boot. Pip. PIP. ...okay, that helped."
       },
       {
         "mood": "tease",
-        "text": "Pip sneezes. dramatically. everyone looks. enemies included."
+        "text": "Pip sneezes, loudly and dramatically. every head turns. enemies included."
       }
     ],
     "rest": [
       {
         "mood": "sincere",
-        "text": "campfire time. sit. eat something. that's not a request. 🔥"
+        "text": "a small fire, a warm meal, the smell of woodsmoke. sit. eat. that's not a request. 🔥"
       },
       {
         "mood": "tease",
-        "text": "a rest? fine. Pip is going to steal your boots while you nap, just so you know. 🦊"
-      },
-      {
-        "mood": "smug",
-        "text": "Hearth, log this: the hero admitted they were tired. historic."
+        "text": "you close your eyes. Pip is going to steal your boots while you nap, just so you know. 🦊"
       },
       {
         "mood": "sincere",
-        "text": "breathe. bandage the scratches. the story will wait for you, I'll make sure of it."
+        "text": "breathe. bandage the scratches. the night will keep watch for a while."
+      }
+    ],
+    "rest@ilsavel": [
+      {
+        "mood": "sincere",
+        "text": "you rest beside a waterfall's mist, silver light on the water. even the danger feels far away for a moment."
       }
     ],
     "missionStart": [
@@ -422,61 +768,103 @@
       },
       {
         "mood": "tease",
-        "text": "ooh, a bounty. I love a bounty. it's like a tale, but with a receipt."
+        "text": "ooh, a bounty. I love a bounty: trouble, with a reward at the end of it."
       },
       {
         "mood": "sincere",
-        "text": "quick in, quick out. I'll keep the lantern lit at the Griffin."
+        "text": "quick in, quick out. the lantern at the Griffin will be burning when you're back."
+      }
+    ],
+    "missionStart@m_wolves": [
+      {
+        "mood": "sincere",
+        "text": "howls on the high pasture again. something is hunting there, and it's hungry."
+      }
+    ],
+    "missionStart@m_bandits": [
+      {
+        "mood": "smug",
+        "text": "the old road, cheap cutthroats, and a merchant who'd like his wagons back. easy. probably."
+      }
+    ],
+    "missionStart@m_goblins": [
+      {
+        "mood": "tease",
+        "text": "goblins in the hills again. they'll steal the brass clasps off your coat if you let them. 🦊"
+      }
+    ],
+    "missionStart@m_barrow": [
+      {
+        "mood": "sincere",
+        "text": "lights in the old barrow and cold mist on the hill. the dead aren't resting. go gently."
+      }
+    ],
+    "missionStart@m_spiders": [
+      {
+        "mood": "tease",
+        "text": "webs. so many webs. I'm not coming. I'll wait right here. 🕷"
+      }
+    ],
+    "missionStart@m_ogre": [
+      {
+        "mood": "smug",
+        "text": "an ogre on the bridge, demanding a toll in sheep. somebody has to explain to it that bridges are free."
+      }
+    ],
+    "missionStart@m_troll": [
+      {
+        "mood": "sincere",
+        "text": "a troll. bring fire. I'm serious, {name}: bring fire."
       }
     ],
     "shop": [
       {
         "mood": "tease",
-        "text": "shopping! the most dangerous encounter in any adventure."
+        "text": "Brisk & Daughters smells of oil, leather and lavender. mind the youngest Brisk; she haggles like a dragon."
       },
       {
         "mood": "smug",
-        "text": "buy the potion. you always think you won't need the potion."
+        "text": "take the healing potion. you always think you won't need it. you always do."
       }
     ],
     "heroDeath": [
       {
         "mood": "sincere",
-        "text": "...no. no no no. the last die rolls off the table and it doesn't come back. {name} is gone. I'm — give me a second."
+        "text": "...no. no no no. the last breath goes out of {name}, soft as a candle. I'm — give me a second."
       },
       {
         "mood": "sincere",
-        "text": "the candle goes out. the story keeps going, but {name} isn't in it anymore. ...I'm not crying, you're crying."
+        "text": "the world keeps turning, the wind keeps blowing, but {name} isn't in it anymore. ...I'm not crying, you're crying."
       },
       {
         "mood": "sincere",
-        "text": "three failed saves. that's the rule, and I hate the rule. {name} fought all the way down. remember that part."
+        "text": "{name} fought all the way down. no one was left standing to help. remember that part. remember them."
       }
     ],
     "redoDeath": [
       {
         "mood": "impressed",
-        "text": "NOPE. not today. I'm grabbing the hourglass and I'm turning it. go back. try again. don't make me do that twice."
+        "text": "NOT YET. the threads of fate snap taut, the sand runs backward, and the moment folds back on itself. go. ⏳"
       },
       {
         "mood": "smug",
-        "text": "the dead don't get second chances. lucky for you I'm the one telling this story. ⏳"
+        "text": "the dead don't get second chances. but the hourglass in my hand says otherwise. try again. ⏳"
       }
     ],
     "redoUsed": [
       {
         "mood": "tease",
-        "text": "rewinding… there. pretend I didn't see that. ⏳"
+        "text": "the world blurs, the sand climbs back up the glass, and... there. pretend that never happened. ⏳"
       },
       {
         "mood": "smug",
-        "text": "time unwinds like a scroll. you get one more go. make it count."
+        "text": "time unwinds like a scroll. the moment waits for you again. make it count."
       }
     ],
     "newHeroAfterDeath": [
       {
         "mood": "sincere",
-        "text": "their name goes on the wall in the Hall of the Fallen. new hero, new dice. I'll tell this one well too. promise."
+        "text": "another name cut into the stone of the Hall of the Fallen. now: a new road, a new face. I'll tell this one well too. promise."
       }
     ],
     "fallen": [

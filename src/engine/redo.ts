@@ -37,7 +37,7 @@ export function spendRedo(s: GameState, ev: FxEvent[]): boolean {
   s.dead = undefined;
   log(s, `⏪ Redo: time unwinds to ${label}. (${s.redo}/${MAX_REDO} left)`, 'system');
   ev.push({ type: 'toast', text: `⏪ Time unwinds… ${s.redo}/${MAX_REDO} Redo left`, kind: 'info' });
-  dm(ev, wasDead ? 'redoDeath' : 'redoUsed');
+  dm(ev, wasDead ? 'redoDeath' : 'redoUsed', {}, { urgent: wasDead });
   return true;
 }
 
@@ -74,5 +74,5 @@ export function killHero(s: GameState, info: Omit<DeathInfo, 'at'>, ev: FxEvent[
   s.hero.hp = 0;
   log(s, `☠ ${s.hero.name} has died: ${info.cause} (${info.place}).`, 'system');
   ev.push({ type: 'shake' });
-  dm(ev, 'heroDeath', { name: s.hero.name.split(' ')[0] });
+  dm(ev, 'heroDeath', { name: s.hero.name.split(' ')[0] }, { urgent: true });
 }

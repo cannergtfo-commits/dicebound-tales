@@ -6,6 +6,7 @@ import { startCombat } from './combat';
 import { COMPANIONS } from './companions';
 import { ADVENTURES, MISSIONS } from '../stories';
 import { rand, d20 } from './dice';
+import { setDmScene } from '../dm/dm';
 import { clearRedoPoint, grantRedo, killHero, markRedoPoint } from './redo';
 
 const extra = new Map<string, Adventure>();
@@ -50,12 +51,18 @@ export function startAdventure(s: GameState, advId: string, ev: FxEvent[]) {
   for (const ch of party(s)) longRest(ch);
   s.counters['rests_' + advId] = 0;
   log(s, `— ${a.title} —`, 'system');
+  setDmScene(sceneTags(s, getNode(a.id, a.start)), { name: s.hero.name.split(' ')[0] });
   dm(ev, 'adventureStart');
   enterNode(s, a.start, ev);
 }
 
+export function sceneTags(s: GameState, n?: StoryNode): string[] {
+  const a = s.adventure && hasAdventure(s.adventure) ? adventure(s.adventure) : undefined;
+  return [a?.id.replace(/_\d+$/, ''), a?.kind === 'mission' ? 'mission' : a ? 'tale' : undefined, n?.scene].filter((t): t is string => !!t);
+}
 export function enterNode(s: GameState, id: string, ev: FxEvent[]) {
   const n = getNode(s.adventure!, id);
+  setDmScene(sceneTags(s, n), { name: s.hero.name.split(' ')[0] });
   s.node = id;
   const key = `${s.adventure}:${id}`;
   const first = !s.visited[key];
@@ -135,10 +142,11 @@ export function choose(s: GameState, index: number, ev: FxEvent[]) {
     const label = k.skill ? SKILL_NAME[k.skill] : k.save ? `${ABILITY_NAME[k.save]} save` : `${ABILITY_NAME[k.ability!]} check`;
     ev.push({ type: 'roll', label, dice: r.d.dice, kept: r.d.kept, mod: m, total: r.total, dc: k.dc, vsLabel: 'DC', success: r.success, crit: r.crit, fumble: r.fumble, adv: r.d.adv, notes, who: 'hero' });
     log(s, `${label}: ${r.d.kept}${m >= 0 ? '+' : ''}${m} = ${r.total} vs DC ${k.dc} → ${r.success ? 'success' : 'fail'}`, 'roll');
-    if (r.crit) dm(ev, 'crit');
-    else if (r.fumble) { dm(ev, 'fumble'); dm(ev, 'fumbleSave'); }
-    else if (c.clever && r.success) dm(ev, 'clever');
-    else if (rand() < 0.55) dm(ev, r.success ? 'checkSuccess' : 'checkFail');
+    const ctag = [k.skill ?? (k.save ? 'save_' + k.save : k.ability)];
+    if (r.crit) dm(ev, 'checkCrit', {}, { tags: ctag });
+    else if (r.fumble) { dm(ev, 'checkFumble', {}, { tags: ctag }); }
+    else if (c.clever && r.success) dm(ev, 'clever', {}, { tags: ctag });
+    else if (rand() < 0.55) dm(ev, r.success ? 'checkSuccess' : 'checkFail', {}, { tags: ctag });
     applyEffects(s, r.success ? k.successEffects : k.failEffects, ev);
     goto = r.success ? k.success : k.fail;
   } else if (c.clever) dm(ev, 'clever');

@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { GameApi } from './App';
 import { art, Modal } from './common';
-import { DmBubble } from './Overlays';
 import { RedoPips, doRedo } from './Redo';
 import { canRedo, redoCount } from '../engine/redo';
 import { CLASSES, RACES } from '../engine/srd';
@@ -27,7 +26,6 @@ export function Death({ api }: { api: GameApi }) {
           <p className="small">{d.place && d.place !== d.tale ? `${d.place} · ` : ''}{d.tale}{d.mission ? ' (guild mission)' : ''}</p>
           <p className="small">Three death saves failed. No one was left standing to help.</p>
         </div>
-        <DmBubble />
         {can ? (
           <div className="death-redo">
             <p className="hint center">The hourglass still has sand in it. <RedoPips n={n} big /></p>

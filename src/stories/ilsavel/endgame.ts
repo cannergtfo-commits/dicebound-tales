@@ -92,7 +92,7 @@ export const endgame: StoryNode[] = [
   {
     id: 'a4_redeem', scene: 'npc_morvaine', title: 'The Penitent Lord',
     text: ['Morvaine kneels before the Queen. "I wanted my family back. A goblin promised me the impossible, and I believed it because I wanted to." He looks up at you. "Let me undo it. I can take you to him. The dead will answer me one last time, and this time they will fight for Ilsavel."'],
-    onEnter: [{ set: 'a4_redeemed' }, { xp: 200 }, { lyra: 'redemption arc unlocked. I may be crying. it\'s the waterfall mist. shut up.', mood: 'sincere' }],
+    onEnter: [{ set: 'a4_redeemed' }, { xp: 200 }, { lyra: 'he kneels in the mist of the falls and weeps for what he did. I may be crying too. it\'s the waterfall mist. shut up.', mood: 'sincere' }],
     banter: [{ who: 'caddoc', text: 'I know that look. Let him try. Someone let me try, once.' }],
     choices: [
       { text: 'Go with him to end Snivvik.', if: { notFlag: 'a4_snivvik_dead' }, goto: 'a4_final_snivvik' },
@@ -162,7 +162,7 @@ export const endgame: StoryNode[] = [
       { if: { world: { key: 'dragon', eq: 'ally' } }, text: 'A roar splits the sky. Cindermaw is diving out of the clouds toward the orc lines.' },
       { if: { world: { key: 'stonehorn', eq: 'allied' } }, text: 'Hrolva Stonehorn and her bulls come thundering up the mountain road. They heard the horns.' },
     ],
-    onEnter: [{ lyra: 'okay. no more talking. this is the part where you hold the line. I believe in you. mostly.', mood: 'sincere' }],
+    onEnter: [{ lyra: 'the horns sound, the gate groans, and the first torches crest the ridge. hold the line. I believe in you. mostly.', mood: 'sincere' }],
     choices: [
       { text: 'Hold the Deepsilver Gate!', goto: 'a4_gate_fight' },
       { text: 'It is too late. Help the people escape up the falls.', if: { counter: { key: 'a4_day', gte: 7 } }, goto: 'a4_end_sacked' },

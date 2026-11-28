@@ -227,7 +227,7 @@ export type FxEvent =
   | { type: 'spell'; caster: string; name: string; school: string; targets: string[] }
   | { type: 'item'; who: string; name: string }
   | { type: 'toast'; text: string; kind?: 'item' | 'xp' | 'cond' | 'party' | 'gold' | 'level' | 'info' | 'bad' }
-  | { type: 'dm'; text: string; mood: Mood }
+  | { type: 'dm'; text: string; mood: Mood; urgent?: boolean }
   | { type: 'banter'; who: string; text: string }
   | { type: 'shake' }
   | { type: 'down'; target: string }

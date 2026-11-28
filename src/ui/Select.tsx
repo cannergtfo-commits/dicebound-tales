@@ -1,7 +1,6 @@
 import { ADVENTURES } from '../stories';
 import type { GameApi } from './App';
 import { art } from './common';
-import { DmBubble } from './Overlays';
 import { startAdventure } from '../engine/story';
 import { CLASSES, RACES } from '../engine/srd';
 import { useState } from 'react';
@@ -21,7 +20,6 @@ export function Select({ api }: { api: GameApi }) {
           <div><b>{s.hero.name}</b><small>Level {s.hero.level} {RACES[s.hero.race].name} {CLASSES[s.hero.cls].name}</small></div>
           <span className="chev">Sheet ›</span>
         </div>
-        <DmBubble compact />
         <WorldChips s={s} />
         {ADVENTURES.map((a, i) => {
           const done = s.completed[a.id];

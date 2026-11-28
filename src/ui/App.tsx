@@ -3,7 +3,8 @@ import type { FxEvent, GameState } from '../engine/types';
 import { hpSnapshot, play, onIdle, useFx, setDm, setFxOptions, resetBanter, skipFx, pushToast } from './fx';
 import { archiveFallen, loadGame, saveGame, SLOTS, takeSaveNotices, loadSettings, saveSettings, type Settings, type SlotId } from '../engine/save';
 import { dmLine } from '../dm/dm';
-import { DiceOverlay, Floats, MiniRoll, SpellFlash, Toasts } from './Overlays';
+import { DiceOverlay, DmWhisper, Floats, MiniRoll, SpellFlash, Toasts } from './Overlays';
+import { setReducedMotion } from '../dm/whisper';
 import { Title } from './Title';
 import { adventure, enterNode } from '../engine/story';
 import { grantXp, joinCompanion } from '../engine/state';
@@ -42,6 +43,12 @@ export function App() {
   useEffect(() => { if (fx.shake) { setShakeKey(fx.shake); } }, [fx.shake]);
   useEffect(() => { setFxOptions({ fast: settings.fxSpeed === 'fast', shake: settings.shake }); }, [settings]);
   useEffect(() => { const l = dmLine('greeting'); if (l) setDm(l.text, l.mood); }, []);
+  useEffect(() => {
+    const mq = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    if (!mq) return;
+    const upd = () => setReducedMotion(mq.matches); upd();
+    mq.addEventListener?.('change', upd); return () => mq.removeEventListener?.('change', upd);
+  }, []);
 
   const act = useCallback((fn: (s: GameState, ev: FxEvent[]) => void) => {
     const s = game.current; if (!s) return;
@@ -107,6 +114,7 @@ export function App() {
       <MiniRoll />
       <DiceOverlay />
       <Toasts />
+      <DmWhisper />
       {fx.busy && <div className="fx-skip" onClick={skipFx} aria-hidden />}
     </div>
   );

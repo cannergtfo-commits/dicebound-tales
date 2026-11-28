@@ -3,7 +3,6 @@ import type { GameApi } from './App';
 import type { CombatantRef } from '../engine/types';
 import { useFx } from './fx';
 import { art, CondChips, HpBar, Tabs } from './common';
-import { DmBubble } from './Overlays';
 import { allies, enemies, isPlayerTurn, playerAct, endPlayerTurn, type PlayerAction } from '../engine/combat';
 import { finishCombat } from '../engine/story';
 import { ITEMS, MONSTERS, SPELLS } from '../engine/srd';
@@ -68,7 +67,6 @@ export function Combat({ api }: { api: GameApi }) {
       <div className="foes">{foes.map((u) => <UnitCard key={u.id} u={u} selected={u.id === target && alive(u)} onClick={alive(u) ? () => setTarget(u.id) : undefined} active={(fx.activeTurn ?? current) === u.id} fxHit={fx.hit[u.id]} shownHp={fx.hp[u.id]} />)}</div>
       <div className="vs-line"><span>⚔</span></div>
       <div className="friends">{friends.map((u) => <UnitCard key={u.id} u={u} selected={tab !== 'attack' && u.id === ally} onClick={() => setAlly(u.id)} active={(fx.activeTurn ?? current) === u.id} fxHit={fx.hit[u.id]} shownHp={fx.hp[u.id]} />)}</div>
-      <DmBubble compact />
       <div className="combat-log">{recent.map((l, i) => <div key={i} className={`log-line k-${l.kind}`}>{l.t}</div>)}</div>
 
       {c.over ? (

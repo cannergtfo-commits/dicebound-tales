@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { GameApi } from './App';
 import { art } from './common';
-import { DmBubble } from './Overlays';
 import { Panels, type PanelId } from './Panels';
 import { startAdventure } from '../engine/story';
 import { BANDS, bandFor, ensureBoard, lockedTeasers, missionById, missionDone, refreshBoard, refreshCost } from '../engine/profile';
@@ -14,7 +13,7 @@ export function Missions({ api }: { api: GameApi }) {
   const [panel, setPanel] = useState<PanelId | null>(null);
   const board = ensureBoard(s);
   const band = bandFor(s.hero.level);
-  const begin = (id: string) => { const l = dmLine('missionStart'); if (l) setDm(l.text, l.mood); api.act((g, ev) => startAdventure(g, id, ev)); api.go('play'); };
+  const begin = (id: string) => { const l = dmLine('missionStart', { name: s.hero.name.split(' ')[0] }, [id.replace(/_\d+$/, '')]); if (l) setDm(l.text, l.mood); api.act((g, ev) => startAdventure(g, id, ev)); api.go('play'); };
   const cost = refreshCost(s);
   return (
     <div className="page missions" data-testid="missions">
@@ -22,7 +21,6 @@ export function Missions({ api }: { api: GameApi }) {
       <div className="scroll">
         <div className="board-hero"><img src={art('scene_missions')} alt="" /><div className="board-caption"><b>The Gilded Griffin · Notice Board</b><small>{BANDS[band].name} rank (levels {BANDS[band].min}-{BANDS[band].max}) · new notices every day</small></div></div>
         <div className="pad">
-          <DmBubble compact />
           <div className="notices">
             {board.offers.map((id) => { const m = missionById(id); if (!m) return null; const mm = m.mission!; const done = missionDone(s, id); return (
               <div key={id} className={`notice band-${mm.band}`} data-testid="notice">

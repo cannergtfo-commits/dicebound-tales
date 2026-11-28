@@ -72,9 +72,9 @@ export function evalCond(s: GameState, c?: Cond): boolean {
   return true;
 }
 
-export function dm(ev: FxEvent[], cat: string, vars: Record<string, string> = {}) {
-  const l = dmLine(cat, vars);
-  if (l) ev.push({ type: 'dm', text: l.text, mood: l.mood });
+export function dm(ev: FxEvent[], cat: string, vars: Record<string, string> = {}, opts: { tags?: (string | undefined)[]; urgent?: boolean } = {}) {
+  const l = dmLine(cat, vars, opts.tags);
+  if (l) ev.push({ type: 'dm', text: l.text, mood: l.mood, urgent: opts.urgent });
 }
 
 export function grantXp(s: GameState, n: number, ev: FxEvent[]) {
@@ -134,7 +134,7 @@ export function joinCompanion(s: GameState, id: string, ev: FxEvent[]) {
   ev.push({ type: 'toast', text: `${def.name} joined the party`, kind: 'party' });
   ev.push({ type: 'banter', who: id, text: def.joinLine });
   log(s, `${def.name} joined the party.`, 'party');
-  dm(ev, 'companionJoin');
+  dm(ev, 'companionJoin', { companion: COMPANIONS[id]?.name.split(' ')[0] ?? '' }, { tags: [id] });
 }
 export function leaveCompanion(s: GameState, id: string, ev: FxEvent[], angry = false) {
   const c = s.companions[id]; const def = COMPANIONS[id];
@@ -143,7 +143,7 @@ export function leaveCompanion(s: GameState, id: string, ev: FxEvent[], angry = 
   if (angry) ev.push({ type: 'banter', who: id, text: def.leaveLine });
   ev.push({ type: 'toast', text: `${def.name} left the party`, kind: 'bad' });
   log(s, `${def.name} left the party.`, 'party');
-  if (angry) { s.consequences.push(`${def.name} walked away from you.`); dm(ev, 'companionLeave'); }
+  if (angry) { s.consequences.push(`${def.name} walked away from you.`); dm(ev, 'companionLeave', { companion: def.name.split(' ')[0] }, { tags: [id] }); }
 }
 
 export function approve(s: GameState, id: string, n: number, ev: FxEvent[]) {

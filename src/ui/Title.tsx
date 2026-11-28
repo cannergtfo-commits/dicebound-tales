@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { art, Modal } from './common';
-import { DmBubble } from './Overlays';
 import { slotMeta, SLOTS, type SlotId, loadGame, loadFallen } from '../engine/save';
 import { CLASSES, RACES } from '../engine/srd';
 
@@ -38,7 +37,6 @@ export function Title({ onNew, onLoad, onAbout, onFallen }: { onNew: () => void;
           <h1>{GAME_NAME}</h1>
           <p className="tagline">Tales of Thalorin · narrated by Lyra</p>
         </div>
-        <DmBubble />
         {auto && (
           <button className="title-profile" onClick={() => onLoad('auto')} data-testid="title-profile">
             <img src={art(auto.hero.portrait)} alt="" />

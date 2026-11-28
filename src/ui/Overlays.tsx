@@ -1,3 +1,5 @@
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { dismissWhisper, getWhisperState, subscribeWhispers } from '../dm/whisper';
 import { useFx, skipFx } from './fx';
 import { Die } from './Dice';
 import { art } from './common';
@@ -65,13 +67,34 @@ export function SpellFlash() {
   return <div className={`spell-flash s-${flash.school}`} key={flash.key}><div className="spell-name">✦ {flash.name} ✦</div></div>;
 }
 
-export function DmBubble({ compact }: { compact?: boolean }) {
-  const { dm } = useFx();
-  if (!dm) return null;
+/** Kept for compatibility: Lyra's lines now show in the global <DmWhisper /> overlay. */
+export function DmBubble(_: { compact?: boolean }) { return null; }
+
+/** Lyra's aside: floats in, lingers 3-5 s, then dissolves into wisps. Tap to dismiss. Never blocks input. */
+export function DmWhisper() {
+  const { current } = useSyncExternalStore(subscribeWhispers, getWhisperState);
+  const ref = useRef<HTMLDivElement>(null);
+  // The aside is fully click-through so it never blocks a choice, a target or a button under it.
+  // A tap that lands on it still dismisses it (and still reaches whatever is underneath).
+  useEffect(() => {
+    if (!current) return;
+    const onDown = (e: PointerEvent) => {
+      const r = ref.current?.getBoundingClientRect();
+      if (r && e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) dismissWhisper();
+    };
+    document.addEventListener('pointerdown', onDown, true);
+    return () => document.removeEventListener('pointerdown', onDown, true);
+  }, [current?.id]);
+  if (!current) return null;
+  const words = current.text.split(/(\s+)/);
+  let wi = 0;
   return (
-    <div className={`dm-bubble mood-${dm.mood} ${compact ? 'compact' : ''}`} key={dm.key} data-testid="dm-bubble">
-      <img className="dm-face" src={art(portraitFor(dm.mood))} alt={`Lyra (${dm.mood})`} />
-      <div className="dm-text"><b>Lyra</b><span>{dm.text}</span></div>
+    <div className="dm-whisper-wrap" aria-live="polite">
+      <div ref={ref} role="status" className={`dm-whisper mood-${current.mood} ${current.phase}`} key={current.id} data-testid="dm-bubble" aria-label={`Lyra: ${current.text}`}>
+        <img className="dm-face" src={art(portraitFor(current.mood))} alt="" />
+        <span className="dm-text"><b>Lyra</b><span>{words.map((w, i) => /^\s+$/.test(w) ? w : <span key={i} className="wisp-word" style={{ ['--i' as string]: Math.min(16, wi++) }}>{w}</span>)}</span></span>
+        <i className="wisp-motes" aria-hidden />
+      </div>
     </div>
   );
 }

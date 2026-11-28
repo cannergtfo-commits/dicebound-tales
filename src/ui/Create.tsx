@@ -9,7 +9,6 @@ import { beginCampaign } from '../engine/state';
 import { DIFFICULTY } from '../engine/combat';
 import { art, Tabs, useBack } from './common';
 import { Die } from './Dice';
-import { DmBubble } from './Overlays';
 import { setDm } from './fx';
 import { dmLine } from '../dm/dm';
 
@@ -83,7 +82,6 @@ export function Create({ onDone, onBack }: { onDone: (g: GameState) => void; onB
       </header>
       <div className="stepper">{STEPS.map((s, i) => <button key={s} className={`stp ${i === step ? 'on' : i < step ? 'done' : ''}`} onClick={() => i < step && setStep(i)}>{s}</button>)}</div>
       <div className="scroll pad">
-        <DmBubble compact />
         {step === 0 && (
           <section>
             <label className="field"><span>Name</span><input value={name} maxLength={24} onChange={(e) => setName(e.target.value)} /></label>

@@ -146,7 +146,8 @@ export function startCombat(s: GameState, enc: Encounter, nodeId: string, ev: Fx
   const order = [...units].sort((a, b) => b.init - a.init).map((u) => u.id);
   s.combat = { encounter: enc, nodeId, round: 1, order, turn: 0, units, dmgMult: scale.dmg, xp: enc.enemies.reduce((t, k) => t + MONSTERS[k].xp, 0) };
   log(s, `Combat! ${units.filter((u) => u.side === 'enemy').map((u) => u.name).join(', ')}`, 'combat');
-  dm(ev, 'combatStart');
+  const foes = units.filter((u) => u.side === 'enemy');
+  dm(ev, 'combatStart', { foe: foeName(foes[0]) }, { tags: [...new Set(foes.map((u) => foeKind(u.monster)))] });
   beginTurn(s, ev);
   advance(s, ev);
 }
@@ -161,7 +162,7 @@ function checkOver(s: GameState, ev: FxEvent[]): boolean {
     c.over = 'win';
     for (const u of allies(s)) { const ch = charOf(s, u.id); if (ch) { if (u.down) { u.down = false; u.hp = 1; } ch.hp = Math.max(1, u.hp); ch.deathSaves = { s: 0, f: 0 }; ch.tempHp = 0; } }
     log(s, 'Victory!', 'combat');
-    dm(ev, 'victory');
+    dm(ev, 'victory', {}, { tags: [...new Set(enemies(s).map((u) => foeKind(u.monster)))] });
     grantXp(s, c.xp ?? 0, ev);
     return true;
   }
@@ -530,9 +531,10 @@ export function playerAct(s: GameState, a: PlayerAction, ev: FxEvent[]) {
         if (hit && smite) { ch.slots[smite - 1]--; smiteUsed = true; }
       }
       const last = ev.filter((e) => e.type === 'roll').pop();
-      if (last && last.type === 'roll' && !last.crit && !last.fumble && rand() < 0.35) dm(ev, last.success ? 'playerHit' : 'playerMiss');
-      if (last && last.type === 'roll' && last.crit) dm(ev, 'crit');
-      if (last && last.type === 'roll' && last.fumble) { dm(ev, 'fumble'); }
+      const fv = { foe: foeName(t) }; const ft = { tags: [foeKind(t.monster)] };
+      if (last && last.type === 'roll' && !last.crit && !last.fumble && rand() < 0.35) dm(ev, last.success ? 'playerHit' : 'playerMiss', fv, ft);
+      if (last && last.type === 'roll' && last.crit) dm(ev, 'crit', fv, ft);
+      if (last && last.type === 'roll' && last.fumble) { dm(ev, 'fumble', fv, ft); }
       break;
     }
     case 'cast': {
@@ -596,3 +598,16 @@ export function playerAct(s: GameState, a: PlayerAction, ev: FxEvent[]) {
 }
 
 export function endPlayerTurn(s: GameState, ev: FxEvent[]) { if (!isPlayerTurn(s)) return; endTurn(s, ev); advance(s, ev); }
+
+/** Narration helpers: "the gloam slime" from "Gloam Slime 2", and a broad kind for context lines. */
+export function foeName(u?: CombatantRef): string { return u ? 'the ' + u.name.replace(/ \d+$/, '').toLowerCase() : 'the enemy'; }
+const KIND: Record<string, string> = {
+  skeleton: 'undead', zombie: 'undead', ghoul: 'undead', barrowknight: 'undead', wight: 'undead', morvaine: 'undead', morvaineally: 'undead',
+  goblin: 'goblin', goblinboss: 'goblin', warrengoblin: 'goblin', goblinsneak: 'goblin', snivvik: 'goblin', grizzik: 'goblin', kobold: 'goblin', wingedkobold: 'goblin',
+  orc: 'orc', orcally: 'orc', warchief: 'orc', orcraider: 'orc', ghorza: 'orc',
+  wolf: 'beast', worg: 'beast', direwolf: 'beast', spider: 'beast', owlbear: 'beast',
+  ogre: 'giant', troll: 'giant', hillgiant: 'giant', minotaur: 'giant', minotaurally: 'giant',
+  dragon: 'dragon', hag: 'fey', twigblight: 'fey', vineblight: 'fey', slime: 'ooze',
+  bandit: 'outlaw', thug: 'outlaw', banditcaptain: 'outlaw', cultist: 'outlaw', fanatic: 'outlaw', silverguard: 'outlaw',
+};
+export function foeKind(monster?: string): string { return (monster && KIND[monster]) || 'foe'; }

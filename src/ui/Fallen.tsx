@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { art, Modal } from './common';
-import { DmBubble } from './Overlays';
 import { Sheet } from './Panels';
 import { deleteFallen, loadFallen, type FallenHero } from '../engine/save';
 import { CLASSES, RACES } from '../engine/srd';
@@ -21,7 +20,6 @@ export function Fallen({ onBack }: { onBack: () => void }) {
     <div className="page fallen" data-testid="fallen">
       <header className="topbar"><button className="icon-btn" onClick={onBack} aria-label="Back">‹</button><h2>Hall of the Fallen</h2><span className="gold">🕯 {list.length}</span></header>
       <div className="scroll pad">
-        <DmBubble compact />
         {list.length === 0 && <p className="hint center">No names on the wall yet. Long may it stay that way.</p>}
         <div className="fallen-list">
           {list.map((f) => (

@@ -9,6 +9,7 @@ import { itemInfo, equip, unequip, useItemOutside, equipSlotOf } from '../engine
 import { DIFFICULTY } from '../engine/combat';
 import { XP_LEVELS } from '../engine/srd';
 import type { GameApi } from './App';
+import { whisperHistory } from '../dm/whisper';
 import { art, CondChips, HpBar, Modal, Tabs } from './common';
 import { SlotList } from './Title';
 import { pushToast } from './fx';
@@ -160,11 +161,13 @@ function PartyPanel({ s }: { s: GameState }) {
 }
 
 function LogPanel({ s }: { s: GameState }) {
-  const [filter, setFilter] = useState<'all' | 'roll' | 'combat' | 'story'>('all');
+  const [filter, setFilter] = useState<'all' | 'roll' | 'combat' | 'story' | 'lyra'>('all');
+  const asides = filter === 'lyra' ? [...whisperHistory()].reverse() : [];
   const list = [...s.log].reverse().filter((l) => filter === 'all' || l.kind === filter || (filter === 'story' && (l.kind === 'party' || l.kind === 'system')));
   return (<div data-testid="log">
-    <Tabs value={filter} onChange={setFilter} items={[{ id: 'all', label: 'All' }, { id: 'story', label: 'Story' }, { id: 'roll', label: 'Rolls' }, { id: 'combat', label: 'Combat' }]} />
-    <div className="log">{list.slice(0, 300).map((l, i) => <div key={i} className={`log-line k-${l.kind}`}>{l.t}</div>)}</div>
+    <Tabs value={filter} onChange={setFilter} items={[{ id: 'all', label: 'All' }, { id: 'story', label: 'Story' }, { id: 'roll', label: 'Rolls' }, { id: 'combat', label: 'Combat' }, { id: 'lyra', label: 'Lyra' }]} />
+    {filter === 'lyra' ? <div className="log">{asides.length ? asides.map((h, i) => <div key={i} className="log-line k-lyra">“{h.text}”</div>) : <div className="log-line k-system">Lyra has been quiet so far.</div>}</div> :
+    <div className="log">{list.slice(0, 300).map((l, i) => <div key={i} className={`log-line k-${l.kind}`}>{l.t}</div>)}</div>}
   </div>);
 }
 

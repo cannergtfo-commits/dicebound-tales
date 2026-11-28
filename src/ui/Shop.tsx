@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { dmLine } from '../dm/dm';
-import { DmBubble } from './Overlays';
 import { setDm } from './fx';
 import type { GameApi } from './App';
 import { art, Tabs } from './common';
@@ -23,7 +22,6 @@ export function Shop({ api }: { api: GameApi }) {
       <div className="scroll">
         <div className="board-hero"><img src={art('scene_shop')} alt="" /><div className="board-caption"><b>Brisk & Daughters Outfitters</b><small>"If it is sharp, shiny or saves your life, we stock it."</small></div></div>
         <div className="pad">
-          <DmBubble compact />
           <Tabs value={mode} onChange={setMode} items={[{ id: 'buy', label: 'Buy' }, { id: 'sell', label: `Sell (${sellable.length})` }]} />
           {mode === 'buy' && <>
             <Hourglass api={api} />

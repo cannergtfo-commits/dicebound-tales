@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { GameApi } from './App';
 import { art, Modal } from './common';
-import { DmBubble } from './Overlays';
 import { RedoPips } from './Redo';
 import { PortraitPicker } from './PortraitPicker';
 import { MAX_REDO, redoCount } from '../engine/redo';
@@ -48,7 +47,6 @@ export function Hub({ api }: { api: GameApi }) {
             <button key={slot} className="eq-chip" onClick={() => setPanel('bag')}><small>{slot}</small><b>{it ? `${it.icon} ${it.name}` : '—'}</b></button>
           ); })}
         </div>
-        <DmBubble compact />
         <div className="hub-actions">
           <button className="hub-tile tales" onClick={() => api.go('select')} data-testid="go-tales"><img src={art('cover')} alt="" /><span><b>📖 Tales</b><small>{ADVENTURES.length} stories · {ends.count}/{ends.all.length} endings</small></span></button>
           <button className="hub-tile missions" onClick={() => api.go('missions')} data-testid="go-missions"><img src={art('scene_missions')} alt="" /><span><b>📜 Missions Board</b><small>{board.offers.length} notices posted · {st.missions} done</small></span></button>

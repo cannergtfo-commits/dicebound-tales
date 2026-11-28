@@ -2,6 +2,7 @@
 import { useSyncExternalStore } from 'react';
 import type { FxEvent, GameState, Mood } from '../engine/types';
 import { party } from '../engine/state';
+import { whisper } from '../dm/whisper';
 
 export type RollEv = Extract<FxEvent, { type: 'roll' }>;
 export interface Float { id: number; x: number; y: number; text: string; cls: string }
@@ -14,7 +15,6 @@ export interface FxView {
   flash?: { name: string; school: string; key: number };
   shake: number; // increments trigger shake
   hp: Record<string, number>;
-  dm?: { text: string; mood: Mood; key: number };
   banter: { who: string; text: string; key: number }[];
   busy: boolean;
   activeTurn?: string;
@@ -55,7 +55,8 @@ export function hpSnapshot(s: GameState): Record<string, number> {
 }
 
 export function resetBanter() { set({ banter: [] }); }
-export function setDm(text: string, mood: Mood) { set({ dm: { text, mood, key: uid++ } }); }
+/** Lyra aside: queued, lingers a few seconds, then dissipates (see dm/whisper.ts). */
+export function setDm(text: string, mood: Mood, urgent = false) { whisper(text, mood, { urgent }); }
 export function pushToast(text: string, kind = 'info') {
   const t = { id: uid++, text, kind };
   set({ toasts: [...view.toasts, t].slice(-4) });
@@ -124,7 +125,7 @@ async function handle(e: FxEvent) {
     case 'spell': set({ flash: { name: e.name, school: e.school, key: uid++ } }); await wait(720); set({ flash: undefined }); break;
     case 'item': float(e.who, `✦ ${e.name}`, 'item'); await wait(420); break;
     case 'toast': pushToast(e.text, e.kind); await wait(140); break;
-    case 'dm': set({ dm: { text: e.text, mood: e.mood, key: uid++ } }); await wait(250); break;
+    case 'dm': whisper(e.text, e.mood, { urgent: !!e.urgent }); await wait(120); break;
     case 'banter': set({ banter: [...view.banter, { who: e.who, text: e.text, key: uid++ }] }); await wait(200); break;
     case 'shake': shake(); await wait(250); break;
     case 'down': float(e.target, 'DOWN', 'down'); shake(); await wait(450); break;

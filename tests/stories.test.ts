@@ -36,7 +36,7 @@ describe('saves & persona', () => {
     expect(deserialize('garbage')).toBeNull();
   });
   it('Lyra persona has lines for every DM category the engine uses', () => {
-    const needed = ['greeting', 'creation', 'statsRolled', 'adventureStart', 'checkSuccess', 'checkFail', 'crit', 'fumble', 'fumbleSave', 'clever', 'choice', 'combatStart', 'playerHit', 'playerMiss', 'playerHurt', 'lowHp', 'victory', 'flee', 'levelUp', 'companionJoin', 'companionLeave', 'companionDown', 'itemUse', 'loot', 'death', 'deathSaveSuccess', 'deathSaveFail', 'endingGood', 'endingBitter', 'endingDark', 'outro', 'pip', 'rest'];
+    const needed = ['greeting', 'creation', 'statsRolled', 'adventureStart', 'checkSuccess', 'checkFail', 'crit', 'fumble', 'checkCrit', 'checkFumble', 'clever', 'choice', 'combatStart', 'playerHit', 'playerMiss', 'playerHurt', 'lowHp', 'victory', 'flee', 'levelUp', 'companionJoin', 'companionLeave', 'companionDown', 'itemUse', 'loot', 'death', 'deathSaveSuccess', 'deathSaveFail', 'endingGood', 'endingBitter', 'endingDark', 'outro', 'pip', 'rest'];
     const lines = (lyra as { lines: Record<string, unknown[]> }).lines;
     for (const k of needed) expect(lines[k]?.length ?? 0, k).toBeGreaterThan(0);
   });

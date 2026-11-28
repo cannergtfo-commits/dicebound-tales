@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { GameApi } from './App';
 import { useFx, setDm } from './fx';
 import { art, Reveal } from './common';
-import { DmBubble, Banter } from './Overlays';
+import { Banter } from './Overlays';
 import { Panels, PartyStrip, BottomNav, type PanelId } from './Panels';
 import { adventure, choicesFor, choose, currentNode, nodeText, campRest, restsLeft } from '../engine/story';
 import { evalCond } from '../engine/state';
@@ -61,7 +61,6 @@ export function Play({ api }: { api: GameApi }) {
             {node.title && <div className="scene-title">{node.title}</div>}
           </div>
           <div className="narration pad">
-            <DmBubble />
             {nodeText(s, node).map((p, i) => <p key={node.id + i} className="para"><Reveal text={p} delay={i * 250} /></p>)}
             <Banter />
             {node.ending ? (
