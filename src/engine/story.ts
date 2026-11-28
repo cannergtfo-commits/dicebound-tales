@@ -143,8 +143,8 @@ export function choose(s: GameState, index: number, ev: FxEvent[]) {
     ev.push({ type: 'roll', label, dice: r.d.dice, kept: r.d.kept, mod: m, total: r.total, dc: k.dc, vsLabel: 'DC', success: r.success, crit: r.crit, fumble: r.fumble, adv: r.d.adv, notes, who: 'hero' });
     log(s, `${label}: ${r.d.kept}${m >= 0 ? '+' : ''}${m} = ${r.total} vs DC ${k.dc} → ${r.success ? 'success' : 'fail'}`, 'roll');
     const ctag = [k.skill ?? (k.save ? 'save_' + k.save : k.ability)];
-    if (r.crit) dm(ev, 'checkCrit', {}, { tags: ctag });
-    else if (r.fumble) { dm(ev, 'checkFumble', {}, { tags: ctag }); }
+    if (r.crit) dm(ev, 'crit', {}, { tags: ctag });
+    else if (r.fumble) { dm(ev, 'fumble', {}, { tags: ctag }); dm(ev, 'fumbleSave'); }
     else if (c.clever && r.success) dm(ev, 'clever', {}, { tags: ctag });
     else if (rand() < 0.55) dm(ev, r.success ? 'checkSuccess' : 'checkFail', {}, { tags: ctag });
     applyEffects(s, r.success ? k.successEffects : k.failEffects, ev);

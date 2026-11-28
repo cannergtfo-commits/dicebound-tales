@@ -55,7 +55,7 @@ Saves stay on the device (local storage). Uninstalling the app removes them.
 ### 1.1.1 — November 27, 2026 (not yet released)
 
 - Lyra's asides no longer stay on screen. Each one floats in, lingers 3–5 s (longer lines stay longer), then dissolves into drifting wisps. Tap it to dismiss early. Asides queue instead of stacking, never block taps, and use a plain quick fade when the device asks for reduced motion. The last 30 are kept under Log → Lyra.
-- Lyra speaks from inside the story now: no more talk of dice, saves, buttons or "the player". Hits, misses and checks are described as what happens in the world, the Redo charm is fate and the sands of time, and many lines are tuned to the current tale, mission, foe or skill.
+- Lyra's combat-start lines now describe the scene instead of the mechanics, and successful sneaking gets its own in-world lines. Combat-start lines also match the kind of foe (undead, goblins, dragons and so on). The rest of her lines are unchanged.
 
 ### 1.1.0 — November 27, 2026
 - Custom hero portraits: upload a photo when you create or edit a hero. The image stays on the device.

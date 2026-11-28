@@ -69,7 +69,7 @@ export const wilds: StoryNode[] = [
   {
     id: 'a4_ghorza_turned', scene: 'npc_ghorza', title: 'The Warlord Thinks',
     text: ['Ghorza spits into the fire. "Goblins. Always goblins." She stands. "The Ironjaw do not hold doors for goblin rats. When the horn blows, we will not be at your gate. Maybe we will be at Snivvik\'s." She grins. It is not a nice grin, but it is not aimed at you.'],
-    onEnter: [{ set: 'a4_ghorza_turned' }, { xp: 250 }, { attitude: { npc: 'ghorza', n: 2 } }, { consequence: 'Warlord Ghorza turned her warband away from Ilsavel.' }, { lyra: 'you talked an orc warlord out of a war. with WORDS. Ghorza is still staring at you like you grew a second head.', mood: 'impressed' }],
+    onEnter: [{ set: 'a4_ghorza_turned' }, { xp: 250 }, { attitude: { npc: 'ghorza', n: 2 } }, { consequence: 'Warlord Ghorza turned her warband away from Ilsavel.' }, { lyra: 'you talked an orc warlord out of a war. with WORDS. who even are you.', mood: 'impressed' }],
     next: 'a4_city',
   },
   {

@@ -53,7 +53,7 @@ export const stealth: StoryNode[] = [
       'Then, to someone else, not meant for you, in Goblin: "The elf-lord thinks he is the master. Hee. Soon he will hold the door for Ghorza, and we will eat off silver plates."',
     ],
     variants: [{ if: { any: [{ race: ['halforc'] }, { cls: ['ranger'] }, { inParty: 'gorrash' }] }, text: 'You understand every word of the Goblin.' }],
-    onEnter: [{ set: 'a4_know_snivvik' }, { xp: 100 }, { lyra: 'oh no. oh, the poor fool. he thinks HE is the one holding the strings. the goblins have been wearing him like a glove.', mood: 'smug' }],
+    onEnter: [{ set: 'a4_know_snivvik' }, { xp: 100 }, { lyra: 'oh no. oh, the poor fool. he thinks HE is the villain. he is the HANDBAG.', mood: 'smug' }],
     banter: [{ who: 'gorrash', text: 'Ghorza Ironjaw. Gorrash knows that name. She eats goblins for breakfast. Strange she lets one give orders.' }],
     choices: [
       { text: 'Answer in Morvaine\'s voice and learn the attack date. (Deception)', check: { skill: 'deception', dc: 14, adv: { cls: ['bard'] }, advNote: 'Mimicry', success: 'a4_stone_date', fail: 'a4_crypt', failEffects: [{ set: 'a4_snivvik_warned' }, { toast: 'The stone goes silent. Snivvik knows.' }] } },
@@ -184,7 +184,7 @@ export const stealth: StoryNode[] = [
   {
     id: 'a4_mine_sealed', scene: 'scene_mine', title: 'The Tunnel Falls',
     text: ['With a roar louder than the falls, the goblin tunnel collapses. Dust rolls past you. Whatever Snivvik planned to bring up through the mine will have to find another way.'],
-    onEnter: [{ lyra: 'you dropped a mountain on a goblin plan. somewhere under all that rock, Snivvik\'s tunnel is just a bad memory now.', mood: 'impressed' }],
+    onEnter: [{ lyra: 'you dropped a mountain on a goblin plan. I am adding that to your character sheet. under "hobbies".', mood: 'impressed' }],
     next: 'a4_city',
   },
 ];

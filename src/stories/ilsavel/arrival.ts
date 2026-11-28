@@ -16,7 +16,7 @@ export const arrival: StoryNode[] = [
       { if: { world: { key: 'grimfang', eq: 'rampant' } }, text: 'On the road you passed burned waystations bearing the Grimfang mark. The orcs have been roaming far since Redclaw.' },
       { if: { world: { key: 'dragon', eq: 'ally' } }, text: 'A red speck circles the far peaks. Cindermaw is keeping an eye on you, as promised.' },
     ],
-    onEnter: [{ lyra: 'nine waterfalls, silver bridges, and elves who are far too good-looking. breathe it in. and try not to set anything on fire, {name}.', mood: 'smug' }],
+    onEnter: [{ lyra: 'okay. I worked hard on this one. waterfalls. silver. elves who are far too good-looking. try not to set anything on fire, {name}.', mood: 'smug' }],
     next: 'a4_gate',
   },
   {
@@ -77,7 +77,7 @@ export const arrival: StoryNode[] = [
       'On the risen guardsman\'s wrist you find a thread of violet silk tied in a binding knot. Seraphine kneels beside you and goes very still. "That colour. Only one House wears that colour." She does not say the name. She does not have to: every banner on Vesper Ridge is violet. House Morvaine.',
       'Lord Caelith Morvaine is the Warden of the Deep Halls, the hero of the last goblin war, and the Queen\'s favourite cousin. He is hosting the Gala.',
     ],
-    onEnter: [{ xp: 150 }, { set: 'a4_thread' }, { lyra: 'a renowned, handsome, beloved noble, and violet light behind his shutters at midnight. the oldest tale in Ilsavel, told again.', mood: 'tease' }],
+    onEnter: [{ xp: 150 }, { set: 'a4_thread' }, { lyra: 'a renowned, handsome, beloved noble with a dark secret. I know. I KNOW. it\'s a classic for a reason.', mood: 'tease' }],
     choices: [
       { text: '"Then let us find out quietly. Will you help?" (Seraphine joins)', effects: [{ join: 'seraphine' }, { attitude: { npc: 'silverguard', n: 1 } }], goto: 'a4_note' },
       { text: '"Better if the Guard keeps its hands clean. I will work alone for now."', effects: [{ set: 'met_seraphine' }, { approve: { id: 'seraphine', n: 1 } }], goto: 'a4_note' },

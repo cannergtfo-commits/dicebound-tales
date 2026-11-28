@@ -60,7 +60,7 @@ with sync_playwright() as p:
     page.mouse.click(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); time.sleep(0.3)
     print('after tap phase:', page.locator('.dm-whisper').get_attribute('class') if page.locator('.dm-whisper').count() else 'gone')
     shot(page, '86_tap_dismiss_fading')
-    page.wait_for_selector('.dm-whisper', state='detached', timeout=3000)
+    page.wait_for_selector('.dm-whisper', state='detached', timeout=30000)
     idle(page)
     # Log -> Lyra tab
     page.get_by_role('button', name='Log').click(); time.sleep(0.4)
@@ -74,16 +74,35 @@ with sync_playwright() as p:
     print('reduced-motion animation:', anim)
     # before/after comparison card
     old = json.load(open('/tmp/persona.lyra.v110.json'))['lines']; new = json.load(open('src/dm/persona.lyra.json'))['lines']
-    pairs = [('combatStart', 0, 'combatStart', 0), ('crit', 0, 'crit', 0), ('checkSuccess', 0, 'checkSuccess@stealth', 0), ('redoUsed', 0, 'redoUsed', 0), ('statsRolled', None, 'statsRolled', 0), ('greeting', 0, 'greeting', 0), ('heroDeath', 0, 'heroDeath', 0)]
+    # final state of the 1.1.1 wording: which categories kept the new in-story lines, which went back to the 1.1.0 originals
+    import subprocess, re
+    old = json.loads(subprocess.check_output(['git', 'show', '3a446da:src/dm/persona.lyra.json']))['lines']
+    new = json.load(open('src/dm/persona.lyra.json'))['lines']
+    fill = lambda t: t.replace('{foe}', 'the skeleton').replace('{name}', 'Seren')
+    def find(ls, *words):
+        return next((l['text'] for l in ls if any(w in l['text'].lower() for w in words)), ls[0]['text'])
+    sniv = re.search(r"lyra: '(you dropped a mountain[^']*)'", ''.join(open(f).read() for f in __import__('glob').glob('src/stories/ilsavel/*.ts')))
+    snivt = sniv.group(1) if sniv else '(scripted line)'
+    rows_data = [
+        ('combatStart', find(old['combatStart'], 'initiative'), new['combatStart'][0]['text'], True),
+        ('combatStart (undead foe)', find(old['combatStart'], 'initiative'), new['combatStart@undead'][0]['text'], True),
+        ('stealth success', find(old['checkSuccess'], 'seven out of ten'), new['checkSuccess@stealth'][0]['text'], True),
+        ('crit', find(old['crit'], 'twenty'), find(new['crit'], 'twenty'), False),
+        ('redoUsed', find(old['redoUsed'], 'rewind'), find(new['redoUsed'], 'rewind'), False),
+        ('statsRolled', find(old['statsRolled'], 'rolls'), find(new['statsRolled'], 'rolls'), False),
+        ('greeting', find(old['greeting'], 'dm'), find(new['greeting'], 'dm'), False),
+        ('heroDeath', find(old['heroDeath'], 'die rolls'), find(new['heroDeath'], 'die rolls'), False),
+        ('Ilsavel scripted', snivt, snivt, False),
+    ]
     rows = ''
-    for oc, oi, nc, ni in pairs:
-        ol = old.get(oc, [])
-        otext = next((l['text'] for l in ol if any(w in l['text'].lower() for w in ('dice', 'roll', 'twenty', 'seven out of ten', 'rewind', 'rule', 'dm', 'save'))), ol[0]['text'] if ol else '')
-        rows += f"<tr><td class=c>{html.escape(nc)}</td><td class=o>{html.escape(otext.replace('{name}', 'Seren'))}</td><td class=n>{html.escape(new[nc][ni]['text'].replace('{foe}', 'the skeleton').replace('{name}', 'Seren'))}</td></tr>"
+    for cat, before, final, kept in rows_data:
+        badge = '<span class=k>NEW kept</span>' if kept else '<span class=r>original restored</span>'
+        rows += f"<tr><td class=c>{html.escape(cat)}<br>{badge}</td><td class=o>{html.escape(fill(before))}</td><td class={'n' if kept else 'same'}>{html.escape(fill(final))}</td></tr>"
     page.set_content(f"""<html><body style="margin:0;background:#15111b;color:#ece4d2;font:14px/1.45 Georgia,serif;padding:18px">
-    <h2 style="color:#d9a74a;margin:0 0 10px">Lyra's lines, before (1.1.0) and after (1.1.1)</h2>
-    <style>table{{border-collapse:collapse;width:100%}}td{{border-top:1px solid #3a3046;padding:8px;vertical-align:top}}.c{{color:#a99d8a;font:12px monospace;width:90px}}.o{{color:#e08a8a;width:44%}}.n{{color:#c9a8ff;font-style:italic}}th{{text-align:left;color:#a99d8a;font-weight:normal}}</style>
-    <table><tr><th>moment</th><th>before</th><th>after</th></tr>{rows}</table></body></html>""")
+    <h2 style="color:#d9a74a;margin:0 0 4px">Lyra's lines in 1.1.1 (final)</h2>
+    <div style="color:#a99d8a;margin:0 0 10px;font-size:13px">New in-story wording kept only for combat start and stealth success. Every other line is back to the 1.1.0 original.</div>
+    <style>table{{border-collapse:collapse;width:100%}}td{{border-top:1px solid #3a3046;padding:8px;vertical-align:top}}.c{{color:#a99d8a;font:12px monospace;width:150px}}.o{{color:#d8cdb8;width:40%}}.n{{color:#c9a8ff;font-style:italic}}.same{{color:#d8cdb8}}th{{text-align:left;color:#a99d8a;font-weight:normal}}.k{{display:inline-block;margin-top:4px;padding:1px 6px;border-radius:6px;background:#3d2c5c;color:#c9a8ff}}.r{{display:inline-block;margin-top:4px;padding:1px 6px;border-radius:6px;background:#3b3324;color:#d9a74a}}</style>
+    <table><tr><th>moment</th><th>1.1.0 (before)</th><th>1.1.1 (final)</th></tr>{rows}</table></body></html>""")
     page.set_viewport_size({'width': 900, 'height': 1000}); time.sleep(0.3)
     page.screenshot(path=f'{OUT}/88_lines_before_after.png', full_page=True); print('shot 88_lines_before_after')
     print('errors:', errors)

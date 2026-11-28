@@ -55,7 +55,7 @@ export const city: StoryNode[] = [
   {
     id: 'a4_queen_writ', scene: 'npc_queen', title: 'The Queen\'s Writ',
     text: ['"Enough." Aerineth signs a writ in silver ink and seals it herself. "You act in my name. Arrest him quietly if you can. If you cannot..." She stops. "Bring him to me alive. I would like to ask him why."'],
-    onEnter: [{ xp: 150 }, { lyra: 'a queen\'s writ in your hand, still warm from the wax. half the court would kill for that seal. do NOT spend it on cake.', mood: 'tease' }],
+    onEnter: [{ xp: 150 }, { lyra: 'a queen just handed you a blank cheque made of politics. do NOT spend it on cake.', mood: 'tease' }],
     next: 'a4_city',
   },
   {
