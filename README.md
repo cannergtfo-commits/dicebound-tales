@@ -56,6 +56,7 @@ Saves stay on the device (local storage). Uninstalling the app removes them.
 
 - Lyra's asides no longer stay on screen. Each one floats in, lingers 3–5 s (longer lines stay longer), then dissolves into drifting wisps. Tap it to dismiss early. Asides queue instead of stacking, never block taps, and use a plain quick fade when the device asks for reduced motion. The last 30 are kept under Log → Lyra.
 - Lyra's combat-start lines now describe the scene instead of the mechanics, and successful sneaking gets its own in-world lines. Combat-start lines also match the kind of foe (undead, goblins, dragons and so on). The rest of her lines are unchanged.
+- QA fixes: toasts no longer cover Lyra's aside; Vesk the Ashspeaker casts Inflict Wounds at most twice a fight (SRD spell slots) instead of every round; the quiet Gloamwood route reaches the final fight at level 2 or higher; a second death in the same fight can still use a remaining Redo; a latent React hook-order crash in the story screen is fixed.
 
 ### 1.1.0 — November 27, 2026
 - Custom hero portraits: upload a photo when you create or edit a hero. The image stays on the device.

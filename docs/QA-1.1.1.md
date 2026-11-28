@@ -13,8 +13,8 @@ Raw results: `docs/qa-1.1.1-data/*.json`. Screenshots: `/workspace/dnd-quest-sho
 - [x] Installing over real 1.0.0 (first), 1.0.0 (release) and 1.1.0 saves
 - [x] Screen tour at 360x640 and 320x568
 - [x] Fixes 1-5 committed (see bug list)
-- [ ] Extra runs: Red Claw and Drakenspire good-ending routes
-- [ ] APK rebuilt, signature verified, committed
+- [x] Extra runs: Red Claw and Drakenspire good-ending routes (14, 15) and a UI check of fix 5 (`scripts/qa/double_death.py`: die → Redo → die → Redo → die with 0 left, as expected)
+- [x] APK rebuilt as 1.1.1 (versionCode 3), since 1.1.1 was never published. v2 signature verified. 4,216,790 bytes, SHA-256 f79e5f4be757be9b03f2315e933ffba19af24629619cfd5e59602706d0ccab30 (Nov 28, 12:26 AM PST). Tests 136/136, story check ALL GOOD.
 
 ## Runs
 | # | Hero | Viewport | Tale | Route | Ending |
@@ -34,6 +34,8 @@ Raw results: `docs/qa-1.1.1-data/*.json`. Screenshots: `/workspace/dnd-quest-sho
 | 11 | Tamsin Reedwhistle, Halfling Bard | 390 | Gloamwood, then Ilsavel | recruits everyone | The Thorn Crown (dark); The Gates Held (good) |
 | 12 | Taren Windfall (fix check) | 390 | Gloamwood | quiet route | caught up to level 2 at the Hollow Heart; The Hag's Bargain |
 | 13 | Odile Fenwick, Human Wizard (fix check) | 390 | Drakenspire | fight Vesk with his gang | first try: 2 deaths, the 2nd could not use the last charge (led to fix 5); rerun: Ashes on Drakenspire |
+| 14 | Brenna Ironvow, Dwarf Paladin | 390 | Red Claw | careful, spare and recruit | Emberhollow Burns (bittersweet), level 3→4, 3 fights won |
+| 15 | Aldric Dawnmere, Human Cleric | 390 | Drakenspire | Thessaly joins, diplomacy | The Ember Pact (triumph) |
 | old | "Old Timer" made in 1.0.0 (first build), 1.0.0 release and 1.1.0 | 390 | Gloamwood | resumed mid-tale after installing over | resumed at the same node, then Dawn in the Gloamwood x3 |
 
 No JS console errors in any run. No dead ends, softlocks, choices that did nothing, unfilled placeholders or broken images.

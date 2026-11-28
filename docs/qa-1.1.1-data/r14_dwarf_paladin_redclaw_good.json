@@ -1,0 +1,99 @@
+{
+ "spec": "r14_dwarf_paladin_redclaw_good",
+ "hero": [
+  "Brenna Ironvow",
+  "Dwarf",
+  "Paladin",
+  1
+ ],
+ "runs": [
+  {
+   "ending": "Emberhollow Burns",
+   "tone": "BITTERSWEET",
+   "node": "a2_end_burns",
+   "steps": 31,
+   "deaths": 0,
+   "level": 4,
+   "gold": 97,
+   "fights": 3,
+   "tale": "Red Claw",
+   "path": [
+    [
+     "a2_intro",
+     "Continue"
+    ],
+    [
+     "a2_start",
+     "See the orc prisoner in the town stocks."
+    ],
+    [
+     "a2_stocks",
+     "Convince Mayor Pell to release her into your custody. \ud83c\udfb2 Persuasion +2 "
+    ],
+    [
+     "a2_gorrash_free",
+     "Continue"
+    ],
+    [
+     "a2_start",
+     "March for Grimfang Hold."
+    ],
+    [
+     "a2_march",
+     "Use Gorrash's forgotten tunnel."
+    ],
+    [
+     "a2_tunnel",
+     "Dig through the collapse. \ud83c\udfb2 Athletics +5 \u00b7 DC 12"
+    ],
+    [
+     "a2_tunnel_hurt",
+     "Continue"
+    ],
+    [
+     "a2_pens",
+     "Pick the locks and free everyone quietly. \ud83c\udfb2 Sleight of Hand +0 \u00b7 DC 13"
+    ],
+    [
+     "a2_pens_freed",
+     "Continue"
+    ],
+    [
+     "a2_council",
+     "Sabotage the fire-pots. Water in the wicks, sand in the oil. \ud83c\udfb2 Sleight"
+    ],
+    [
+     "a2_throne",
+     "Invoke Grimfang law: single combat, you and Skarn. \ud83c\udfb2 Intimidation +2 \u00b7"
+    ],
+    [
+     "a2_skarn_down",
+     "Spare him. Exile him from Thalorin."
+    ],
+    [
+     "a2_aftermath",
+     "Race the war band back to Emberhollow!"
+    ],
+    [
+     "a2_race",
+     "Plunge into the burning streets!"
+    ]
+   ],
+   "companions": "{\"gorrash\":{\"id\":\"gorrash\",\"approval\":8,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"gorrash\",\"name\":\"Gorrash\",\"race\":\"halforc\",\"cls\":\"barbarian\",\"background\":\"hearthborn\",\"portrait\":\"comp_gorrash\",\"level\":4,\"xp\":900,\"base\":{\"str\":18,\"dex\":12,\"con\":15,\"int\":9,\"wis\":11,\"cha\":10},\"scores\":{\"str\":20,\"dex\":1"
+  }
+ ],
+ "name": "r14_dwarf_paladin_redclaw_good",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Brenna Ironvow Dwarf Paladin lvl 1",
+  "start tale Red Claw lvl 3 hp 28",
+  "fight over: \ud83c\udfc6 Victory!  +400 XP  Continue \u203a hp 16 / 28",
+  "fight over: \ud83c\udfc6 Victory!  +1100 XP  Continue \u203a hp 8 / 28",
+  "drinks potion at 4 / 37",
+  "drinks potion at 5 / 37",
+  "fight over: \ud83c\udfc6 Victory!  +450 XP  Continue \u203a hp 21 / 37",
+  "ENDING {'ending': 'Emberhollow Burns', 'tone': 'BITTERSWEET', 'node': 'a2_end_burns', 'steps': 31, 'deaths': 0, 'level': 4, 'gold': 97, 'fights': 3}"
+ ]
+}

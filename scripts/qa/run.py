@@ -24,6 +24,8 @@ RUNS = {
   'r11_halfling_bard_companions': dict(hero=('Tamsin Reedwhistle', 'Halfling', 'Bard', 2), tales=['Gloamwood', 'Ilsavel'], prefer=[('joins|come with me|walk with us|come along', 3.0), ('persuad|talk|calm|truth', 0.8)], spell_rate=0.5),
   'r12_elf_ranger_quiet_verify': dict(hero=('Taren Windfall', 'Elf', 'Ranger', 7), tales=['Gloamwood'], prefer=[('sneak|stealth|listen|insight|walk with us|come with me|another way|free tam', 2.0)]),
   'r13_human_wizard_drakenspire_verify': dict(hero=('Odile Fenwick', 'Human', 'Wizard', 0), tales=['Drakenspire'], prefer=[('fight|attack|storm|charge', 1.0), ('join|come with|travel with', 1.5)], spell_rate=0.7),
+  'r14_dwarf_paladin_redclaw_good': dict(hero=('Brenna Ironvow', 'Dwarf', 'Paladin', 1), tales=['Red Claw'], prefer=[('joins|come with|with us|together|spare|free them|release|ask questions|scout|scan|careful|quiet', 2.0), ('loud|bold|let them come|storm', -3.0), ('persuad|parley|truth|peace|talk', 1.0)]),
+  'r15_human_cleric_drakenspire_good': dict(hero=('Aldric Dawnmere', 'Human', 'Cleric', 4), tales=['Drakenspire'], prefer=[('joins|come with|travel with|listen to the bard|thessaly', 2.0), ('persuad|talk|parley|truce|peace|pact|reason|truth|return the egg|egg', 1.5), ('Fight\\.|Attack!|Storm', -1.0)], spell_rate=0.5),
 }
 r = RUNS[spec]
 res = {'spec': spec, 'hero': r['hero'], 'runs': []}

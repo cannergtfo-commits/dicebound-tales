@@ -1,0 +1,21 @@
+{
+ "deaths": [
+  {
+   "died": true,
+   "redo_left": 2,
+   "redo_button": true
+  },
+  {
+   "died": true,
+   "redo_left": 1,
+   "redo_button": true
+  },
+  {
+   "died": true,
+   "redo_left": 0,
+   "redo_button": false
+  }
+ ],
+ "errors": [],
+ "issues": []
+}

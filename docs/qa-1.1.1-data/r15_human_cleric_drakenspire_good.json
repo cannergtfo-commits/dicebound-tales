@@ -1,0 +1,100 @@
+{
+ "spec": "r15_human_cleric_drakenspire_good",
+ "hero": [
+  "Aldric Dawnmere",
+  "Human",
+  "Cleric",
+  4
+ ],
+ "runs": [
+  {
+   "ending": "The Ember Pact",
+   "tone": "TRIUMPH",
+   "node": "a3_end_pact",
+   "steps": 33,
+   "deaths": 0,
+   "level": 4,
+   "gold": 305,
+   "fights": 2,
+   "tale": "Drakenspire",
+   "path": [
+    [
+     "a3_intro",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Listen to the bard."
+    ],
+    [
+     "a3_thessaly",
+     "\"Come with me. Let's find out together.\""
+    ],
+    [
+     "a3_start",
+     "Accept Hallam's contract to slay the dragon."
+    ],
+    [
+     "a3_contract",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Set out for Mount Drakenspire."
+    ],
+    [
+     "a3_road",
+     "Talk your way past the herd. \ud83c\udfb2 Persuasion +1 \u00b7 DC 14"
+    ],
+    [
+     "a3_tower_approach",
+     "Have Thessaly cover your approach with a song. \ud83c\udfb2 Performance +1 \u00b7 DC 1"
+    ],
+    [
+     "a3_tower_in",
+     "Go down to the vault."
+    ],
+    [
+     "a3_vault",
+     "Wrap the egg in your cloak and take it."
+    ],
+    [
+     "a3_vesk",
+     "Turn to the kobolds. \"He stole your Mother's egg. He's lied to you all"
+    ],
+    [
+     "a3_vesk_down",
+     "Bind him. Cindermaw deserves to hear the truth from his own mouth."
+    ],
+    [
+     "a3_ascent",
+     "Promise Thessaly she can sing first."
+    ],
+    [
+     "a3_ascent_climb",
+     "Grit your teeth and climb. \ud83c\udfb2 Constitution save +2 \u00b7 DC 12"
+    ],
+    [
+     "a3_lair_gate",
+     "Let Thessaly sing. \ud83c\udfb2 Performance +1 \u00b7 DC 14 ADV"
+    ],
+    [
+     "a3_dragon_listens",
+     "\"Teach Thessaly the dragon song.\""
+    ]
+   ],
+   "companions": "{\"thessaly\":{\"id\":\"thessaly\",\"approval\":8,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"thessaly\",\"name\":\"Thessaly Quill\",\"race\":\"tiefling\",\"cls\":\"bard\",\"background\":\"hearthborn\",\"portrait\":\"portrait_bard\",\"level\":4,\"xp\":2700,\"base\":{\"str\":9,\"dex\":14,\"con\":12,\"int\":12,\"wis\":10,\"cha\":17},\"scores\":{\"str\":9,"
+  }
+ ],
+ "name": "r15_human_cleric_drakenspire_good",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Aldric Dawnmere Human Cleric lvl 1",
+  "start tale Drakenspire lvl 4 hp 31",
+  "fight over: \ud83c\udfc6 Victory!  +700 XP  Continue \u203a hp 31 / 31",
+  "fight over: \ud83c\udfc6 Victory!  +450 XP  Continue \u203a hp 31 / 31",
+  "ENDING {'ending': 'The Ember Pact', 'tone': 'TRIUMPH', 'node': 'a3_end_pact', 'steps': 33, 'deaths': 0, 'level': 4, 'gold': 305, 'fights': 2}"
+ ]
+}
