@@ -83,7 +83,7 @@ const T: Template[] = [
     uniqueReward: ['', '', '', 'longbow2', 'amuletvigor'], hint: 'Regenerates. Fire and acid stop it.',
   },
   {
-    id: 'spiders', title: 'The Cellar Below the Mill', icon: '🕷️', giver: 'Miller Agna', scene: 'scene_lair', foeArt: 'foe_slime', repeatable: true,
+    id: 'spiders', title: 'The Cellar Below the Mill', icon: '🕷️', giver: 'Miller Agna', scene: 'scene_lair', foeArt: 'foe_spider', repeatable: true,
     blurb: 'The mill cellar is full of webs, and something is wriggling in them.',
     brief: 'Miller Agna will not go near her own cellar door. "Webs. Thick as rope. And something is singing down there. Spiders do not sing, do they?"',
     enemies: [['slime', 'slime'], ['spider', 'slime'], ['spider', 'spider', 'spider'], null, null],

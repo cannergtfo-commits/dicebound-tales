@@ -17,7 +17,7 @@ export function About({ onBack }: { onBack: () => void }) {
         <p>Character portraits, companions, monsters, scenes and Lyra's expressions were generated for this game with an AI image tool and compressed to WebP.</p>
         <h4>Tech</h4>
         <p className="small">Built with React, TypeScript and Vite inside a native Android WebView. Saves are stored on this device only.</p>
-        <p className="small">Version 1.1.1</p>
+        <p className="small">Version 1.1.2</p>
       </div>
     </div>
   );

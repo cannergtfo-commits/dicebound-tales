@@ -52,6 +52,10 @@ Saves stay on the device (local storage). Uninstalling the app removes them.
 
 ## Changelog
 
+### 1.1.2 — November 28, 2026 (not yet released)
+
+- Every monster now has its own portrait. The Giant Spider, Vesk the Ashspeaker, Ember Tongue cultists and twig blights no longer borrow the slime, kobold or hag pictures, and the other shared portraits (worgs, dire wolves, vine blights, hill giants, undead kinds, goblin bosses, Skarn, Hrolva, bandit captains and the rest) each have dedicated art in the same painterly style.
+
 ### 1.1.1 — November 27, 2026 (not yet released)
 
 - Lyra's asides no longer stay on screen. Each one floats in, lingers 3–5 s (longer lines stay longer), then dissolves into drifting wisps. Tap it to dismiss early. Asides queue instead of stacking, never block taps, and use a plain quick fade when the device asks for reduced motion. The last 30 are kept under Log → Lyra.
@@ -89,7 +93,7 @@ Balance tools: `npx vite-node scripts/balance.ts` (win rate per encounter) and `
 - `src/dm/persona.lyra.json`: the swappable DM persona. It holds line categories and mood portraits. To use another persona, call `setPersona()`.
 - `src/ui`: the React UI (FX player, dice overlay, combat, sheet, panels).
 - `android/`: a plain Java WebView shell (no Capacitor, because Capacitor 7 needs JDK 21 and the box has JDK 17). It loads `dist/` from the APK assets.
-- `public/art`: 57 generated WebP images. The source JPGs are in `art-src/` (gitignored). Setting references for tale 4 are in `art-src/elven-city/REFERENCES.md` (also copied to `docs/`).
+- `public/art`: 81 generated WebP images. The source JPGs are in `art-src/` (gitignored). Setting references for tale 4 are in `art-src/elven-city/REFERENCES.md` (also copied to `docs/`).
 
 ## Notes
 - **Custom portraits:** hero creation and Edit hero have an "Upload your own" tile. Only PNG, JPEG and WebP files up to 5 MB are accepted. The image is center-cropped to a square and shrunk to 256×256 in the browser (canvas). It is encoded as WebP, or JPEG where WebP isn't available, with the quality lowered until it fits under about 100 KB (usually 10–30 KB). The result is stored as a data URL in the hero save (localStorage) and is never uploaded. The Hall of the Fallen keeps its own copy. If storage is full, saves fall back to the class sample portrait and show a message. On Android, `MainActivity` sends `<input type=file>` to the system picker (`ACTION_GET_CONTENT`), so no storage permission is needed.
