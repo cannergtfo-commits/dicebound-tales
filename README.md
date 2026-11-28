@@ -17,6 +17,7 @@ Download the latest APK from [Releases](https://github.com/cannergtfo-commits/di
 - **Lots of UI feedback**: spinning dice, floating damage numbers, item use, level-up rolls, and combat turns.
 - **Redo charges** (max 2). A Redo rewinds the last story choice or combat turn — including a fatal one. Buy an Hourglass in the shop, or earn charges from good tale endings and every 3rd mission. Extra charges over the cap become gold.
 - **Permadeath.** If you run out of Redos (or decline one) after failed death saves, that hero moves to the read-only **Hall of the Fallen** and you create a new hero.
+- **Custom portraits.** On create or Edit hero, upload a PNG, JPEG, or WebP (up to 5 MB). It is cropped and resized on the device and stored only in the hero save — never uploaded.
 - **Difficulty**: Story, Adventurer, or Heroic. Works fully offline. No account and no wallet.
 
 ## Screenshots
@@ -28,23 +29,36 @@ Download the latest APK from [Releases](https://github.com/cannergtfo-commits/di
   <img src="docs/screenshots/story.jpg" alt="Story and dialogue" width="180" />
   <img src="docs/screenshots/combat.jpg" alt="Combat with damage numbers" width="180" />
   <img src="docs/screenshots/missions.jpg" alt="Guild missions board" width="180" />
+  <img src="docs/screenshots/portrait-upload.jpg" alt="Custom portrait upload" width="180" />
+  <img src="docs/screenshots/hub-custom-portrait.jpg" alt="Hero profile with a custom portrait" width="180" />
 </p>
 
 ## Install the APK (Android)
 
 The published build is a debug-signed APK (`tales.dicebound.game`). It is not on the Play Store, so you sideload it:
 
-1. On your phone, download [DiceboundTales-1.0.apk](https://github.com/cannergtfo-commits/dicebound-tales/releases/download/v1.0.0/DiceboundTales-1.0.apk) from the latest release (about 4.0 MB).
+1. On your phone, download [DiceboundTales-1.1.apk](https://github.com/cannergtfo-commits/dicebound-tales/releases/download/v1.1.0/DiceboundTales-1.1.apk) from the latest release (about 4.0 MB).
 2. If Android blocks the install, allow installs from your browser or files app when prompted (Settings → Apps → Special app access → Install unknown apps).
 3. Open the APK and install. The first launch starts at the hero profile, where you create a character.
 
-SHA-256 of the v1.0.0 APK:
+SHA-256 of the v1.1.0 APK:
 
 ```
-83121b461c7dd309dd2d726162de21fe165b1180189af90f1e91b103a5f5261b
+51609519dd05f8f179d99b8073e325662e244a00930db33b63a531e5d9247b4d
 ```
 
 Saves stay on the device (local storage). Uninstalling the app removes them.
+
+
+## Changelog
+
+### 1.1.0 — November 27, 2026
+- Custom hero portraits: upload a photo when you create or edit a hero. The image stays on the device.
+- Redo charges (max 2) can rewind a story choice, a combat turn, or a death. Buy them back with gold, or earn them from good endings and every 3rd mission.
+- Permadeath: if you are out of Redos (or decline one), the hero moves to the read-only Hall of the Fallen and you start a new hero.
+
+### 1.0.0 — November 27, 2026
+- First public release: four branching tales, hero profile, guild missions, shop, and SRD 5.1 rules.
 
 ## Build from source
 
