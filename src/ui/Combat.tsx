@@ -11,6 +11,11 @@ import { attackBonus, fmtMod, knownSpells, weaponOf, attacksPerTurn, spellDc, sp
 type Tab = 'attack' | 'spells' | 'items' | 'abilities' | 'other';
 const alive = (u: CombatantRef) => !u.down && u.hp > 0;
 
+/** End-of-combat dialogs wait until the FX queue has drained, so they don't cover in-progress rounds. */
+export function combatOverReady(over: string | undefined, busy: boolean) {
+  return !!over && !busy;
+}
+
 function UnitCard({ u, selected, onClick, active, fxHit, shownHp }: { u: CombatantRef; selected?: boolean; onClick?: () => void; active?: boolean; fxHit?: number; shownHp?: number }) {
   const dead = shownHp !== undefined ? shownHp <= 0 : !alive(u);
   const m = u.monster ? MONSTERS[u.monster] : undefined;
@@ -69,7 +74,7 @@ export function Combat({ api }: { api: GameApi }) {
       <div className="friends">{friends.map((u) => <UnitCard key={u.id} u={u} selected={tab !== 'attack' && u.id === ally} onClick={() => setAlly(u.id)} active={(fx.activeTurn ?? current) === u.id} fxHit={fx.hit[u.id]} shownHp={fx.hp[u.id]} />)}</div>
       <div className="combat-log">{recent.map((l, i) => <div key={i} className={`log-line k-${l.kind}`}>{l.t}</div>)}</div>
 
-      {c.over ? (
+      {combatOverReady(c.over, fx.busy) ? (
         <div className={`combat-over ${c.over}`} data-testid="combat-over">
           <h3>{c.over === 'win' ? '🏆 Victory!' : c.over === 'fled' ? '🏃 You escaped' : '💀 Defeated...'}</h3>
           {c.over === 'win' && <p>+{c.xp ?? 0} XP</p>}

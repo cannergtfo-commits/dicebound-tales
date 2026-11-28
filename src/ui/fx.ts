@@ -27,6 +27,15 @@ let view: FxView = { floats: [], toasts: [], shake: 0, hp: {}, banter: [], busy:
 function set(p: Partial<FxView>) { view = { ...view, ...p }; listeners.forEach((l) => l()); }
 export function useFx(): FxView { return useSyncExternalStore((l) => { listeners.add(l); return () => listeners.delete(l); }, () => view); }
 export function fxState() { return view; }
+export function resetFx() {
+  queue.length = 0;
+  playing = false;
+  skipWait = null;
+  skipBatch = false;
+  view = { floats: [], toasts: [], shake: 0, hp: {}, banter: [], busy: false, hit: {} };
+  listeners.forEach((l) => l());
+}
+
 
 let queue: FxEvent[] = [];
 let playing = false;
@@ -91,7 +100,7 @@ async function run() {
     try { await handle(e); } catch { /* never block the game on FX */ }
   }
   playing = false; skipBatch = false;
-  set({ busy: false, hp: {}, dice: undefined, mini: undefined, flash: undefined, activeTurn: undefined });
+  set({ busy: false, hp: {}, dice: undefined, mini: undefined, flash: undefined, activeTurn: undefined, floats: [] });
   const cbs = idle.splice(0); cbs.forEach((c) => c());
 }
 

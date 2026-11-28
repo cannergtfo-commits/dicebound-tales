@@ -7,7 +7,7 @@ import { DiceOverlay, DmWhisper, Floats, MiniRoll, SpellFlash, Toasts } from './
 import { setReducedMotion } from '../dm/whisper';
 import { Title } from './Title';
 import { adventure, enterNode } from '../engine/story';
-import { startCombat } from '../engine/combat';
+import { startCombat, applyDamage, checkOver } from '../engine/combat';
 import { grantXp, joinCompanion } from '../engine/state';
 import { killHero } from '../engine/redo';
 import { Create } from './Create';
@@ -78,6 +78,12 @@ export function App() {
       refresh: force,
       kill: (cause = 'Slain in battle') => act((s, ev) => { const a = s.adventure ? adventure(s.adventure) : undefined; s.combat = undefined; killHero(s, { cause, place: a?.title ?? 'The road', tale: a?.title ?? 'Between tales', taleId: s.adventure ?? '', node: s.node ?? '', mission: a?.kind === 'mission' }, ev); }),
       fight: (ids: string[]) => act((s, ev) => { startCombat(s, { enemies: ids, win: s.node || 'a1_start', lose: s.node || 'a1_start' }, s.node || 'a1_start', ev); }),
+      strike: (id: string, amount: number) => act((s, ev) => {
+        const u = s.combat?.units.find((x) => x.id === id);
+        if (!u) return;
+        applyDamage(s, u, amount, 'bludgeoning', ev);
+        checkOver(s, ev);
+      }),
     };
   }, [act]);
 

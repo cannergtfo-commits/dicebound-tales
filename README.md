@@ -52,8 +52,13 @@ Saves stay on the device (local storage). Uninstalling the app removes them.
 
 ## Changelog
 
-### 1.1.2 — November 28, 2026 (not yet released)
+### 1.1.3 — November 28, 2026 (not yet released)
 
+- Victory and Defeat wait until the fight's dice and animations have finished, so the dialog no longer covers death saves or leftover swings, and those animations don't replay after it closes.
+- A hit always deals at least 1 damage (a 1 on the die with a −1 modifier no longer shows −0).
+- The health bar on the Defeated screen shows the hero's final HP.
+
+### 1.1.2 — November 28, 2026
 - Every monster now has its own portrait. The Giant Spider, Vesk the Ashspeaker, Ember Tongue cultists and twig blights no longer borrow the slime, kobold or hag pictures, and the other shared portraits (worgs, dire wolves, vine blights, hill giants, undead kinds, goblin bosses, Skarn, Hrolva, bandit captains and the rest) each have dedicated art in the same painterly style.
 
 ### 1.1.1 — November 27, 2026 (not yet released)

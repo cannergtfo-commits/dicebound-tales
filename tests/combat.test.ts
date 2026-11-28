@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { FxEvent } from '../src/engine/types';
 import { assignByPriority, createCharacter, STANDARD_ARRAY } from '../src/engine/rules';
 import { beginCampaign, joinCompanion, applyEffects } from '../src/engine/state';
-import { startCombat, isPlayerTurn, playerAct, enemies, allies, difficultyScale } from '../src/engine/combat';
-import { seedRng, resetRng } from '../src/engine/dice';
+import { startCombat, isPlayerTurn, playerAct, enemies, allies, difficultyScale, applyDamage } from '../src/engine/combat';
+import { seedRng, resetRng, setRng, roll } from '../src/engine/dice';
 import { MONSTERS } from '../src/engine/srd';
 
 afterEach(() => resetRng());
@@ -115,5 +115,54 @@ describe('limited monster attacks (QA 1.1.1)', () => {
       expect(casts).toBeLessThanOrEqual(2);
       expect(foe.uses?.['Inflict Wounds']).toBe(casts);
     }
+  });
+});
+
+describe('minimum damage on a hit (QA 1.1.3)', () => {
+  it('deals at least 1 damage when the roll plus modifier is 0 or less, for heroes and monsters', () => {
+    seedRng(1);
+    const s = game(); const ev0: FxEvent[] = [];
+    startCombat(s, { enemies: ['kobold'], win: 'w', lose: 'l' }, 'n', ev0);
+    const foe = enemies(s)[0];
+    const beforeFoe = foe.hp;
+    const ev: FxEvent[] = [];
+    applyDamage(s, foe, 0, 'bludgeoning', ev);
+    expect(foe.hp).toBe(beforeFoe - 1);
+    const dmg = ev.find((e) => e.type === 'damage' && e.target === foe.id);
+    expect(dmg && dmg.type === 'damage' ? dmg.amount : -1).toBe(1);
+
+    const hero = s.combat!.units.find((u) => u.id === 'hero')!;
+    const beforeHero = hero.hp;
+    const ev2: FxEvent[] = [];
+    applyDamage(s, hero, 0, 'slashing', ev2);
+    expect(hero.hp).toBe(beforeHero - 1);
+    expect(s.hero.hp).toBe(beforeHero - 1);
+    const dmg2 = ev2.find((e) => e.type === 'damage' && e.target === 'hero');
+    expect(dmg2 && dmg2.type === 'damage' ? dmg2.amount : -1).toBe(1);
+  });
+
+  it('still deals 0 when the target is immune', () => {
+    seedRng(1);
+    const s = game();
+    startCombat(s, { enemies: ['skeleton'], win: 'w', lose: 'l' }, 'n', []);
+    const foe = enemies(s)[0];
+    const before = foe.hp;
+    const ev: FxEvent[] = [];
+    applyDamage(s, foe, 8, 'poison', ev);
+    expect(foe.hp).toBe(before);
+    const dmg = ev.find((e) => e.type === 'damage' && e.target === foe.id);
+    expect(dmg && dmg.type === 'damage' ? dmg.amount : -1).toBe(0);
+  });
+
+  it('a 1 on 1d6 with a −1 modifier still deals 1', () => {
+    setRng(() => (1 - 1) / 6 + 1e-9); // force a 1 on d6
+    expect(roll('1d6-1').total).toBe(0);
+    const s = game();
+    startCombat(s, { enemies: ['slime'], win: 'w', lose: 'l' }, 'n', []);
+    const foe = enemies(s)[0];
+    const before = foe.hp;
+    const ev: FxEvent[] = [];
+    applyDamage(s, foe, roll('1d6-1').total, 'bludgeoning', ev);
+    expect(foe.hp).toBe(before - 1);
   });
 });

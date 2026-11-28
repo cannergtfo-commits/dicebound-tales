@@ -58,6 +58,8 @@ export function applyDamage(s: GameState, target: CombatantRef, amount: number, 
   if ((t === 'fire' || t === 'acid') && target.side === 'enemy') target.recharge = { ...(target.recharge ?? {}), burned: true };
   let dmg = Math.floor(amount * mult);
   if (target.side === 'party' && s.combat?.dmgMult && dmg > 0) dmg = Math.max(1, Math.round(dmg * s.combat.dmgMult));
+  // A connecting hit always deals at least 1, even when the roll plus modifier is 0 or less (common table practice). Immunity still yields 0.
+  if (mult > 0) dmg = Math.max(1, dmg);
   const ch = charOf(s, target.id);
   if (ch && ch.tempHp > 0 && dmg > 0) { const ab = Math.min(ch.tempHp, dmg); ch.tempHp -= ab; dmg -= ab; }
   if (target.down && target.id === 'hero' && dmg > 0) {
@@ -155,7 +157,7 @@ export function startCombat(s: GameState, enc: Encounter, nodeId: string, ev: Fx
 function current(s: GameState): CombatantRef { const c = s.combat!; return unit(s, c.order[c.turn])!; }
 export function isPlayerTurn(s: GameState) { return !!s.combat && !s.combat.over && current(s).id === 'hero'; }
 
-function checkOver(s: GameState, ev: FxEvent[]): boolean {
+export function checkOver(s: GameState, ev: FxEvent[]): boolean {
   const c = s.combat!;
   if (c.over) return true;
   if (enemies(s).every((u) => !alive(u))) {
