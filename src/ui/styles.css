@@ -551,4 +551,4 @@ p { line-height: 1.5; }
 @keyframes wisp-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes wisp-fade-out { from { opacity: 1; } to { opacity: 0; } }
 .log-line.k-lyra { color: #c9a8ff; font-style: italic; }
-body:has(.dm-whisper-wrap) .toasts { top: calc(150px + var(--safe-t)); transition: top .3s; }
+.toasts { top: calc(60px + var(--safe-t) + var(--whisper-h, 0px)); transition: top .25s ease; }

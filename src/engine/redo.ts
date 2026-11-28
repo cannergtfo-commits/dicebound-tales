@@ -20,20 +20,26 @@ export function markRedoPoint(s: GameState, label: string) {
 }
 export function clearRedoPoint(s: GameState) { s.redoPoint = undefined; }
 export function canRedo(s: GameState): boolean { return redoCount(s) > 0 && !!s.redoPoint; }
+/** The in-play Redo button: a point we're already standing on (just rewound to) would be a wasted charge. */
+export function canRedoNow(s: GameState): boolean { return canRedo(s) && (!s.redoPoint!.restored || !!s.dead); }
 
 /** Rewind to the last redo point, spending one charge. Mutates s in place. */
 export function spendRedo(s: GameState, ev: FxEvent[]): boolean {
   if (!canRedo(s)) return false;
   let back: GameState;
   try { back = JSON.parse(s.redoPoint!.snap) as GameState; } catch { return false; }
-  const label = s.redoPoint!.label;
+  const point = s.redoPoint!;
+  const label = point.label;
   const wasDead = !!s.dead;
   // you keep what you had at that moment, minus the charge spent (no farming charges via rewinds)
   const left = Math.min(redoCount(s), redoCount(back)) - 1;
   for (const k of Object.keys(s)) delete (s as unknown as Record<string, unknown>)[k];
   Object.assign(s, back);
   s.redo = Math.max(0, left);
-  s.redoPoint = undefined;
+  // In a fight the next redo point is only made at the start of your next turn, and a downed hero
+  // never gets one. Keep this point (marked as "restored") so a later death in the same stretch can
+  // still spend a remaining charge. The voluntary Redo button ignores restored points (no-op rewinds).
+  s.redoPoint = s.combat ? { ...point, restored: true } : undefined;
   s.dead = undefined;
   log(s, `⏪ Redo: time unwinds to ${label}. (${s.redo}/${MAX_REDO} left)`, 'system');
   ev.push({ type: 'toast', text: `⏪ Time unwinds… ${s.redo}/${MAX_REDO} Redo left`, kind: 'info' });

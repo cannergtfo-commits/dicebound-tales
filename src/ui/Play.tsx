@@ -21,11 +21,12 @@ export function Play({ api }: { api: GameApi }) {
   const scroller = useRef<HTMLDivElement>(null);
   useEffect(() => { scroller.current?.scrollTo({ top: 0 }); }, [node?.id]);
   useEffect(() => { if (!node) api.go('hub'); }, [node, api]);
-  if (!node || !s.adventure) return null;
-  const adv = adventure(s.adventure);
+  // All hooks must run before the early return below (React hook order).
   const showLevelUp = !fx.busy && !!s.pendingLevels && !s.combat;
   const [lvlOpen, setLvlOpen] = useState(false);
   useEffect(() => { if (showLevelUp) setLvlOpen(true); }, [showLevelUp]);
+  if (!node || !s.adventure) return null;
+  const adv = adventure(s.adventure);
 
   const backToTales = () => {
     s.adventure = undefined; s.node = undefined; clearRedoPoint(s); api.save('auto');

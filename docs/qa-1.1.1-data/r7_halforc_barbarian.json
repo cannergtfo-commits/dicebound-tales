@@ -1,0 +1,187 @@
+{
+ "spec": "r7_halforc_barbarian",
+ "hero": [
+  "Grusk Ironhide",
+  "Half-Orc",
+  "Barbarian",
+  6
+ ],
+ "runs": [
+  {
+   "ending": "Ashes on Drakenspire",
+   "tone": "DEFEAT",
+   "node": "a3_end_burned",
+   "steps": 29,
+   "deaths": 0,
+   "level": 4,
+   "gold": 45,
+   "fights": 2,
+   "tale": "Drakenspire",
+   "path": [
+    [
+     "a3_intro",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Listen to the bard."
+    ],
+    [
+     "a3_thessaly",
+     "\"Dragons are dragons. I'm going to kill it.\""
+    ],
+    [
+     "a3_start",
+     "Accept Hallam's contract to slay the dragon."
+    ],
+    [
+     "a3_contract",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Set out for Mount Drakenspire."
+    ],
+    [
+     "a3_road",
+     "Climb the sheer cliff path instead. \ud83c\udfb2 Athletics +7 \u00b7 DC 14"
+    ],
+    [
+     "a3_tower_approach",
+     "Storm the tower."
+    ],
+    [
+     "a3_tower_in",
+     "Go down to the vault."
+    ],
+    [
+     "a3_vault",
+     "Leave it. It's probably a trap."
+    ],
+    [
+     "a3_vesk",
+     "Fight."
+    ]
+   ],
+   "companions": "{\"thessaly\":{\"id\":\"thessaly\",\"approval\":-1,\"inParty\":false,\"met\":false,\"char\":{\"id\":\"thessaly\",\"name\":\"Thessaly Quill\",\"race\":\"tiefling\",\"cls\":\"bard\",\"background\":\"hearthborn\",\"portrait\":\"portrait_bard\",\"level\":4,\"xp\":2700,\"base\":{\"str\":9,\"dex\":14,\"con\":12,\"int\":12,\"wis\":10,\"cha\":17},\"scores\":{\"str\""
+  },
+  {
+   "ending": "Dawn in the Gloamwood",
+   "tone": "TRIUMPH",
+   "node": "a1_end_dawn",
+   "steps": 30,
+   "deaths": 0,
+   "level": 4,
+   "gold": 143,
+   "fights": 1,
+   "tale": "Gloamwood",
+   "path": [
+    [
+     "a1_start",
+     "Take the notice and head into the village."
+    ],
+    [
+     "a1_crossroads",
+     "Visit Merriweather's stall. Posy is the missing boy's aunt."
+    ],
+    [
+     "a1_market",
+     "Ask about the glowing deer. \ud83c\udfb2 Nature +0 \u00b7 DC 11"
+    ],
+    [
+     "a1_deer_truth",
+     "Continue"
+    ],
+    [
+     "a1_market",
+     "\"Come with me. Tam will need a face he knows.\""
+    ],
+    [
+     "a1_market_after",
+     "Continue"
+    ],
+    [
+     "a1_crossroads",
+     "Stop by Tobbin's Provisions."
+    ],
+    [
+     "a1_shop",
+     "Buy Alchemist's Fire (10 gold)."
+    ],
+    [
+     "a1_shop",
+     "Buy a torch and rope (2 gold)."
+    ],
+    [
+     "a1_shop",
+     "Head back out."
+    ],
+    [
+     "a1_crossroads",
+     "Set out for the Gloamwood."
+    ],
+    [
+     "a1_edge",
+     "Let Posy feed them a ladle of stew."
+    ],
+    [
+     "a1_slime_friends",
+     "Continue"
+    ],
+    [
+     "a1_trail",
+     "Follow the lanterns and the laughter east."
+    ],
+    [
+     "a1_lanterns",
+     "Throw light at the nearest lantern."
+    ],
+    [
+     "a1_lantern_truth",
+     "Continue"
+    ],
+    [
+     "a1_sela",
+     "\"We'll manage without you.\""
+    ],
+    [
+     "a1_camp",
+     "Get some sleep."
+    ],
+    [
+     "a1_bridge",
+     "Cross carefully, plank by plank. \ud83c\udfb2 Acrobatics +1 \u00b7 DC 12"
+    ],
+    [
+     "a1_bridge_fall",
+     "Continue"
+    ],
+    [
+     "a1_approach",
+     "Charge!"
+    ],
+    [
+     "a1_victory",
+     "Return the Heart-Seed to Ysolde and free her."
+    ]
+   ],
+   "companions": "{\"thessaly\":{\"id\":\"thessaly\",\"approval\":-1,\"inParty\":false,\"met\":false,\"char\":{\"id\":\"thessaly\",\"name\":\"Thessaly Quill\",\"race\":\"tiefling\",\"cls\":\"bard\",\"background\":\"hearthborn\",\"portrait\":\"portrait_bard\",\"level\":4,\"xp\":2700,\"base\":{\"str\":9,\"dex\":14,\"con\":12,\"int\":12,\"wis\":10,\"cha\":17},\"scores\":{\"str\""
+  }
+ ],
+ "name": "r7_halforc_barbarian",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Grusk Ironhide Half-Orc Barbarian lvl 1",
+  "start tale Drakenspire lvl 4 hp 49",
+  "fight over: \ud83c\udfc6 Victory!  +150 XP  Continue \u203a hp 40 / 49",
+  "drinks potion at 15 / 49",
+  "drinks potion at 6 / 49",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 49",
+  "ENDING {'ending': 'Ashes on Drakenspire', 'tone': 'DEFEAT', 'node': 'a3_end_burned', 'steps': 29, 'deaths': 0, 'level': 4, 'gold': 45, 'fights': 2}",
+  "start tale Gloamwood lvl 4 hp 49",
+  "fight over: \ud83c\udfc6 Victory!  +725 XP  Continue \u203a hp 33 / 49",
+  "ENDING {'ending': 'Dawn in the Gloamwood', 'tone': 'TRIUMPH', 'node': 'a1_end_dawn', 'steps': 30, 'deaths': 0, 'level': 4, 'gold': 143, 'fights': 1}"
+ ]
+}

@@ -197,7 +197,7 @@ const HIGH_FEATURES: Record<ClassId, Record<number, string[]>> = {
 };
 for (const c of Object.keys(HIGH_FEATURES) as ClassId[]) Object.assign(CLASSES[c].features, HIGH_FEATURES[c]);
 
-export interface MonsterAttack { name: string; bonus: number; dice: string; type: DamageType; save?: { ability: Ability; dc: number; dice: string; type: DamageType; half?: boolean; cond?: 'prone' | 'poisoned' | 'frightened' }; }
+export interface MonsterAttack { name: string; bonus: number; dice: string; type: DamageType; /** limited (spell-slot style) attack: at most this many uses per fight, then the first attack is used instead */ perFight?: number; save?: { ability: Ability; dc: number; dice: string; type: DamageType; half?: boolean; cond?: 'prone' | 'poisoned' | 'frightened' }; }
 export interface MonsterDef {
   id: string; name: string; art: string; ac: number; hp: number; cr: string; xp: number;
   scores: Scores; attacks: MonsterAttack[]; multi?: number;
@@ -225,7 +225,7 @@ export const MONSTERS: Record<string, MonsterDef> = {
   kobold: { id: 'kobold', name: 'Ember Tongue Kobold', art: 'foe_kobold', ac: 12, hp: 5, cr: '1/8', xp: 25, scores: S(7, 15, 9, 8, 7, 8), attacks: [{ name: 'Spear', bonus: 4, dice: '1d4+2', type: 'piercing' }], special: ['pack'], humanoid: true, srd: true, desc: 'SRD Kobold. Pack Tactics.' },
   wingedkobold: { id: 'wingedkobold', name: 'Winged Kobold', art: 'foe_kobold', ac: 13, hp: 7, cr: '1/4', xp: 50, scores: S(7, 16, 9, 8, 7, 8), attacks: [{ name: 'Dropped Rock', bonus: 5, dice: '1d6+3', type: 'bludgeoning' }], humanoid: true, srd: true, desc: 'SRD Winged Kobold. Drops rocks from above.' },
   cultist: { id: 'cultist', name: 'Ember Tongue Cultist', art: 'foe_kobold', ac: 12, hp: 9, cr: '1/8', xp: 25, scores: S(11, 12, 10, 10, 11, 10), attacks: [{ name: 'Scimitar', bonus: 3, dice: '1d6+1', type: 'slashing' }], humanoid: true, srd: true, desc: 'SRD Cultist.' },
-  fanatic: { id: 'fanatic', name: 'Vesk the Ashspeaker', art: 'foe_kobold', ac: 13, hp: 33, cr: '2', xp: 450, scores: S(11, 14, 12, 10, 13, 14), attacks: [{ name: 'Dagger', bonus: 4, dice: '1d4+2', type: 'piercing' }, { name: 'Inflict Wounds', bonus: 4, dice: '3d10', type: 'necrotic' }], multi: 2, special: ['heal'], humanoid: true, srd: true, desc: 'Cult Fanatic (SRD).' },
+  fanatic: { id: 'fanatic', name: 'Vesk the Ashspeaker', art: 'foe_kobold', ac: 13, hp: 33, cr: '2', xp: 450, scores: S(11, 14, 12, 10, 13, 14), attacks: [{ name: 'Dagger', bonus: 4, dice: '1d4+2', type: 'piercing' }, { name: 'Inflict Wounds', bonus: 4, dice: '3d10', type: 'necrotic', perFight: 2 }], multi: 2, special: ['heal'], humanoid: true, srd: true, desc: 'Cult Fanatic (SRD).' },
   dragon: { id: 'dragon', name: 'Cindermaw', art: 'foe_dragon', ac: 17, hp: 110, cr: '4+', xp: 1800, scores: S(19, 10, 17, 12, 11, 15), attacks: [{ name: 'Bite', bonus: 6, dice: '1d10+4+1d6', type: 'piercing' }], special: ['breath'], breath: { name: 'Fire Breath', dc: 13, dice: '7d6', type: 'fire', ability: 'dex' }, immune: ['fire'], srd: true, desc: 'Red Dragon Wyrmling (SRD) with boosted HP: a young dragon, barely grown.' },
   // Tale 4: Ilsavel
   skeleton: { id: 'skeleton', name: 'Risen Guardsman', art: 'foe_undead', ac: 13, hp: 13, cr: '1/4', xp: 50, scores: S(10, 14, 15, 6, 8, 5), attacks: [{ name: 'Old Blade', bonus: 4, dice: '1d6+2', type: 'piercing' }], special: ['undeadish'], vuln: ['bludgeoning', 'radiant'], immune: ['poison'], srd: true, desc: 'SRD Skeleton. An elven guardsman, a thousand years dead.' },

@@ -1,0 +1,204 @@
+{
+ "checks": [
+  {
+   "check": "mission returns to the board",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "mission returns to the board",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "levelled for rank 2",
+   "ok": false,
+   "detail": "1"
+  },
+  {
+   "check": "mission returns to the board",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "mission returns to the board",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "redo charge earned every 3rd mission (redo<=2)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "check": "new day rolls a fresh board",
+   "ok": true,
+   "detail": "(['Trouble on the Old Road', \"The Ogre's Toll Bridge\", 'The Restless Barrow', 'Trouble on the Old Road'], ['The Restless Barrow', 'The Cellar Below the Mill', \"The Ogre's Toll Bridge\", 'Goblin Raiders'])"
+  },
+  {
+   "check": "free refresh again on a new day",
+   "ok": true,
+   "detail": "\ud83d\udcdc Post new notices (free today)"
+  },
+  {
+   "check": "first refresh of the day is free",
+   "ok": true,
+   "detail": "(18, 18)"
+  },
+  {
+   "check": "cannot refresh without gold",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "check": "hourglass disabled at full cap",
+   "ok": true,
+   "detail": "Full"
+  },
+  {
+   "check": "bought 2 hourglass charges",
+   "ok": true,
+   "detail": "(2, 350)"
+  },
+  {
+   "check": "hourglass full after 2 buys",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "shop purchases add items and charge gold",
+   "ok": true,
+   "detail": "[('\ud83e\ude99 50', 50, 1), ('\ud83e\ude99 2', 2, 1), ('\ud83e\ude99 10', 10, 1), ('\ud83e\ude99 500', 500, 1), ('\ud83e\ude99 50', 50, 1)]"
+  },
+  {
+   "check": "potion heals outside combat",
+   "ok": true,
+   "detail": "(1, 5)"
+  },
+  {
+   "check": "equip works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "redo button enabled after a choice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "story redo rewinds the node",
+   "ok": true,
+   "detail": "('a1_start', 'a1_hallam_truth', 'a1_start', 1)"
+  },
+  {
+   "check": "reload mid-tale resumes same node",
+   "ok": true,
+   "detail": "('a1_hallam_truth', 'a1_hallam_truth')"
+  },
+  {
+   "check": "reload keeps hp/gold/redo",
+   "ok": true,
+   "detail": "('[37,2038,1]', '[37,2038,1]')"
+  },
+  {
+   "check": "redo point survives reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "redo enabled in combat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "combat redo rewinds the turn",
+   "ok": true,
+   "detail": "('[35,15,15]', '[35,12,15]', '[35,12,15]', 1)"
+  },
+  {
+   "check": "hero can die in combat",
+   "ok": false,
+   "detail": "a1_slime_fight"
+  }
+ ],
+ "missions": [
+  {
+   "ending": "Declined",
+   "tone": "\ud83d\udc3a MISSION",
+   "node": "m_wolves_0_decline",
+   "steps": 1,
+   "deaths": 0,
+   "level": 1,
+   "gold": 18,
+   "fights": 0,
+   "mission": "Howls at the Fold",
+   "gold_delta": 0,
+   "xp_delta": 0
+  },
+  {
+   "ending": "Declined",
+   "tone": "\ud83d\udc3a MISSION",
+   "node": "m_wolves_0_decline",
+   "steps": 1,
+   "deaths": 0,
+   "level": 1,
+   "gold": 18,
+   "fights": 0,
+   "mission": "Howls at the Fold",
+   "gold_delta": 0,
+   "xp_delta": 0
+  },
+  {
+   "ending": "Declined",
+   "tone": "\ud83d\udc3a MISSION",
+   "node": "m_wolves_0_decline",
+   "steps": 2,
+   "deaths": 0,
+   "level": 5,
+   "gold": 18,
+   "fights": 0,
+   "mission": "Howls at the Fold",
+   "gold_delta": 0,
+   "xp_delta": 0
+  },
+  {
+   "ending": "Mission Failed",
+   "tone": "\ud83d\udde1\ufe0f MISSION",
+   "node": "m_bandits_2_fail",
+   "steps": 15,
+   "deaths": 1,
+   "level": 5,
+   "gold": 18,
+   "fights": 2,
+   "mission": "Trouble on the Old Road",
+   "gold_delta": 0,
+   "xp_delta": 0
+  }
+ ],
+ "name": "r9_systems",
+ "errors": [],
+ "issues": [
+  {
+   "kind": "overlap",
+   "msg": "toast overlaps Lyra aside: \ud83d\udc93 You cling to life",
+   "shot": "/workspace/dnd-quest-shots/qa_r9_systems_1_overlap.png",
+   "node": "m_bandits_2_fail"
+  }
+ ],
+ "noops": {},
+ "events": [
+  "created Mira Thistlewood Human Cleric lvl 1",
+  "ENDING {'ending': 'Declined', 'tone': '\ud83d\udc3a MISSION', 'node': 'm_wolves_0_decline', 'steps': 1, 'deaths': 0, 'level': 1, 'gold': 18, 'fights': 0}",
+  "ENDING {'ending': 'Declined', 'tone': '\ud83d\udc3a MISSION', 'node': 'm_wolves_0_decline', 'steps': 1, 'deaths': 0, 'level': 1, 'gold': 18, 'fights': 0}",
+  "ENDING {'ending': 'Declined', 'tone': '\ud83d\udc3a MISSION', 'node': 'm_wolves_0_decline', 'steps': 2, 'deaths': 0, 'level': 5, 'gold': 18, 'fights': 0}",
+  "drinks potion at 5 / 37",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 0 / 37",
+  "DEATH at m_bandits_2_fight redo left 2",
+  "drinks potion at 5 / 37",
+  "drinks potion at 3 / 37",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 37",
+  "ISSUE overlap toast overlaps Lyra aside: \ud83d\udc93 You cling to life /workspace/dnd-quest-shots/qa_r9_systems_1_overlap.png",
+  "ENDING {'ending': 'Mission Failed', 'tone': '\ud83d\udde1\ufe0f MISSION', 'node': 'm_bandits_2_fail', 'steps': 15, 'deaths': 1, 'level': 5, 'gold': 18, 'fights': 2}",
+  "start tale Gloamwood lvl 5 hp 37"
+ ]
+}

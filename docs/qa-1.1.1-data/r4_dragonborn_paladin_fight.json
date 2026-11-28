@@ -1,0 +1,91 @@
+{
+ "spec": "r4_dragonborn_paladin_fight",
+ "hero": [
+  "Vorrak Emberscale",
+  "Dragonborn",
+  "Paladin",
+  1
+ ],
+ "runs": [
+  {
+   "ending": "Exile in Silver Chains",
+   "tone": "DARK ENDING",
+   "node": "a4_end_exiled",
+   "steps": 24,
+   "deaths": 0,
+   "level": 3,
+   "gold": 22,
+   "fights": 1,
+   "tale": "Ilsavel",
+   "path": [
+    [
+     "a4_intro",
+     "Continue"
+    ],
+    [
+     "a4_gate",
+     "Show your Gilded Griffin guild token."
+    ],
+    [
+     "a4_gate_ok",
+     "Continue"
+    ],
+    [
+     "a4_after_incident",
+     "\"Better if the Guard keeps its hands clean. I will work alone for now."
+    ],
+    [
+     "a4_note",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "The Silverleaf Archive (the loremaster)."
+    ],
+    [
+     "a4_archive",
+     "Return to the city."
+    ],
+    [
+     "a4_city",
+     "The Palace of Nine Falls (seek an audience). \u25c6 Politics"
+    ],
+    [
+     "a4_palace",
+     "Persuade the chamberlain. (Persuasion) \ud83c\udfb2 Persuasion +4 \u00b7 DC 15"
+    ],
+    [
+     "a4_queen",
+     "\"I will bring you proof, Majesty.\""
+    ],
+    [
+     "a4_city",
+     "Make your move against Morvaine. \u25c6 Endgame"
+    ],
+    [
+     "a4_move",
+     "Bring formal charges before the High Council. (1 day) \u25c6 Politics \u00b7 Tri"
+    ],
+    [
+     "a4_council",
+     "Present your case. (Persuasion) \ud83c\udfb2 Persuasion +4 \u00b7 DC 16 DIS"
+    ],
+    [
+     "a4_framed",
+     "Submit to the Queen's judgement."
+    ]
+   ],
+   "companions": "{\"seraphine\":{\"id\":\"seraphine\",\"approval\":1,\"inParty\":false,\"met\":false,\"char\":{\"id\":\"seraphine\",\"name\":\"Seraphine Thalendra\",\"race\":\"elf\",\"cls\":\"fighter\",\"background\":\"hearthborn\",\"portrait\":\"npc_seraphine\",\"level\":3,\"xp\":900,\"base\":{\"str\":15,\"dex\":13,\"con\":14,\"int\":10,\"wis\":12,\"cha\":12},\"scores\":{"
+  }
+ ],
+ "name": "r4_dragonborn_paladin_fight",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Vorrak Emberscale Dragonborn Paladin lvl 1",
+  "start tale Ilsavel lvl 3 hp 25",
+  "fight over: \ud83c\udfc6 Victory!  +100 XP  Continue \u203a hp 25 / 25",
+  "ENDING {'ending': 'Exile in Silver Chains', 'tone': 'DARK ENDING', 'node': 'a4_end_exiled', 'steps': 24, 'deaths': 0, 'level': 3, 'gold': 22, 'fights': 1}"
+ ]
+}

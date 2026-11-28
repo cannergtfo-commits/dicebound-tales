@@ -1,0 +1,101 @@
+{
+ "v100_first": {
+  "old_node": "a1_market_after",
+  "old_hero": "[\"Old Timer\",1,12,20,2]",
+  "keys": [
+   "dicebound.settings",
+   "dicebound.auto"
+  ],
+  "title_buttons": [
+   "Continue",
+   "New Hero",
+   "Load Game",
+   "About & Credits"
+  ],
+  "screen": [
+   "play"
+  ],
+  "new_node": "a1_market_after",
+  "new_hero": "[\"Old Timer\",1,12,20,2]",
+  "redo": 2,
+  "portrait": "portrait_fighter",
+  "played_on": {
+   "ending": "Dawn in the Gloamwood",
+   "tone": "TRIUMPH",
+   "node": "a1_end_dawn",
+   "steps": 33,
+   "deaths": 0,
+   "level": 3,
+   "gold": 95,
+   "fights": 2
+  },
+  "errors": [],
+  "issues": []
+ },
+ "v100_release": {
+  "old_node": "a1_market_after",
+  "old_hero": "[\"Old Timer\",1,13,20,2]",
+  "keys": [
+   "dicebound.settings",
+   "dicebound.auto"
+  ],
+  "title_buttons": [
+   "Continue",
+   "New Hero",
+   "Load Game",
+   "About & Credits"
+  ],
+  "screen": [
+   "play"
+  ],
+  "new_node": "a1_market_after",
+  "new_hero": "[\"Old Timer\",1,13,20,2]",
+  "redo": 2,
+  "portrait": "portrait_fighter",
+  "played_on": {
+   "ending": "Dawn in the Gloamwood",
+   "tone": "TRIUMPH",
+   "node": "a1_end_dawn",
+   "steps": 34,
+   "deaths": 0,
+   "level": 3,
+   "gold": 115,
+   "fights": 3
+  },
+  "errors": [],
+  "issues": []
+ },
+ "v110": {
+  "old_node": "a1_market_after",
+  "old_hero": "[\"Old Timer\",1,13,20,2]",
+  "keys": [
+   "dicebound.settings",
+   "dicebound.auto"
+  ],
+  "title_buttons": [
+   "Continue",
+   "New Hero",
+   "Load Game",
+   "About & Credits"
+  ],
+  "screen": [
+   "play"
+  ],
+  "new_node": "a1_market_after",
+  "new_hero": "[\"Old Timer\",1,13,20,2]",
+  "redo": 2,
+  "portrait": "portrait_fighter",
+  "played_on": {
+   "ending": "Dawn in the Gloamwood",
+   "tone": "TRIUMPH",
+   "node": "a1_end_dawn",
+   "steps": 38,
+   "deaths": 1,
+   "level": 3,
+   "gold": 70,
+   "fights": 4
+  },
+  "errors": [],
+  "issues": []
+ }
+}

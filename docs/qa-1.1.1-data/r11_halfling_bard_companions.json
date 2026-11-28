@@ -1,0 +1,336 @@
+{
+ "spec": "r11_halfling_bard_companions",
+ "hero": [
+  "Tamsin Reedwhistle",
+  "Halfling",
+  "Bard",
+  2
+ ],
+ "runs": [
+  {
+   "ending": "The Thorn Crown",
+   "tone": "DARK ENDING",
+   "node": "a1_end_thorn",
+   "steps": 40,
+   "deaths": 0,
+   "level": 3,
+   "gold": 66,
+   "fights": 2,
+   "tale": "Gloamwood",
+   "path": [
+    [
+     "a1_start",
+     "Ask Hallam what she isn't saying. \ud83c\udfb2 Insight +3 \u00b7 DC 12"
+    ],
+    [
+     "a1_hallam_truth",
+     "Continue"
+    ],
+    [
+     "a1_crossroads",
+     "Visit Merriweather's stall. Posy is the missing boy's aunt."
+    ],
+    [
+     "a1_market",
+     "\"Come with me. Tam will need a face he knows.\""
+    ],
+    [
+     "a1_market_after",
+     "Continue"
+    ],
+    [
+     "a1_crossroads",
+     "Stop by Tobbin's Provisions."
+    ],
+    [
+     "a1_shop",
+     "Buy a torch and rope (2 gold)."
+    ],
+    [
+     "a1_shop",
+     "Head back out."
+    ],
+    [
+     "a1_crossroads",
+     "Set out for the Gloamwood."
+    ],
+    [
+     "a1_edge",
+     "Let Posy feed them a ladle of stew."
+    ],
+    [
+     "a1_slime_friends",
+     "Continue"
+    ],
+    [
+     "a1_trail",
+     "Follow the howling north."
+    ],
+    [
+     "a1_wolves",
+     "Kneel, lower your weapon, and calm them. \ud83c\udfb2 Animal Handling +1 \u00b7 DC 14"
+    ],
+    [
+     "a1_wolf_after",
+     "Continue"
+    ],
+    [
+     "a1_sela",
+     "\"Walk with us, Sela. We want the same thing.\""
+    ],
+    [
+     "a1_camp",
+     "Sit with Posy."
+    ],
+    [
+     "a1_camp_posy",
+     "\"We bring him home. That's a vow.\""
+    ],
+    [
+     "a1_camp",
+     "Take the first watch. \ud83c\udfb2 Perception +1 \u00b7 DC 12 ADV"
+    ],
+    [
+     "a1_watch_spy",
+     "Continue"
+    ],
+    [
+     "a1_bridge",
+     "Tie off your rope as a safety line first."
+    ],
+    [
+     "a1_approach",
+     "Step into the open and parley."
+    ],
+    [
+     "a1_parley",
+     "\"Hags love games. A riddle-game: if I win, you free them.\" \ud83c\udfb2 Intellige"
+    ],
+    [
+     "a1_tricked",
+     "\"You've kept your word. Now I break your neck.\""
+    ],
+    [
+     "a1_victory",
+     "Take the Heart-Seed. That power shouldn't go to waste."
+    ]
+   ],
+   "companions": "{\"posy\":{\"id\":\"posy\",\"approval\":2,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"posy\",\"name\":\"Posy Merriweather\",\"race\":\"halfling\",\"cls\":\"cleric\",\"background\":\"hearthborn\",\"portrait\":\"comp_posy\",\"level\":3,\"xp\":0,\"base\":{\"str\":10,\"dex\":13,\"con\":14,\"int\":10,\"wis\":15,\"cha\":12},\"scores\":{\"str\":10,\"dex\":15,\"co"
+  },
+  {
+   "ending": "The Gates Held",
+   "tone": "GOOD ENDING",
+   "node": "a4_end_defended",
+   "steps": 85,
+   "deaths": 0,
+   "level": 5,
+   "gold": 511,
+   "fights": 8,
+   "tale": "Ilsavel",
+   "path": [
+    [
+     "a4_intro",
+     "Continue"
+    ],
+    [
+     "a4_gate",
+     "Explain politely that you have come for the Gala. \ud83c\udfb2 Persuasion +6 \u00b7 DC"
+    ],
+    [
+     "a4_gate_ok",
+     "Continue"
+    ],
+    [
+     "a4_after_incident",
+     "\"Then let us find out quietly. Will you help?\" (Seraphine joins)"
+    ],
+    [
+     "a4_note",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "Vesper Ridge: Morvaine Manor, by night. (1 day) \u25c6 Stealth \u00b7 1 day"
+    ],
+    [
+     "a4_manor_gate",
+     "Creep along the shadow of the wall. (Stealth) \ud83c\udfb2 Stealth +5 \u00b7 DC 14 ADV"
+    ],
+    [
+     "a4_manor_study",
+     "Search the desk thoroughly. (Investigation) \ud83c\udfb2 Investigation +0 \u00b7 DC 12"
+    ],
+    [
+     "a4_study_found",
+     "Continue"
+    ],
+    [
+     "a4_stone_listen",
+     "Answer in Morvaine's voice and learn the attack date. (Deception) \ud83c\udfb2 De"
+    ],
+    [
+     "a4_stone_date",
+     "Continue"
+    ],
+    [
+     "a4_crypt",
+     "Steal the bone ledger without waking the dead. (Sleight of Hand) \ud83c\udfb2 Sle"
+    ],
+    [
+     "a4_crypt_ledger",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "The Whisperpine Woods: the goblin tracks. (1 day) \u25c6 1 day"
+    ],
+    [
+     "a4_woods",
+     "Track the goblin courier. (Survival) \ud83c\udfb2 Survival +2 \u00b7 DC 12"
+    ],
+    [
+     "a4_confession",
+     "Scout the orc camp at the high pass."
+    ],
+    [
+     "a4_orc_camp",
+     "Count their strength and slip away. (Stealth) \ud83c\udfb2 Stealth +6 \u00b7 DC 12"
+    ],
+    [
+     "a4_city",
+     "The Gilded Stair market (rumours and supplies)."
+    ],
+    [
+     "a4_market",
+     "Buy a Potion of Healing (50 gold)."
+    ],
+    [
+     "a4_market",
+     "Listen to the gossip. (Perception) \ud83c\udfb2 Perception +2 \u00b7 DC 11"
+    ],
+    [
+     "a4_gossip",
+     "Continue"
+    ],
+    [
+     "a4_market",
+     "Return to the city."
+    ],
+    [
+     "a4_city",
+     "The Palace of Nine Falls (seek an audience). \u25c6 Politics"
+    ],
+    [
+     "a4_palace",
+     "Persuade the chamberlain. (Persuasion) \ud83c\udfb2 Persuasion +6 \u00b7 DC 15 ADV"
+    ],
+    [
+     "a4_palace_refused",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "Make your move against Morvaine. \u25c6 Endgame"
+    ],
+    [
+     "a4_move",
+     "Bring formal charges before the High Council. (1 day) \u25c6 Politics \u00b7 Tri"
+    ],
+    [
+     "a4_council",
+     "Present your case. (Persuasion) \ud83c\udfb2 Persuasion +6 \u00b7 DC 16 ADV"
+    ],
+    [
+     "a4_framed",
+     "Bolt through the crowd. (Acrobatics) \ud83c\udfb2 Acrobatics +6 \u00b7 DC 14"
+    ],
+    [
+     "a4_outlaw",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "Meet the mysterious \"N\" at the Lantern Bridge."
+    ],
+    [
+     "a4_nyssa",
+     "\"Come with me. We find your people together.\" (Nyssa joins)"
+    ],
+    [
+     "a4_city",
+     "The Gilded Stair market (rumours and supplies)."
+    ],
+    [
+     "a4_market",
+     "Chat with the cooks who shop for the manor kitchens."
+    ],
+    [
+     "a4_market",
+     "Return to the city."
+    ],
+    [
+     "a4_city",
+     "The Old Deepsilver Mine. (1 day) \u25c6 Stealth \u00b7 1 day"
+    ],
+    [
+     "a4_mine_entry",
+     "Follow the goblin marks. (Survival) \ud83c\udfb2 Survival +2 \u00b7 DC 12"
+    ],
+    [
+     "a4_mine_breach",
+     "Knock out the shoring timbers. (Athletics) \ud83c\udfb2 Athletics +0 \u00b7 DC 15"
+    ],
+    [
+     "a4_mine_breach_fail",
+     "Follow the tunnel down into the Gnawholes."
+    ],
+    [
+     "a4_warrens_entry",
+     "Attack the puppet-master now."
+    ],
+    [
+     "a4_snivvik_dead",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "The horns! Run to the Deepsilver Gate!"
+    ],
+    [
+     "a4_siege_start",
+     "Hold the Deepsilver Gate!"
+    ],
+    [
+     "a4_gate_held",
+     "Face the warlord."
+    ],
+    [
+     "a4_final",
+     "End the apprentice and his dead!"
+    ]
+   ],
+   "companions": "{\"posy\":{\"id\":\"posy\",\"approval\":3,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"posy\",\"name\":\"Posy Merriweather\",\"race\":\"halfling\",\"cls\":\"cleric\",\"background\":\"hearthborn\",\"portrait\":\"comp_posy\",\"level\":5,\"xp\":0,\"base\":{\"str\":10,\"dex\":13,\"con\":14,\"int\":10,\"wis\":17,\"cha\":12},\"scores\":{\"str\":10,\"dex\":15,\"co"
+  }
+ ],
+ "name": "r11_halfling_bard_companions",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Tamsin Reedwhistle Halfling Bard lvl 1",
+  "start tale Gloamwood lvl 1 hp 10",
+  "fight over: \ud83c\udfc6 Victory!  +100 XP  Continue \u203a hp 10 / 10",
+  "fight over: \ud83c\udfc6 Victory!  +725 XP  Continue \u203a hp 13 / 17",
+  "ENDING {'ending': 'The Thorn Crown', 'tone': 'DARK ENDING', 'node': 'a1_end_thorn', 'steps': 40, 'deaths': 0, 'level': 3, 'gold': 66, 'fights': 2}",
+  "start tale Ilsavel lvl 3 hp 25",
+  "fight over: \ud83c\udfc6 Victory!  +100 XP  Continue \u203a hp 24 / 25",
+  "fight over: \ud83c\udfc6 Victory!  +850 XP  Continue \u203a hp 25 / 25",
+  "fight over: \ud83c\udfc6 Victory!  +200 XP  Continue \u203a hp 32 / 32",
+  "fight over: \ud83c\udfc6 Victory!  +350 XP  Continue \u203a hp 32 / 32",
+  "fight over: \ud83c\udfc6 Victory!  +800 XP  Continue \u203a hp 32 / 32",
+  "fight over: \ud83c\udfc6 Victory!  +300 XP  Continue \u203a hp 32 / 32",
+  "fight over: \ud83c\udfc6 Victory!  +1200 XP  Continue \u203a hp 32 / 32",
+  "fight over: \ud83c\udfc6 Victory!  +1200 XP  Continue \u203a hp 39 / 39",
+  "ENDING {'ending': 'The Gates Held', 'tone': 'GOOD ENDING', 'node': 'a4_end_defended', 'steps': 85, 'deaths': 0, 'level': 5, 'gold': 511, 'fights': 8}"
+ ]
+}

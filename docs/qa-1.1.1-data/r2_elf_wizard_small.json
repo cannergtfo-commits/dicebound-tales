@@ -1,0 +1,52 @@
+{
+ "spec": "r2_elf_wizard_small",
+ "hero": [
+  "Ilyria Moonquill",
+  "Elf",
+  "Wizard",
+  2
+ ],
+ "runs": [
+  {
+   "ending": "Chains of Grimfang",
+   "tone": "DEFEAT",
+   "node": "a2_captured",
+   "steps": 7,
+   "deaths": 0,
+   "level": 3,
+   "gold": 18,
+   "fights": 1,
+   "tale": "Red Claw",
+   "path": [
+    [
+     "a2_intro",
+     "Continue"
+    ],
+    [
+     "a2_start",
+     "March for Grimfang Hold."
+    ],
+    [
+     "a2_march",
+     "Take the old road. Fast and straight."
+    ],
+    [
+     "a2_road",
+     "Walk in loud and bold. Let them come."
+    ]
+   ],
+   "companions": "{}"
+  }
+ ],
+ "portrait": "data:image/webp;base64,UklGRpg",
+ "name": "r2_elf_wizard_small",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Ilyria Moonquill Elf Wizard lvl 1",
+  "start tale Red Claw lvl 3 hp 20",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 20",
+  "ENDING {'ending': 'Chains of Grimfang', 'tone': 'DEFEAT', 'node': 'a2_captured', 'steps': 7, 'deaths': 0, 'level': 3, 'gold': 18, 'fights': 1}"
+ ]
+}

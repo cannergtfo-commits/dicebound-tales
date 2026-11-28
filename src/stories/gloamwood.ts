@@ -396,6 +396,8 @@ export const gloamwood: Adventure = {
     },
     {
       id: 'a1_approach', scene: 'scene_hollowheart', title: 'The Hollow Heart',
+      // a quiet, clever route can arrive with almost no XP; make sure the boss is fightable
+      onEnter: [{ minLevel: 2 }],
       text: [
         'The Hollow Heart is a sunken clearing around a colossal dead oak strangled in black briars. A crooked hut is built into its roots, hung with bone charms and green lanterns. Bound to the trunk by a crown of thorns is a woman of bark and leaf: Ysolde, the dryad, eyes closed, sap weeping from her brow.',
         'Over the black pool hangs a cage of thorns. Inside, a freckled boy clutches the bars. Tam. And by a cauldron, humming the same three notes, stoops Mother Thornskin: moss-green skin, twig-tangled hair, and a smile with too many corners.',

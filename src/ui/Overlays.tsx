@@ -1,4 +1,4 @@
-import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { useEffect, useLayoutEffect, useRef, useSyncExternalStore } from 'react';
 import { dismissWhisper, getWhisperState, subscribeWhispers } from '../dm/whisper';
 import { useFx, skipFx } from './fx';
 import { Die } from './Dice';
@@ -84,6 +84,17 @@ export function DmWhisper() {
     };
     document.addEventListener('pointerdown', onDown, true);
     return () => document.removeEventListener('pointerdown', onDown, true);
+  }, [current?.id]);
+  // Publish the aside's height so toasts can sit just below it instead of on top of it.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    const el = ref.current;
+    if (!current || !el) { root.style.setProperty('--whisper-h', '0px'); return; }
+    const set = () => root.style.setProperty('--whisper-h', `${Math.ceil(el.getBoundingClientRect().height) + 8}px`);
+    set();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(set) : null;
+    ro?.observe(el);
+    return () => { ro?.disconnect(); root.style.setProperty('--whisper-h', '0px'); };
   }, [current?.id]);
   if (!current) return null;
   const words = current.text.split(/(\s+)/);

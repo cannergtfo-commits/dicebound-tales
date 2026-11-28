@@ -1,0 +1,48 @@
+{
+ "checks": [
+  {
+   "check": "hero can die in combat",
+   "ok": false,
+   "detail": "a1_ko_edge"
+  },
+  {
+   "check": "no redo button when out of charges",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "after laying to rest we leave the death screen",
+   "ok": true,
+   "detail": "['create']"
+  },
+  {
+   "check": "no Continue for a dead hero after reload",
+   "ok": true,
+   "detail": "['New Hero', 'Load Game', '\ud83d\udd6f Hall of the Fallen (1)', 'About & Credits']"
+  },
+  {
+   "check": "Hall of the Fallen button on title",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "fallen entry names the hero",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "script ran to the end",
+   "ok": false,
+   "detail": "Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"[aria-label=Back]\").first\n    - locator resolved to <button class=\"icon-btn\" aria-label=\"Back\">\u2039</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, "
+  }
+ ],
+ "missions": [],
+ "name": "r9b_death",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Mira Thistlewood Human Cleric lvl 1",
+  "start tale Gloamwood lvl 1 hp 11"
+ ]
+}

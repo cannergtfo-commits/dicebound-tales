@@ -1,0 +1,262 @@
+{
+ "spec": "r1_human_fighter",
+ "hero": [
+  "Corin Ashdown",
+  "Human",
+  "Fighter",
+  0
+ ],
+ "runs": [
+  {
+   "ending": "Lost in the Gloam",
+   "tone": "DEFEAT",
+   "node": "a1_end_lost",
+   "steps": 51,
+   "deaths": 0,
+   "level": 2,
+   "gold": 20,
+   "fights": 4,
+   "tale": "Gloamwood",
+   "path": [
+    [
+     "a1_start",
+     "Ask Hallam what she isn't saying. \ud83c\udfb2 Insight +2 \u00b7 DC 12"
+    ],
+    [
+     "a1_hallam_shrug",
+     "Continue"
+    ],
+    [
+     "a1_crossroads",
+     "Walk out to Goldenreach Farms to see the briars."
+    ],
+    [
+     "a1_farm",
+     "Fight the twig blights."
+    ],
+    [
+     "a1_farm_saved",
+     "Continue"
+    ],
+    [
+     "a1_crossroads",
+     "Set out for the Gloamwood."
+    ],
+    [
+     "a1_edge",
+     "Toss them your rations."
+    ],
+    [
+     "a1_slime_friends",
+     "Continue"
+    ],
+    [
+     "a1_trail",
+     "Follow the howling north."
+    ],
+    [
+     "a1_wolves",
+     "Draw steel and fight."
+    ],
+    [
+     "a1_wolf_after",
+     "Continue"
+    ],
+    [
+     "a1_sela",
+     "\"We'll manage without you.\""
+    ],
+    [
+     "a1_camp",
+     "Take the first watch. \ud83c\udfb2 Perception +4 \u00b7 DC 12"
+    ],
+    [
+     "a1_bridge",
+     "Follow the amber slime's secret path."
+    ],
+    [
+     "a1_approach",
+     "Charge!"
+    ]
+   ],
+   "companions": "{\"sela\":{\"id\":\"sela\",\"approval\":-1,\"inParty\":false,\"met\":false,\"char\":{\"id\":\"sela\",\"name\":\"Sela Windmere\",\"race\":\"elf\",\"cls\":\"ranger\",\"background\":\"hearthborn\",\"portrait\":\"portrait_ranger\",\"level\":2,\"xp\":0,\"base\":{\"str\":11,\"dex\":15,\"con\":13,\"int\":10,\"wis\":14,\"cha\":9},\"scores\":{\"str\":11,\"dex\":17,\"con"
+  },
+  {
+   "ending": "Chains of Grimfang",
+   "tone": "DEFEAT",
+   "node": "a2_captured",
+   "steps": 35,
+   "deaths": 0,
+   "level": 3,
+   "gold": 20,
+   "fights": 3,
+   "tale": "Red Claw",
+   "path": [
+    [
+     "a2_intro",
+     "Continue"
+    ],
+    [
+     "a2_start",
+     "Climb the well and rally the village yourself. \ud83c\udfb2 Persuasion +1 \u00b7 DC 13"
+    ],
+    [
+     "a2_rally_good",
+     "Continue"
+    ],
+    [
+     "a2_start",
+     "Find the disgraced knight drinking at the Gilded Griffin."
+    ],
+    [
+     "a2_knight",
+     "Look closer. Something about his story doesn't fit. \ud83c\udfb2 Insight +2 \u00b7 DC "
+    ],
+    [
+     "a2_knight_drunk",
+     "Continue"
+    ],
+    [
+     "a2_start",
+     "March for Grimfang Hold."
+    ],
+    [
+     "a2_march",
+     "Take the old road. Fast and straight."
+    ],
+    [
+     "a2_road",
+     "Scan the rocks before you walk in. \ud83c\udfb2 Perception +4 \u00b7 DC 13"
+    ],
+    [
+     "a2_road_after",
+     "Spare him. Ask questions."
+    ],
+    [
+     "a2_snik",
+     "Continue"
+    ],
+    [
+     "a2_hold_gate",
+     "Storm the main gate."
+    ],
+    [
+     "a2_gate_bull_after",
+     "Continue"
+    ],
+    [
+     "a2_pens",
+     "Leave them. Skarn is the target, and time is short."
+    ],
+    [
+     "a2_council",
+     "Sabotage the fire-pots. Water in the wicks, sand in the oil. \ud83c\udfb2 Sleight"
+    ]
+   ],
+   "companions": "{\"sela\":{\"id\":\"sela\",\"approval\":-1,\"inParty\":false,\"met\":false,\"char\":{\"id\":\"sela\",\"name\":\"Sela Windmere\",\"race\":\"elf\",\"cls\":\"ranger\",\"background\":\"hearthborn\",\"portrait\":\"portrait_ranger\",\"level\":3,\"xp\":0,\"base\":{\"str\":11,\"dex\":15,\"con\":13,\"int\":10,\"wis\":14,\"cha\":9},\"scores\":{\"str\":11,\"dex\":17,\"con"
+  },
+  {
+   "ending": "Ashes on Drakenspire",
+   "tone": "DEFEAT",
+   "node": "a3_end_burned",
+   "steps": 56,
+   "deaths": 0,
+   "level": 4,
+   "gold": 45,
+   "fights": 4,
+   "tale": "Drakenspire",
+   "path": [
+    [
+     "a3_intro",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Accept Hallam's contract to slay the dragon."
+    ],
+    [
+     "a3_contract",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Listen to the bard."
+    ],
+    [
+     "a3_thessaly",
+     "\"Dragons are dragons. I'm going to kill it.\""
+    ],
+    [
+     "a3_start",
+     "Set out for Mount Drakenspire."
+    ],
+    [
+     "a3_road",
+     "Fight your way through."
+    ],
+    [
+     "a3_tower_approach",
+     "Storm the tower."
+    ],
+    [
+     "a3_tower_in",
+     "Go down to the vault."
+    ],
+    [
+     "a3_vault",
+     "Wrap the egg in your cloak and take it."
+    ],
+    [
+     "a3_vesk",
+     "Fight."
+    ],
+    [
+     "a3_vesk_down",
+     "Send him down the mountain in chains for Hallam's justice."
+    ],
+    [
+     "a3_ascent",
+     "Push on up the stair."
+    ],
+    [
+     "a3_ascent_climb",
+     "Grit your teeth and climb. \ud83c\udfb2 Constitution save +4 \u00b7 DC 12"
+    ],
+    [
+     "a3_lair_gate",
+     "Attack!"
+    ]
+   ],
+   "companions": "{\"sela\":{\"id\":\"sela\",\"approval\":-1,\"inParty\":false,\"met\":false,\"char\":{\"id\":\"sela\",\"name\":\"Sela Windmere\",\"race\":\"elf\",\"cls\":\"ranger\",\"background\":\"hearthborn\",\"portrait\":\"portrait_ranger\",\"level\":4,\"xp\":0,\"base\":{\"str\":11,\"dex\":17,\"con\":13,\"int\":10,\"wis\":14,\"cha\":9},\"scores\":{\"str\":11,\"dex\":19,\"con"
+  }
+ ],
+ "name": "r1_human_fighter",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Corin Ashdown Human Fighter lvl 1",
+  "start tale Gloamwood lvl 1 hp 12",
+  "fight over: \ud83c\udfc6 Victory!  +75 XP  Continue \u203a hp 12 / 12",
+  "fight over: \ud83c\udfc6 Victory!  +100 XP  Continue \u203a hp 12 / 12",
+  "fight over: \ud83c\udfc6 Victory!  +100 XP  Continue \u203a hp 12 / 12",
+  "drinks potion at 6 / 20",
+  "drinks potion at 5 / 20",
+  "drinks potion at 1 / 20",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 20",
+  "ENDING {'ending': 'Lost in the Gloam', 'tone': 'DEFEAT', 'node': 'a1_end_lost', 'steps': 51, 'deaths': 0, 'level': 2, 'gold': 20, 'fights': 4}",
+  "start tale Red Claw lvl 3 hp 28",
+  "fight over: \ud83c\udfc6 Victory!  +200 XP  Continue \u203a hp 28 / 28",
+  "fight over: \ud83c\udfc6 Victory!  +850 XP  Continue \u203a hp 17 / 28",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 28",
+  "ENDING {'ending': 'Chains of Grimfang', 'tone': 'DEFEAT', 'node': 'a2_captured', 'steps': 35, 'deaths': 0, 'level': 3, 'gold': 20, 'fights': 3}",
+  "start tale Drakenspire lvl 4 hp 36",
+  "fight over: \ud83c\udfc6 Victory!  +700 XP  Continue \u203a hp 17 / 36",
+  "camps at 17 / 36",
+  "fight over: \ud83c\udfc6 Victory!  +150 XP  Continue \u203a hp 32 / 36",
+  "fight over: \ud83c\udfc6 Victory!  +525 XP  Continue \u203a hp 24 / 36",
+  "camps at 16 / 36",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 36",
+  "ENDING {'ending': 'Ashes on Drakenspire', 'tone': 'DEFEAT', 'node': 'a3_end_burned', 'steps': 56, 'deaths': 0, 'level': 4, 'gold': 45, 'fights': 4}"
+ ]
+}

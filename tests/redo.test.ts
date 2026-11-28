@@ -193,3 +193,33 @@ describe('save migration (v2 -> v3)', () => {
     expect(canRedo(back)).toBe(true);
   });
 });
+
+describe('QA 1.1.1: a second death in the same fight can still use a remaining charge', () => {
+  it('keeps the combat redo point after a death rewind', async () => {
+    const { startCombat, isPlayerTurn } = await import('../src/engine/combat');
+    const { canRedoNow } = await import('../src/engine/redo');
+    seedRng(5);
+    const s = mk(); const ev: FxEvent[] = [];
+    startAdventure(s, 'gloamwood', ev);
+    startCombat(s, { enemies: ['goblin'], win: 'a1_crossroads', lose: 'a1_crossroads' }, s.node!, ev);
+    expect(isPlayerTurn(s)).toBe(true);
+    const die = () => {
+      const hu = s.combat!.units.find((u) => u.id === 'hero')!;
+      hu.hp = 0; hu.down = true; s.hero.hp = 0; s.hero.deathSaves = { s: 0, f: 3 }; s.combat!.over = 'lose';
+      finishCombat(s, ev);
+    };
+    die();
+    expect(s.dead).toBeTruthy();
+    expect(redoCount(s)).toBe(2);
+    expect(spendRedo(s, ev)).toBe(true);
+    expect(s.combat).toBeTruthy();
+    expect(redoCount(s)).toBe(1);
+    expect(canRedoNow(s)).toBe(false); // standing on the point: the normal Redo button stays off
+    die(); // killed again before the next turn starts
+    expect(s.dead).toBeTruthy();
+    expect(canRedo(s)).toBe(true); // ...but the death screen can still spend the last charge
+    expect(spendRedo(s, ev)).toBe(true);
+    expect(redoCount(s)).toBe(0);
+    expect(s.dead).toBeFalsy();
+  });
+});

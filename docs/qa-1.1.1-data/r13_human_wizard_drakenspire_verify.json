@@ -1,0 +1,96 @@
+{
+ "spec": "r13_human_wizard_drakenspire_verify",
+ "hero": [
+  "Odile Fenwick",
+  "Human",
+  "Wizard",
+  0
+ ],
+ "runs": [
+  {
+   "ending": "Ashes on Drakenspire",
+   "tone": "DEFEAT",
+   "node": "a3_end_burned",
+   "steps": 25,
+   "deaths": 0,
+   "level": 4,
+   "gold": 45,
+   "fights": 2,
+   "tale": "Drakenspire",
+   "path": [
+    [
+     "a3_intro",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Accept Hallam's contract to slay the dragon."
+    ],
+    [
+     "a3_contract",
+     "Continue"
+    ],
+    [
+     "a3_start",
+     "Listen to the bard."
+    ],
+    [
+     "a3_thessaly",
+     "\"Come with me. Let's find out together.\""
+    ],
+    [
+     "a3_start",
+     "Set out for Mount Drakenspire."
+    ],
+    [
+     "a3_road",
+     "Climb the sheer cliff path instead. \ud83c\udfb2 Athletics -1 \u00b7 DC 14"
+    ],
+    [
+     "a3_cliff_fall",
+     "Continue"
+    ],
+    [
+     "a3_tower_approach",
+     "Storm the tower."
+    ],
+    [
+     "a3_tower_in",
+     "Search the study. \ud83c\udfb2 Investigation +5 \u00b7 DC 12"
+    ],
+    [
+     "a3_ledger",
+     "Continue"
+    ],
+    [
+     "a3_tower_in",
+     "Go down to the vault."
+    ],
+    [
+     "a3_vault",
+     "Leave it. It's probably a trap."
+    ],
+    [
+     "a3_vesk",
+     "Fight."
+    ]
+   ],
+   "companions": "{\"thessaly\":{\"id\":\"thessaly\",\"approval\":0,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"thessaly\",\"name\":\"Thessaly Quill\",\"race\":\"tiefling\",\"cls\":\"bard\",\"background\":\"hearthborn\",\"portrait\":\"portrait_bard\",\"level\":4,\"xp\":2700,\"base\":{\"str\":9,\"dex\":14,\"con\":12,\"int\":12,\"wis\":10,\"cha\":17},\"scores\":{\"str\":9,"
+  }
+ ],
+ "name": "r13_human_wizard_drakenspire_verify",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Odile Fenwick Human Wizard lvl 1",
+  "start tale Drakenspire lvl 4 hp 26",
+  "drinks potion at 2 / 26",
+  "drinks potion at 8 / 26",
+  "drinks potion at 7 / 26",
+  "fight over: \ud83c\udfc6 Victory!  +150 XP  Continue \u203a hp 8 / 26",
+  "camps at 8 / 26",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 26",
+  "ENDING {'ending': 'Ashes on Drakenspire', 'tone': 'DEFEAT', 'node': 'a3_end_burned', 'steps': 25, 'deaths': 0, 'level': 4, 'gold': 45, 'fights': 2}"
+ ]
+}

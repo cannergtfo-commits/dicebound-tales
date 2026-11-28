@@ -203,6 +203,7 @@ export function applyEffects(s: GameState, effects: Effect[] | undefined, ev: Fx
     if (e.time) advanceClock(s, e.time, ev);
     if (e.lyra) ev.push({ type: 'dm', text: fill2(s, e.lyra), mood: e.mood ?? 'smug' });
     if (e.xp) grantXp(s, e.xp, ev);
+    if (e.minLevel && s.hero.level + (s.pendingLevels ?? 0) < e.minLevel) ensureLevel(s, e.minLevel, ev);
   }
 }
 

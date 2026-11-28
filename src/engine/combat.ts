@@ -356,7 +356,12 @@ function enemyTurn(s: GameState, u: CombatantRef, ev: FxEvent[]) {
   const n = m.multi ?? 1;
   for (let i = 0; i < n; i++) {
     const t = pickTarget(s, u); if (!t) return;
-    const a = m.attacks.length > 1 && m.multi ? m.attacks[i % m.attacks.length] : pick(m.attacks);
+    let a = m.attacks.length > 1 && m.multi ? m.attacks[i % m.attacks.length] : pick(m.attacks);
+    if (a.perFight !== undefined) {
+      const used = u.uses?.[a.name] ?? 0;
+      if (used >= a.perFight) a = m.attacks[0];
+      else u.uses = { ...(u.uses ?? {}), [a.name]: used + 1 };
+    }
     const packAdv = !!m.special?.includes('pack') && enemies(s).filter(alive).length > 1 && rand() < 0.5;
     let extra: string | undefined;
     if (m.special?.includes('charge') && !u.recharge?.charged) { u.recharge = { ...(u.recharge ?? {}), charged: true }; extra = '2d8'; ev.push({ type: 'toast', text: `${u.name} CHARGES!`, kind: 'bad' }); }

@@ -1,0 +1,40 @@
+{
+ "tour_360": {
+  "name": "tour_360",
+  "errors": [],
+  "issues": [
+   {
+    "kind": "overlap",
+    "msg": "toast overlaps Lyra aside: Raised to level 3 for this tale",
+    "shot": "/workspace/dnd-quest-shots/qa_tour_360_1_overlap.png",
+    "node": "a4_intro"
+   }
+  ],
+  "noops": {}
+ },
+ "tour_320": {
+  "name": "tour_320",
+  "errors": [],
+  "issues": [
+   {
+    "kind": "offscreen",
+    "msg": "element past right edge: button.chip  \"Gear\" right=358",
+    "shot": "/workspace/dnd-quest-shots/qa_tour_320_1_offscreen.png",
+    "node": null
+   },
+   {
+    "kind": "offscreen",
+    "msg": "element past right edge: button.tab  \"\u2026\" right=324",
+    "shot": "/workspace/dnd-quest-shots/qa_tour_320_2_offscreen.png",
+    "node": "a4_market_incident"
+   },
+   {
+    "kind": "clip",
+    "msg": "clipped text in <h2 class=adv-title>: The Nine Falls of Ilsavel",
+    "shot": "/workspace/dnd-quest-shots/qa_tour_320_3_clip.png",
+    "node": "a4_end_redeemed"
+   }
+  ],
+  "noops": {}
+ }
+}

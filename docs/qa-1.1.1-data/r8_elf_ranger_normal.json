@@ -1,0 +1,323 @@
+{
+ "spec": "r8_elf_ranger_normal",
+ "hero": [
+  "Taren Windfall",
+  "Elf",
+  "Ranger",
+  7
+ ],
+ "runs": [
+  {
+   "ending": "Lost in the Gloam",
+   "tone": "DEFEAT",
+   "node": "a1_end_lost",
+   "steps": 24,
+   "deaths": 0,
+   "level": 1,
+   "gold": 22,
+   "fights": 1,
+   "tale": "Gloamwood",
+   "path": [
+    [
+     "a1_start",
+     "Ask Hallam what she isn't saying. \ud83c\udfb2 Insight +2 \u00b7 DC 12"
+    ],
+    [
+     "a1_hallam_truth",
+     "Continue"
+    ],
+    [
+     "a1_crossroads",
+     "Set out for the Gloamwood."
+    ],
+    [
+     "a1_edge",
+     "Sneak around them. \ud83c\udfb2 Stealth +6 \u00b7 DC 12"
+    ],
+    [
+     "a1_trail",
+     "Follow the lanterns and the laughter east."
+    ],
+    [
+     "a1_lanterns",
+     "Listen closely. Is this real? \ud83c\udfb2 Insight +2 \u00b7 DC 13 ADV"
+    ],
+    [
+     "a1_lantern_truth",
+     "Continue"
+    ],
+    [
+     "a1_sela",
+     "\"Walk with us, Sela. We want the same thing.\""
+    ],
+    [
+     "a1_camp",
+     "Get some sleep."
+    ],
+    [
+     "a1_bridge",
+     "Ask Sela for another way."
+    ],
+    [
+     "a1_sela_path",
+     "Continue"
+    ],
+    [
+     "a1_approach",
+     "Sneak to the cage and free Tam. \ud83c\udfb2 Stealth +6 \u00b7 DC 13"
+    ],
+    [
+     "a1_free_tam",
+     "Try to talk your way out now that Tam is safe."
+    ],
+    [
+     "a1_parley",
+     "\"No deals.\" Draw your weapon."
+    ]
+   ],
+   "companions": "{\"sela\":{\"id\":\"sela\",\"approval\":1,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"sela\",\"name\":\"Sela Windmere\",\"race\":\"elf\",\"cls\":\"ranger\",\"background\":\"hearthborn\",\"portrait\":\"portrait_ranger\",\"level\":1,\"xp\":0,\"base\":{\"str\":11,\"dex\":15,\"con\":13,\"int\":10,\"wis\":14,\"cha\":9},\"scores\":{\"str\":11,\"dex\":17,\"con\":1"
+  },
+  {
+   "ending": "The Gates Held",
+   "tone": "GOOD ENDING",
+   "node": "a4_end_defended",
+   "steps": 77,
+   "deaths": 0,
+   "level": 5,
+   "gold": 397,
+   "fights": 6,
+   "tale": "Ilsavel",
+   "path": [
+    [
+     "a4_intro",
+     "Continue"
+    ],
+    [
+     "a4_gate",
+     "Explain politely that you have come for the Gala. \ud83c\udfb2 Persuasion -1 \u00b7 DC"
+    ],
+    [
+     "a4_gate_ok",
+     "Continue"
+    ],
+    [
+     "a4_after_incident",
+     "\"Then let us find out quietly. Will you help?\" (Seraphine joins)"
+    ],
+    [
+     "a4_note",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "Vesper Ridge: Morvaine Manor, by night. (1 day) \u25c6 Stealth \u00b7 1 day"
+    ],
+    [
+     "a4_manor_gate",
+     "Creep along the shadow of the wall. (Stealth) \ud83c\udfb2 Stealth +6 \u00b7 DC 14"
+    ],
+    [
+     "a4_manor_study",
+     "Pick up the green stone and listen."
+    ],
+    [
+     "a4_stone_listen",
+     "Pocket the stone and head for the crypts."
+    ],
+    [
+     "a4_crypt",
+     "Steal the bone ledger without waking the dead. (Sleight of Hand) \ud83c\udfb2 Sle"
+    ],
+    [
+     "a4_crypt_ledger",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "The Whisperpine Woods: the goblin tracks. (1 day) \u25c6 1 day"
+    ],
+    [
+     "a4_woods",
+     "Follow the trail up to the high pass."
+    ],
+    [
+     "a4_orc_camp",
+     "Count their strength and slip away. (Stealth) \ud83c\udfb2 Stealth +6 \u00b7 DC 12"
+    ],
+    [
+     "a4_city",
+     "Moonwell Terrace (the temple)."
+    ],
+    [
+     "a4_temple",
+     "Describe the violet-eyed dead and ask what binds them. (Religion) \ud83c\udfb2 Re"
+    ],
+    [
+     "a4_temple_vague",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "The Old Deepsilver Mine. (1 day) \u25c6 Stealth \u00b7 1 day"
+    ],
+    [
+     "a4_mine_entry",
+     "Follow the goblin marks. (Survival) \ud83c\udfb2 Survival +4 \u00b7 DC 12 ADV"
+    ],
+    [
+     "a4_mine_deep",
+     "Sneak across the bridge behind their backs. (Stealth) \ud83c\udfb2 Stealth +6 \u00b7 D"
+    ],
+    [
+     "a4_mine_breach",
+     "Follow the tunnel down into the Gnawholes."
+    ],
+    [
+     "a4_warrens_entry",
+     "Sneak closer and steal his whisper-stone. (Stealth) \ud83c\udfb2 Stealth +6 \u00b7 DC "
+    ],
+    [
+     "a4_warrens_steal",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "The Gilded Stair market (rumours and supplies)."
+    ],
+    [
+     "a4_market",
+     "Return to the city."
+    ],
+    [
+     "a4_city",
+     "The Palace of Nine Falls (seek an audience). \u25c6 Politics"
+    ],
+    [
+     "a4_palace",
+     "Lay your evidence before the chamberlain."
+    ],
+    [
+     "a4_queen",
+     "\"I will bring you proof, Majesty.\""
+    ],
+    [
+     "a4_city",
+     "Meet the mysterious \"N\" at the Lantern Bridge."
+    ],
+    [
+     "a4_nyssa",
+     "\"Come with me. We find your people together.\" (Nyssa joins)"
+    ],
+    [
+     "a4_city",
+     "Rally the city: the Guard, the temple, the miners. (1 day) \u25c6 Politics "
+    ],
+    [
+     "a4_factions",
+     "Ask Captain Seraphine to drill the gate garrison."
+    ],
+    [
+     "a4_factions2",
+     "Rouse the miners with a speech. (Performance) \ud83c\udfb2 Performance -1 \u00b7 DC 13"
+    ],
+    [
+     "a4_factions3",
+     "Skip the Houses. They would only argue."
+    ],
+    [
+     "a4_factions_done",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "The Gilded Stair market (rumours and supplies)."
+    ],
+    [
+     "a4_market",
+     "Return to the city."
+    ],
+    [
+     "a4_city",
+     "The Silverleaf Archive (the loremaster)."
+    ],
+    [
+     "a4_archive",
+     "Search the ruined Archive. (Investigation) \ud83c\udfb2 Investigation +0 \u00b7 DC 13"
+    ],
+    [
+     "a4_archive_late_fail",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "Return to the Queen with what you have found. \u25c6 Politics"
+    ],
+    [
+     "a4_queen",
+     "Read her face: does she already suspect him? (Insight) \ud83c\udfb2 Insight +3 \u00b7 "
+    ],
+    [
+     "a4_city",
+     "Return to the Queen with what you have found. \u25c6 Politics"
+    ],
+    [
+     "a4_queen",
+     "Show her your proof and ask for her writ."
+    ],
+    [
+     "a4_queen_writ",
+     "Continue"
+    ],
+    [
+     "a4_city",
+     "Make your move against Morvaine. \u25c6 Endgame"
+    ],
+    [
+     "a4_move",
+     "Arrest him tonight with the Queen's writ. \u25c6 Politics \u00b7 Queen"
+    ],
+    [
+     "a4_reveal",
+     "\"You were used, my lord. Help us stop the goblin, and start making ame"
+    ],
+    [
+     "a4_justice",
+     "The horns! To the Deepsilver Gate!"
+    ],
+    [
+     "a4_siege_start",
+     "Hold the Deepsilver Gate!"
+    ],
+    [
+     "a4_gate_held",
+     "Face the warlord."
+    ],
+    [
+     "a4_final",
+     "Strike down the puppet-master!"
+    ]
+   ],
+   "companions": "{\"sela\":{\"id\":\"sela\",\"approval\":1,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"sela\",\"name\":\"Sela Windmere\",\"race\":\"elf\",\"cls\":\"ranger\",\"background\":\"hearthborn\",\"portrait\":\"portrait_ranger\",\"level\":5,\"xp\":0,\"base\":{\"str\":11,\"dex\":17,\"con\":13,\"int\":10,\"wis\":14,\"cha\":9},\"scores\":{\"str\":11,\"dex\":19,\"con\":1"
+  }
+ ],
+ "name": "r8_elf_ranger_normal",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Taren Windfall Elf Ranger lvl 1",
+  "start tale Gloamwood lvl 1 hp 12",
+  "drinks potion at 3 / 12",
+  "drinks potion at 1 / 12",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 1 / 12",
+  "ENDING {'ending': 'Lost in the Gloam', 'tone': 'DEFEAT', 'node': 'a1_end_lost', 'steps': 24, 'deaths': 0, 'level': 1, 'gold': 22, 'fights': 1}",
+  "start tale Ilsavel lvl 3 hp 28",
+  "fight over: \ud83c\udfc6 Victory!  +100 XP  Continue \u203a hp 28 / 28",
+  "fight over: \ud83c\udfc6 Victory!  +850 XP  Continue \u203a hp 28 / 28",
+  "fight over: \ud83c\udfc6 Victory!  +1900 XP  Continue \u203a hp 31 / 31",
+  "fight over: \ud83c\udfc6 Victory!  +300 XP  Continue \u203a hp 31 / 31",
+  "fight over: \ud83c\udfc6 Victory!  +1200 XP  Continue \u203a hp 31 / 31",
+  "fight over: \ud83c\udfc6 Victory!  +1450 XP  Continue \u203a hp 39 / 39",
+  "ENDING {'ending': 'The Gates Held', 'tone': 'GOOD ENDING', 'node': 'a4_end_defended', 'steps': 77, 'deaths': 0, 'level': 5, 'gold': 397, 'fights': 6}"
+ ]
+}

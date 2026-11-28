@@ -2,7 +2,7 @@ import { useState } from 'react';
 import type { GameApi } from './App';
 import { Modal } from './common';
 import { useFx, setDm } from './fx';
-import { canRedo, MAX_REDO, redoCount, spendRedo } from '../engine/redo';
+import { canRedo, canRedoNow, MAX_REDO, redoCount, spendRedo } from '../engine/redo';
 import { dmLine } from '../dm/dm';
 
 /** Hourglass icons, one per charge (filled / empty). */
@@ -27,7 +27,7 @@ export function doRedo(api: GameApi) {
 export function RedoBar({ api }: { api: GameApi }) {
   const s = api.s; const fx = useFx();
   const [ask, setAsk] = useState(false);
-  const n = redoCount(s); const ok = canRedo(s);
+  const n = redoCount(s); const ok = canRedoNow(s);
   return (
     <>
       <button className={`redo-btn ${ok ? '' : 'off'}`} disabled={!ok || fx.busy} onClick={() => setAsk(true)} data-testid="redo-btn"

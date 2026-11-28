@@ -98,3 +98,22 @@ describe('combat engine', () => {
     expect(s.hero.hp).toBe(1);
   });
 });
+
+describe('limited monster attacks (QA 1.1.1)', () => {
+  it("Vesk casts Inflict Wounds at most twice per fight, then uses his dagger", () => {
+    for (const seed of [1, 2, 3, 4, 5]) {
+      seedRng(seed);
+      const s = game('fighter'); const ev: FxEvent[] = [];
+      s.hero.maxHp = 999; s.hero.hp = 999;
+      startCombat(s, { enemies: ['fanatic'], win: 'w', lose: 'l' }, 'n', ev);
+      const hero = s.combat!.units.find((u) => u.id === 'hero')!; hero.maxHp = 999; hero.hp = 999;
+      const foe = enemies(s)[0]; foe.hp = foe.maxHp = 999;
+      for (let i = 0; i < 12 && !s.combat!.over; i++) if (isPlayerTurn(s)) playerAct(s, { kind: 'dodge' }, ev);
+      expect(s.combat!.round).toBeGreaterThanOrEqual(6);
+      const casts = ev.filter((e) => e.type === 'roll' && String((e as { label?: string }).label).includes('Inflict Wounds')).length;
+      expect(casts).toBeGreaterThan(0);
+      expect(casts).toBeLessThanOrEqual(2);
+      expect(foe.uses?.['Inflict Wounds']).toBe(casts);
+    }
+  });
+});

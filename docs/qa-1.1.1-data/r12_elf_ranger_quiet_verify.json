@@ -1,0 +1,101 @@
+{
+ "spec": "r12_elf_ranger_quiet_verify",
+ "hero": [
+  "Taren Windfall",
+  "Elf",
+  "Ranger",
+  7
+ ],
+ "runs": [
+  {
+   "ending": "The Hag's Bargain",
+   "tone": "BITTERSWEET",
+   "node": "a1_end_bargain",
+   "steps": 21,
+   "deaths": 0,
+   "level": 2,
+   "gold": 72,
+   "fights": 1,
+   "tale": "Gloamwood",
+   "path": [
+    [
+     "a1_start",
+     "Ask Hallam what she isn't saying. \ud83c\udfb2 Insight +2 \u00b7 DC 12"
+    ],
+    [
+     "a1_hallam_truth",
+     "Continue"
+    ],
+    [
+     "a1_crossroads",
+     "Set out for the Gloamwood."
+    ],
+    [
+     "a1_edge",
+     "Sneak around them. \ud83c\udfb2 Stealth +5 \u00b7 DC 12"
+    ],
+    [
+     "a1_trail",
+     "Follow the howling north."
+    ],
+    [
+     "a1_wolves",
+     "Draw steel and fight."
+    ],
+    [
+     "a1_ko_wolves",
+     "Continue"
+    ],
+    [
+     "a1_sela",
+     "\"Walk with us, Sela. We want the same thing.\""
+    ],
+    [
+     "a1_camp",
+     "Sit with Sela."
+    ],
+    [
+     "a1_camp_sela",
+     "\"The boy comes first. Then the dryad.\""
+    ],
+    [
+     "a1_camp",
+     "Get some sleep."
+    ],
+    [
+     "a1_bridge",
+     "Ask Sela for another way."
+    ],
+    [
+     "a1_sela_path",
+     "Continue"
+    ],
+    [
+     "a1_approach",
+     "Sneak to the cage and free Tam. \ud83c\udfb2 Stealth +5 \u00b7 DC 13"
+    ],
+    [
+     "a1_free_tam",
+     "Try to talk your way out now that Tam is safe."
+    ],
+    [
+     "a1_parley",
+     "Agree. Give her a memory."
+    ]
+   ],
+   "companions": "{\"sela\":{\"id\":\"sela\",\"approval\":-1,\"inParty\":true,\"met\":true,\"char\":{\"id\":\"sela\",\"name\":\"Sela Windmere\",\"race\":\"elf\",\"cls\":\"ranger\",\"background\":\"hearthborn\",\"portrait\":\"portrait_ranger\",\"level\":2,\"xp\":0,\"base\":{\"str\":11,\"dex\":15,\"con\":13,\"int\":10,\"wis\":14,\"cha\":9},\"scores\":{\"str\":11,\"dex\":17,\"con\":"
+  }
+ ],
+ "name": "r12_elf_ranger_quiet_verify",
+ "errors": [],
+ "issues": [],
+ "noops": {},
+ "events": [
+  "created Taren Windfall Elf Ranger lvl 1",
+  "start tale Gloamwood lvl 1 hp 11",
+  "drinks potion at 2 / 11",
+  "fight over: \ud83d\udc80 Defeated... Continue \u203a hp 4 / 11",
+  "camps at 4 / 11",
+  "ENDING {'ending': \"The Hag's Bargain\", 'tone': 'BITTERSWEET', 'node': 'a1_end_bargain', 'steps': 21, 'deaths': 0, 'level': 2, 'gold': 72, 'fights': 1}"
+ ]
+}

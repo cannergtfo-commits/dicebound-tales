@@ -41,3 +41,15 @@ describe('saves & persona', () => {
     for (const k of needed) expect(lines[k]?.length ?? 0, k).toBeGreaterThan(0);
   });
 });
+
+describe('QA 1.1.1 balance guard', () => {
+  it('a quiet route still reaches Mother Thornskin at level 2 or higher', async () => {
+    const { enterNode } = await import('../src/engine/story');
+    const s = beginCampaign(createCharacter({ name: 'Q', race: 'elf', cls: 'ranger', background: 'soldier', portrait: '', base: assignByPriority(STANDARD_ARRAY, 'ranger') }));
+    startAdventure(s, 'gloamwood', []);
+    expect(s.hero.level).toBe(1);
+    enterNode(s, 'a1_approach', []);
+    expect(s.hero.level).toBeGreaterThanOrEqual(2);
+    expect(s.hero.hp).toBe(s.hero.maxHp);
+  });
+});

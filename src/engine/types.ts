@@ -60,6 +60,7 @@ export type Effect = {
   set?: string; unset?: string;
   item?: string; qty?: number; removeItem?: string;
   gold?: number; xp?: number;
+  minLevel?: number; // catch-up: raise the hero to at least this level (quiet/clever paths that skipped fights)
   heal?: number | 'full'; damage?: string; // dice expr
   approve?: { id: string; n: number };
   attitude?: { npc: string; n: number };
@@ -161,6 +162,7 @@ export interface CombatantRef {
   hp: number; maxHp: number; ac: number; init: number;
   conditions: Condition[];
   recharge?: Record<string, boolean>;
+  uses?: Record<string, number>; // limited monster attacks used this fight (MonsterAttack.perFight)
   down?: boolean; fled?: boolean;
 }
 
@@ -211,7 +213,7 @@ export interface GameState {
   /** Redo charges (0..2). */
   redo?: number;
   /** Snapshot taken just before the last choice / combat turn; restored by a Redo. */
-  redoPoint?: { snap: string; label: string; at: number };
+  redoPoint?: { snap: string; label: string; at: number; restored?: boolean }; // restored: we're standing on this point after a rewind
   /** Set when the hero has died; the UI shows the death screen until a Redo or the archive. */
   dead?: DeathInfo;
 }
