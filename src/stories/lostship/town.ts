@@ -1,8 +1,8 @@
 import type { StoryNode } from '../../engine/types';
+import { add, k } from './util';
 
 // The Sleeping Star, part 1: Emberhollow (Thalorin). Hiring, rumors, favors, shopping, the East Gate.
 // Ship state counters: a5_food, a5_parts, a5_potions, a5_cargo, a5_hull, a5_power (see engine/ship.ts).
-const add = (key: string, n = 1) => ({ add: { key: 'a5_' + key, n } });
 
 export const town: StoryNode[] = [
   {
@@ -261,7 +261,7 @@ export const town: StoryNode[] = [
       { text: '"I\'ll bring Wynn home. I swear it."', effects: [{ set: 'a5_wynn_quest' }, { attitude: { npc: 'ashby', n: 1 } }], goto: 'a5_ashby_promise' },
       { text: 'Notice her cough, and the shake in her hands.', if: { notFlag: 'a5_ashby_healed' }, check: { skill: 'medicine', dc: 11, success: 'a5_ashby_healed', fail: 'a5_ashby' } },
       { text: '"What did you see the night the star fell?"', if: { notFlag: 'a5_ashby_star' }, goto: 'a5_ashby_star' },
-      { text: '"Goblins don\'t keep children long. I\'m sorry, but he\'s probably gone."', effects: [{ set: 'a5_ashby_cruel' }, { set: 'a5_ashby_done' }, { attitude: { npc: 'ashby', n: -2 } }, { approve: { id: 'kestra', n: -1 } }], goto: 'a5_ashby_cruel' },
+      { text: '"Goblins don\'t keep children long. I\'m sorry, but he\'s probably gone."', effects: [{ set: 'a5_ashby_cruel' }, { set: 'a5_ashby_done' }, { attitude: { npc: 'ashby', n: -2 } }, ...k(-1)], goto: 'a5_ashby_cruel' },
       { text: 'Leave quietly.', effects: [{ set: 'a5_ashby_done' }], goto: 'a5_square' },
     ],
   },

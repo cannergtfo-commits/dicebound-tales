@@ -1,7 +1,7 @@
 import type { StoryNode } from '../../engine/types';
+import { add, k } from './util';
 
 // The Sleeping Star, part 2: three ways east (East Road, Silverrun river, Starfall Meadow), and the goblin cage.
-const add = (key: string, n = 1) => ({ add: { key: 'a5_' + key, n } });
 
 export const routes: StoryNode[] = [
   // ---------------- East Road ----------------
@@ -13,9 +13,9 @@ export const routes: StoryNode[] = [
     ],
     variants: [{ if: { flag: 'a5_mags_with' }, text: 'Mags is already kneeling by the merchant, her pencils forgotten.' }],
     choices: [
-      { text: 'Free the merchant and tend her leg.', check: { skill: 'medicine', dc: 12, success: 'a5_road_gessa_ok', fail: 'a5_road_gessa_bad' }, effects: [{ approve: { id: 'kestra', n: 1 } }] },
+      { text: 'Free the merchant and tend her leg.', check: { skill: 'medicine', dc: 12, success: 'a5_road_gessa_ok', fail: 'a5_road_gessa_bad' }, effects: [...k(1)] },
       { text: 'Search what\'s left of the wagon.', check: { skill: 'investigation', dc: 11, success: 'a5_road_loot', fail: 'a5_road_noise' } },
-      { text: 'Leave her. Follow the tracks while they\'re fresh.', effects: [{ approve: { id: 'kestra', n: -1 } }, { consequence: 'You left a wounded merchant in a ditch on the East Road.' }], goto: 'a5_road_ambush' },
+      { text: 'Leave her. Follow the tracks while they\'re fresh.', effects: [...k(-1), { consequence: 'You left a wounded merchant in a ditch on the East Road.' }], goto: 'a5_road_ambush' },
     ],
   },
   {
@@ -72,10 +72,10 @@ export const routes: StoryNode[] = [
     id: 'a5_snik', scene: 'scene_gloamwood', title: 'Snik',
     text: ['Snik is maybe three feet of nerves and ears. He watches your weapon the way a mouse watches a cat\'s tail.'],
     choices: [
-      { text: 'Bandage his arm and ask him nicely about the camp.', effects: [{ approve: { id: 'kestra', n: 1 } }], check: { skill: 'persuasion', dc: 11, success: 'a5_snik_talks', fail: 'a5_snik_silent' } },
+      { text: 'Bandage his arm and ask him nicely about the camp.', effects: [...k(1)], check: { skill: 'persuasion', dc: 11, success: 'a5_snik_talks', fail: 'a5_snik_silent' } },
       { text: 'Put a blade to his throat and ask.', check: { skill: 'intimidation', dc: 12, success: 'a5_snik_scared', fail: 'a5_snik_silent' } },
       { text: 'Let him run. Goblins are people too, sort of.', effects: [{ set: 'a5_camp_alert' }], goto: 'a5_snik_free' },
-      { text: 'Finish him. He\'d have done the same.', effects: [{ set: 'a5_snik_dead' }, { approve: { id: 'kestra', n: -1 } }, { consequence: 'You killed a goblin who had surrendered.' }], goto: 'a5_road2' },
+      { text: 'Finish him. He\'d have done the same.', effects: [{ set: 'a5_snik_dead' }, ...k(-1), { consequence: 'You killed a goblin who had surrendered.' }], goto: 'a5_road2' },
     ],
   },
   {
@@ -323,7 +323,7 @@ export const routes: StoryNode[] = [
   {
     id: 'a5_meadow_worg', scene: 'scene_whisperwood',
     text: ['The worg eats the ration in one gulp, looks at you, looks at the goblin who has been starving it, and makes a decision. The goblin runs screaming into the Hushwood with the worg loping happily after him. You inherit the sack of shards.'],
-    onEnter: [add('parts'), { xp: 75 }, { approve: { id: 'kestra', n: 1 } }],
+    onEnter: [add('parts'), { xp: 75 }, ...k(1)],
     next: 'a5_hushwood_edge',
   },
   {
@@ -358,7 +358,7 @@ export const routes: StoryNode[] = [
     id: 'a5_escape', scene: 'scene_warrens', title: 'Out of the Cage',
     text: ['In the noise and confusion you grab your gear and run. Wynn is rattling his cage door. Goblins are already shouting.'],
     choices: [
-      { text: 'Break Wynn out and take him with you.', effects: [{ set: 'a5_wynn_freed' }, { approve: { id: 'kestra', n: 1 } }], goto: 'a5_escape_wynn' },
+      { text: 'Break Wynn out and take him with you.', effects: [{ set: 'a5_wynn_freed' }, ...k(1)], goto: 'a5_escape_wynn' },
       { text: 'No time. Run, and come back for him.', goto: 'a5_hush_crossing' },
     ],
   },

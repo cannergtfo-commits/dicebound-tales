@@ -6,8 +6,8 @@ Rules: commit to local main after each stage, stage only our own files, never pu
 Do not touch the other agent's uncommitted android/ changes (build.gradle x2, MainActivity.java).
 
 ## Stages
-- [ ] (a) engine hooks + story skeleton + Emberhollow/pre-ship nodes
-- [ ] (b) elf companion + recruitment
+- [x] (a) engine hooks + story skeleton + Emberhollow/pre-ship nodes
+- [x] (b) elf companion + recruitment
 - [ ] (c) ship + departure outcomes (ship state persisted)
 - [ ] (d) planet hub + stubs
 - [ ] (e) art
@@ -16,3 +16,4 @@ Do not touch the other agent's uncommitted android/ changes (build.gradle x2, Ma
 ## Log
 - Dec 05 17:44 PST: started; main at c34ae32, no arc files existed.
 - Dec 05 PST: stage (a) done. Engine hooks (ship state, `add`/`ship` effects, `ship` cond, cliffhanger endings, levelHint/requires on tales), Kestra/monster/item defs, and 128 pre-ship nodes in src/stories/lostship/{town,routes,hushwood}.ts. Sim: 128/128 nodes, no stuck states. Known gaps: scene_hushwood + new foe art (stage e), ship endings (stage c; a5_ship_found is a placeholder).
+- Dec 05 PST: stage (b) done. Kestra Thornvale meeting/glade/compass/Trial of Three Arrows in src/stories/lostship/kestra.ts; per-run a5_respect/a5_scorn counters (util.ts k()). Join needs compass returned + respect>=3 + scorn<3 + 2/3 trial arrows; keeping the compass, scorn>=3 or failing the trial sets a5_kestra_gone. Sim: 150/150 nodes.

@@ -1,8 +1,8 @@
 import type { StoryNode } from '../../engine/types';
+import { add, k } from './util';
 
 // The Sleeping Star, part 3: the Hushwood. The crossing hub, the Rustgut camp at the Split Oak,
 // Kragg's lair in Rotroot Hollow, and the search for the ship.
-const add = (key: string, n = 1) => ({ add: { key: 'a5_' + key, n } });
 
 export const hushwood: StoryNode[] = [
   {
@@ -28,12 +28,6 @@ export const hushwood: StoryNode[] = [
     next: 'a5_hush_meet',
   },
   {
-    // Stage (b) turns this into Kestra's first meeting.
-    id: 'a5_hush_meet', scene: 'scene_hushwood',
-    text: ['An arrow thunks into the tree beside your head, close enough to part your hair. When you look up, there is nobody there.'],
-    next: 'a5_hush_crossing',
-  },
-  {
     id: 'a5_hush_crossing', scene: 'scene_hushwood', title: 'The White Stones',
     text: [
       'A ring of white standing stones marks a crossing of three deer-paths. It is the only place in the Hushwood where birds sing.',
@@ -43,9 +37,13 @@ export const hushwood: StoryNode[] = [
       { if: { flag: 'a5_camp_done' }, text: 'The smoke over the Split Oak has thinned. The goblins there have bigger problems now, mostly you.' },
       { if: { flag: 'a5_lair_done' }, text: 'Rotroot Hollow is quiet.' },
     ],
+    banter: [
+      { who: 'kestra', text: 'The birds sing here because the stones are older than the goblins. Older than my family. Don\'t touch them with your boots.' },
+    ],
     choices: [
       { text: 'Scout the goblin camp at the Split Oak.', if: { notFlag: 'a5_camp_done' }, goto: 'a5_camp' },
       { text: 'Go down into Rotroot Hollow, Kragg\'s lair.', if: { all: [{ notFlag: 'a5_lair_done' }, { any: [{ flag: 'a5_know_lair' }, { flag: 'a5_camp_done' }] }] }, lockedHint: 'You don\'t know where the boss lairs yet', goto: 'a5_lair' },
+      { text: 'Visit Kestra\'s glade past the stones.', if: { all: [{ flag: 'a5_k_met' }, { notFlag: 'a5_kestra_gone' }, { notInParty: 'kestra' }] }, goto: 'a5_kestra_glade' },
       { text: 'Rest a while inside the white stones.', if: { notFlag: 'a5_rested' }, effects: [{ set: 'a5_rested' }, { rest: 'short' }], goto: 'a5_stones_rest' },
       { text: 'Follow the scorched line east to find what fell.', goto: 'a5_ship_search' },
     ],
@@ -135,7 +133,7 @@ export const hushwood: StoryNode[] = [
       'The bracken goes up with a roar. Goblins scatter screaming into the trees. So do deer, birds, and a family of foxes with their fur smoking. By the time the fire burns out against the wet ground, the camp is ash, the iron is slag, and a long black scar runs through the silver trees.',
     ],
     variants: [{ if: { not: { any: [{ flag: 'a5_wynn_freed' }, { flag: 'a5_wynn_home' }] } }, text: 'You find the boy\'s cage open. Small footprints run away into the wood. You hope they kept running.' }],
-    onEnter: [{ set: 'a5_camp_done' }, { set: 'a5_forest_burned' }, { set: 'a5_know_lair' }, { approve: { id: 'kestra', n: -2 }, }, { consequence: 'You set the Hushwood on fire to burn out a goblin camp.' }, { if: { not: { any: [{ flag: 'a5_wynn_freed' }, { flag: 'a5_wynn_home' }] } }, set: 'a5_wynn_lost' }],
+    onEnter: [{ set: 'a5_camp_done' }, { set: 'a5_forest_burned' }, { set: 'a5_know_lair' }, ...k(-2), { consequence: 'You set the Hushwood on fire to burn out a goblin camp.' }, { if: { not: { any: [{ flag: 'a5_wynn_freed' }, { flag: 'a5_wynn_home' }] } }, set: 'a5_wynn_lost' }],
     next: 'a5_hush_crossing',
   },
   {
@@ -145,7 +143,7 @@ export const hushwood: StoryNode[] = [
       '"Gran\'s going to kill me. Then hug me. Then kill me again."',
     ],
     choices: [
-      { text: '"Go home to your grandmother. Here\'s the way back."', effects: [{ set: 'a5_wynn_home' }, { unset: 'a5_wynn_freed' }, { xp: 50 }, { consequence: 'You sent Wynn Ashby home to his grandmother.' }, { approve: { id: 'kestra', n: 1 } }], goto: 'a5_wynn_home' },
+      { text: '"Go home to your grandmother. Here\'s the way back."', effects: [{ set: 'a5_wynn_home' }, { unset: 'a5_wynn_freed' }, { xp: 50 }, { consequence: 'You sent Wynn Ashby home to his grandmother.' }, ...k(1)], goto: 'a5_wynn_home' },
       { text: '"Stay with me. If that ship is real, she\'ll need a cabin boy."', effects: [{ set: 'a5_wynn_with' }], goto: 'a5_wynn_stays' },
     ],
   },
@@ -165,6 +163,7 @@ export const hushwood: StoryNode[] = [
   // ---------------- Rotroot Hollow ----------------
   {
     id: 'a5_lair', scene: 'scene_lair', title: 'Rotroot Hollow',
+    banter: [{ who: 'kestra', text: 'That bell on the trophy pole is from the shrine at Ferngate. I want it back too. Not for me. For the shrine.' }],
     text: [
       'The dead tree is the size of a keep. Its roots plunge into a hollow where a cave mouth gapes, hung with goblin trophies: kettles, shovel blades, a church bell. Two hobgoblins guard it, leaning on spears, bored.',
     ],
@@ -264,6 +263,7 @@ export const hushwood: StoryNode[] = [
   },
   {
     id: 'a5_kragg_won', scene: 'scene_lair', title: 'The Hollow Is Yours',
+    banter: [{ who: 'kestra', text: 'Six months I hunted him. Six months. And you just... walk in.' }, { who: 'kestra', text: '...Good work. I mean it. Don\'t look at me like that.' }],
     text: ['Kragg Hollowjaw falls like a tree, and the throne of shields collapses under him. The surviving goblins flee squealing. You take the glowing compass from his neck and the warm blue heart-stone from its stand. Behind the throne is the tribe\'s hoard: coins, copper, and good steel.'],
     onEnter: [{ item: 'starcompass' }, { item: 'skyheart' }, { gold: 40 }, add('parts'), add('cargo', 20), { set: 'a5_lair_done' }, { set: 'a5_kragg_dead' }, { consequence: 'You killed Kragg Hollowjaw, chief of the Rustgut goblins.' }],
     next: 'a5_hush_crossing',
@@ -272,10 +272,12 @@ export const hushwood: StoryNode[] = [
   // ---------------- Finding the ship ----------------
   {
     id: 'a5_ship_search', scene: 'scene_hushwood', title: 'The Scorched Line',
+    banter: [{ who: 'kestra', text: 'Mother\'s compass is pulling so hard I can feel it in my teeth. We\'re close.', if: { flag: 'a5_k_returned' } }],
     text: ['The scorched line runs east through the silver trees, but the forest has started healing over it: new growth, fallen trunks, ferns as tall as you. The trail comes and goes.'],
     choices: [
+      { text: 'Let Kestra lead.', if: { inParty: 'kestra' }, goto: 'a5_ship_found' },
       { text: 'Follow the compass needle.', if: { item: 'starcompass' }, lockedHint: 'Needs a compass that points at the ship', goto: 'a5_ship_found' },
-      { text: 'Trust what you saw in the meadow, or in Tib\'s journal.', if: { any: [{ flag: 'a5_vision' }, { flag: 'a5_tib_journal' }] }, lockedHint: 'You have no vision or map of the place', check: { skill: 'survival', dc: 12, adv: { flag: 'a5_vision' }, advNote: 'You have seen it from above', success: 'a5_ship_found', fail: 'a5_lost_woods' } },
+      { text: 'Trust what you know: the meadow vision, Tib\'s journal, or Kestra\'s directions.', if: { any: [{ flag: 'a5_vision' }, { flag: 'a5_tib_journal' }, { flag: 'a5_k_directions' }] }, lockedHint: 'You have no vision or map of the place', check: { skill: 'survival', dc: 12, adv: { any: [{ flag: 'a5_vision' }, { flag: 'a5_k_directions' }] }, advNote: 'You know the way', success: 'a5_ship_found', fail: 'a5_lost_woods' } },
       { text: 'Follow the goblin iron-carriers\' trail.', if: { any: [{ flag: 'a5_know_camp' }, { flag: 'a5_camp_done' }] }, lockedHint: 'You don\'t know their routes', effects: [{ set: 'a5_goblins_at_ship' }], goto: 'a5_ship_found' },
       { text: 'Push on by instinct.', check: { skill: 'survival', dc: 15, success: 'a5_ship_found', fail: 'a5_lost_woods' } },
       { text: 'Go back to the white stones.', goto: 'a5_hush_crossing' },
