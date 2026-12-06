@@ -4,5 +4,6 @@ import { redclaw } from './redclaw';
 import { drakenspire } from './drakenspire';
 import { ilsavel } from './ilsavel';
 import { lostship } from './lostship';
-export const ADVENTURES: Adventure[] = [gloamwood, redclaw, drakenspire, ilsavel, lostship];
+import { starward } from './starward';
+export const ADVENTURES: Adventure[] = [gloamwood, redclaw, drakenspire, ilsavel, lostship, starward];
 export { MISSIONS, BANDS, bandFor } from './missions';
