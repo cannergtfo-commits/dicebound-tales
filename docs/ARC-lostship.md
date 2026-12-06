@@ -11,7 +11,7 @@ Do not touch the other agent's uncommitted android/ changes (build.gradle x2, Ma
 - [x] (c) ship + departure outcomes (ship state persisted)
 - [x] (d) planet hub + stubs
 - [x] (e) art
-- [ ] (f) tests, playtests, version 1.2.0 (versionCode 6), APK
+- [x] (f) tests, playtests, version 1.2.0 (versionCode 6), APK
 
 ## Log
 - Dec 05 17:44 PST: started; main at c34ae32, no arc files existed.
@@ -22,3 +22,4 @@ Do not touch the other agent's uncommitted android/ changes (build.gradle x2, Ma
 - Dec 05 PST: stage (e) done. New painterly WebP art: comp_kestra (480x640), foe_hobgoblin/foe_kragg/foe_hullwarden (640x640), scene_hushwood/ship/ship_inside/starchart/veridane/korrath/ember/hollowmere (1024x576). No Lyra in any. verify:stories ALL GOOD; vitest 147/147.
 - Dec 05 PST: stage (f) part 1: tests/lostship.test.ts (20 tests: recruitment gating, ship persistence, departures, Kestra falling, death/defeat, Starward order-independence + lock + cliffhangers, Lyra lines lint). vitest 167/167.
 - Dec 05 PST: stage (f) part 2: version 1.2.0 (package.json, About, README changelog; android/app/build.gradle versionCode 6/versionName 1.2.0 committed as a version-only change, the other agent's uncommitted signing/SDK edits left unstaged). Playtests (scripts/qa/arc_lostship.py, 390x844): recruit+triumph, failed trial+stranded, death vs Kragg, Starward. Fixes: hobgoblin name clipped in combat -> 'Hobgoblin'; raw reputation ids (mags/brannoc/ashby/corra) and raw world keys (ysolde, planet_*) on endings now labelled; cliffhanger endings say 'To be continued'.
+- Dec 05 18:24 PST: APK built with npm run apk (other agent's SDK 36 changes did not break it): release-apk/DiceboundTales-debug.apk, versionCode 6 / 1.2.0, v2-signed. Not pushed or published.
