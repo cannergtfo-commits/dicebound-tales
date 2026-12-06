@@ -199,6 +199,12 @@ export function applyEffects(s: GameState, effects: Effect[] | undefined, ev: Fx
     if (e.ship) { s.ship = shipFromTale(s, e.ship.status, e.ship.outcome); s.world.ship = e.ship.status; log(s, `The ship: ${e.ship.status}.`, 'system'); }
     if (e.join) joinCompanion(s, e.join, ev);
     if (e.leave) leaveCompanion(s, e.leave, ev, false);
+    if (e.fall && s.companions[e.fall]) {
+      const c = s.companions[e.fall]; const nm = COMPANIONS[e.fall]?.name ?? e.fall;
+      c.inParty = false; c.left = true; s.flags['fallen_' + e.fall] = true;
+      ev.push({ type: 'toast', text: `${nm} has fallen`, kind: 'bad' });
+      log(s, `${nm} fell.`, 'party'); s.consequences.push(`${nm} gave everything for the party.`);
+    }
     if (e.condition) { s.hero.conditions.push({ id: e.condition, rounds: 3 }); ev.push({ type: 'toast', text: `Condition: ${e.condition}`, kind: 'cond' }); }
     if (e.rest === 'short') { for (const ch of party(s)) { const before = ch.hp; shortRest(ch); if (ch.hp > before) ev.push({ type: 'heal', target: ch.id, amount: ch.hp - before, hpAfter: ch.hp }); } ev.push({ type: 'toast', text: '🔥 Short rest: HP and some abilities restored', kind: 'info' }); log(s, 'The party took a short rest.', 'system'); }
     if (e.rest === 'long') { for (const ch of party(s)) { const before = ch.hp; longRest(ch); if (ch.hp > before) ev.push({ type: 'heal', target: ch.id, amount: ch.hp - before, hpAfter: ch.hp }); } ev.push({ type: 'toast', text: '🌙 Long rest: fully restored', kind: 'info' }); log(s, 'The party took a long rest.', 'system'); }

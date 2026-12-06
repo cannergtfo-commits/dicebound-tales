@@ -45,7 +45,7 @@ export const hushwood: StoryNode[] = [
       { text: 'Go down into Rotroot Hollow, Kragg\'s lair.', if: { all: [{ notFlag: 'a5_lair_done' }, { any: [{ flag: 'a5_know_lair' }, { flag: 'a5_camp_done' }] }] }, lockedHint: 'You don\'t know where the boss lairs yet', goto: 'a5_lair' },
       { text: 'Visit Kestra\'s glade past the stones.', if: { all: [{ flag: 'a5_k_met' }, { notFlag: 'a5_kestra_gone' }, { notInParty: 'kestra' }] }, goto: 'a5_kestra_glade' },
       { text: 'Rest a while inside the white stones.', if: { notFlag: 'a5_rested' }, effects: [{ set: 'a5_rested' }, { rest: 'short' }], goto: 'a5_stones_rest' },
-      { text: 'Follow the scorched line east to find what fell.', goto: 'a5_ship_search' },
+      { text: 'Follow the scorched line east to find what fell.', if: { any: [{ flag: 'a5_knows_ship' }, { flag: 'a5_vision' }, { flag: 'a5_camp_done' }, { flag: 'a5_lair_done' }, { flag: 'a5_k_directions' }, { flag: 'a5_tib_journal' }] }, lockedHint: 'You don\'t know where it came down yet', goto: 'a5_ship_search' },
     ],
   },
   {
@@ -316,13 +316,5 @@ export const hushwood: StoryNode[] = [
       'Years later, a cartographer from Emberhollow draws a map of the deep Hushwood, and in its very center, where the silver trees are tallest, she writes a small note: "Somebody\'s camp. Old. Nobody came back for it."',
     ],
     ending: { id: 'lost', title: 'Where the Maps Go Blank', tone: 'dark' },
-  },
-  {
-    // Stage (c) replaces this with the ship itself.
-    id: 'a5_ship_found', scene: 'scene_hushwood', title: 'The Lantern',
-    text: [
-      'The roots part, and there she is. A ship, long as a street, dark and smooth as a river stone, lying in a hollow where the Hushwood has grown over her like a blanket. Silver roots wrap her hull. Letters run along her side in a script you shouldn\'t be able to read, and somehow can: LANTERN OF THE LONG DARK.',
-    ],
-    ending: { id: 'found', title: 'The Sleeping Star', tone: 'good' },
   },
 ];

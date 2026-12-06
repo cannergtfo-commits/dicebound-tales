@@ -27,7 +27,9 @@ export function supplyScore(s: GameState) { return c(s, 'food') + c(s, 'parts') 
 const word = (n: number, w: [string, string, string, string]) => (n <= 0 ? w[0] : n === 1 ? w[1] : n <= 3 ? w[2] : w[3]);
 /** Plain-language summary for story text ({ship}) and the ending card. Uses the saved ship, or the tale's live state. */
 export function shipLines(s: GameState): string[] {
-  const sh = s.ship ?? shipFromTale(s, 'launched', '');
+  // During The Sleeping Star (before departure) show the live state, not a ship saved by an earlier run.
+  const live = s.adventure === 'lostship' && !s.flags.a5_departed;
+  const sh = (!live && s.ship) || shipFromTale(s, 'launched', '');
   const hull = ['falling apart', 'patched and groaning', 'sound enough', 'sound and sealed', 'strong', 'gleaming'][sh.hull] ?? 'strong';
   const power = ['dark', 'flickering', 'humming steadily', 'singing'][sh.power] ?? 'singing';
   const out = [`Hull: ${hull}. Heart-engine: ${power}.`];

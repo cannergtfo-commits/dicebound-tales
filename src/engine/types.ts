@@ -70,6 +70,7 @@ export type Effect = {
   add?: { key: string; n: number }; // counter += n (may be negative; never below 0)
   ship?: { status: ShipStatus; outcome: string }; // record the star-ship for later tales (engine/ship.ts)
   join?: string; leave?: string;
+  fall?: string; // a companion dies in the story: leaves the party for good (never rejoins)
   condition?: ConditionId;
   rest?: 'short' | 'long';
   consequence?: string; // recorded for summary

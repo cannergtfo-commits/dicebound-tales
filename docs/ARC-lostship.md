@@ -8,7 +8,7 @@ Do not touch the other agent's uncommitted android/ changes (build.gradle x2, Ma
 ## Stages
 - [x] (a) engine hooks + story skeleton + Emberhollow/pre-ship nodes
 - [x] (b) elf companion + recruitment
-- [ ] (c) ship + departure outcomes (ship state persisted)
+- [x] (c) ship + departure outcomes (ship state persisted)
 - [ ] (d) planet hub + stubs
 - [ ] (e) art
 - [ ] (f) tests, playtests, version 1.2.0 (versionCode 6), APK
@@ -17,3 +17,4 @@ Do not touch the other agent's uncommitted android/ changes (build.gradle x2, Ma
 - Dec 05 17:44 PST: started; main at c34ae32, no arc files existed.
 - Dec 05 PST: stage (a) done. Engine hooks (ship state, `add`/`ship` effects, `ship` cond, cliffhanger endings, levelHint/requires on tales), Kestra/monster/item defs, and 128 pre-ship nodes in src/stories/lostship/{town,routes,hushwood}.ts. Sim: 128/128 nodes, no stuck states. Known gaps: scene_hushwood + new foe art (stage e), ship endings (stage c; a5_ship_found is a placeholder).
 - Dec 05 PST: stage (b) done. Kestra Thornvale meeting/glade/compass/Trial of Three Arrows in src/stories/lostship/kestra.ts; per-run a5_respect/a5_scorn counters (util.ts k()). Join needs compass returned + respect>=3 + scorn<3 + 2/3 trial arrows; keeping the compass, scorn>=3 or failing the trial sets a5_kestra_gone. Sim: 150/150 nodes.
+- Dec 05 PST: stage (c) done. src/stories/lostship/ship.ts: hatch, bridge (Kestra's mother Ysolde alive among the stars), heart-engine (heart-stone/star-shard/Brannoc/siphon the tree), Hullwarden hold, infirmary, hull patching, crew, Kragg's siege, Kestra holding the door. Departure endings record GameState.ship: triumph, good, embers, kestra (she falls), stranded, ashes (lost), empty-handed; plus captured/lost-in-woods. New 'fall' effect. Sim 2000 runs: 200/200 nodes, all 9 endings (rarest: kestra 12).

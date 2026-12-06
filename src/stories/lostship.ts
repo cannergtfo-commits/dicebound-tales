@@ -3,6 +3,7 @@ import { town } from './lostship/town';
 import { routes } from './lostship/routes';
 import { hushwood } from './lostship/hushwood';
 import { kestraNodes } from './lostship/kestra';
+import { shipNodes } from './lostship/ship';
 
 // Adventure 5. Original story set in Thalorin: from Emberhollow, across Starfall Meadow, into the Hushwood,
 // where a star-faring ship lies asleep. The ship you leave with (supplies, crew, companions) is saved
@@ -17,5 +18,5 @@ export const lostship: Adventure = {
   start: 'a5_start',
   resetPrefix: 'a5_',
   kind: 'tale',
-  nodes: [...town, ...routes, ...hushwood, ...kestraNodes],
+  nodes: [...town, ...routes, ...hushwood, ...kestraNodes, ...shipNodes],
 };
