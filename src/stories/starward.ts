@@ -60,9 +60,9 @@ const PLANETS: Planet[] = [
       'Under the ice, very deep, there are lights. They are moving.',
     ],
     ways: [
-      ['Land at the frozen city on the horizon.', 'a6_hollow_city', 'The city is perfect and empty, every street and window rimed in frost. In the central square stand ten thousand statues of ice, all looking up at the sky. All looking at you. One of them, very slowly, turns its head.'],
-      ['Cut down through the ice toward the lights.', 'a6_hollow_dig', 'Three days of cutting brings you to a hollow under the ice, warm and green, where a garden grows around a sleeping figure on a stone bed. She has silver hair and an old navigator\'s coat, and a compass in her hand, and she is breathing.'],
-      ['Ask the Lantern why she is afraid.', 'a6_hollow_ask', '"This is where the Long Dark began," the ship says, very quietly. "This is where my first crew went down into the ice, and did not come back up. I should not have brought you here. I am sorry. I could not help it. Something is calling me."'],
+      ['Land at the frozen city on the horizon.', 'a6_hollowmere_city', 'The city is perfect and empty, every street and window rimed in frost. In the central square stand ten thousand statues of ice, all looking up at the sky. All looking at you. One of them, very slowly, turns its head.'],
+      ['Cut down through the ice toward the lights.', 'a6_hollowmere_dig', 'Three days of cutting brings you to a hollow under the ice, warm and green, where a garden grows around a sleeping figure on a stone bed. She has silver hair and an old navigator\'s coat, and a compass in her hand, and she is breathing.'],
+      ['Ask the Lantern why she is afraid.', 'a6_hollowmere_ask', '"This is where the Long Dark began," the ship says, very quietly. "This is where my first crew went down into the ice, and did not come back up. I should not have brought you here. I am sorry. I could not help it. Something is calling me."'],
     ],
     acts: { bold: 'You crunch out onto the ice and shout. The sound goes out across the dead world and does not come back. Then, far away, something under the ice knocks three times.', careful: 'You tread softly and speak in whispers. The cold creeps through your boots. Frost writes words on the Lantern\'s hull while you watch: STAY. STAY. STAY.', talk: 'You kneel and lay your palm flat on the ice and speak to whatever is listening below. The lights beneath you gather, slowly, like fish to a hand. They are listening.' },
     tbc: 'Something in the ice of Hollowmere has noticed you.',
