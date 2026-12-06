@@ -6,11 +6,13 @@ Download the latest APK from [Releases](https://github.com/cannergtfo-commits/di
 
 ## Features
 
-- **Four branching tales** with choices that matter, companions who can join you, and multiple endings:
+- **Six branching tales** with choices that matter, companions who can join you, and multiple endings. Each shows a suggested level:
   - *The Gloamwood Bargain*
   - *Red Claw's Due*
   - *The Ascent of Drakenspire*
   - *The Nine Falls of Ilsavel* — a mountain elven kingdom, political, stealth, and fight paths, and a day clock
+  - *The Sleeping Star* — from Emberhollow into the silent Hushwood, goblins, a hard-won elf companion, and an abandoned star-ship
+  - *Starward: The Lantern's Chart* — fly the ship you launched to four worlds in any order (first chapters; to be continued)
 - **Hero profile** saved on the device. One hero carries level (cap 10), XP, gold, and gear across tales, guild missions, and the shop.
 - **Guild missions** that rotate daily, scaled to your level, with gold, items, and XP rewards.
 - **SRD 5.1 rules**: ability checks, attacks, damage, death saves, and a character sheet with skills and inventory.
@@ -51,6 +53,14 @@ Saves stay on the device (local storage). Uninstalling the app removes them.
 
 
 ## Changelog
+
+### 1.2.0 — December 5, 2026 (not yet released)
+
+- New tale, **The Sleeping Star** (suggested Lv 2–4). Set out from Emberhollow by the East Road, the Silverrun or across Starfall Meadow; fight or outwit the Rustgut goblins, loot their camp and their chief's lair, and talk your way through the locals, whose favors and grudges change what happens later. Deep in the Hushwood lies an abandoned star-ship, the Lantern. Wake her heart, patch her hull, stock her hold and sign on a crew, then leave with whatever you managed to gather. There are seven different departures, from a triumphant launch to a burned wreck. You can also be captured, get lost, or die.
+- New companion, **Kestra Thornvale**, a proud wood-elf huntress and a strong archer. She is hard to win over: earn her respect, bring back her mother's compass, and pass her Trial of Three Arrows. Lie to her, cross her, or fail the trial and she's gone.
+- New tale, **Starward: The Lantern's Chart**. It opens once you have launched the Lantern and remembers the supplies and crew you left with. Four worlds, each marked with a suggested level (Lv 3–4, 5–6, 7–8, 9–10). Visit them in any order; none get harder or easier because of the order. Each world's first chapter ends on "to be continued".
+- Tale select now shows each tale's suggested level range.
+- New art: Kestra's portrait, the Lantern inside and out, the Hushwood, four planets, and three new foes (Rustgut hobgoblin, Kragg Hollowjaw, the Hullwarden).
 
 ### 1.1.3 — November 28, 2026 (not yet released)
 

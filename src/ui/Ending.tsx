@@ -11,6 +11,11 @@ const WORLD: Record<string, Record<string, [string, string]>> = {
   dragon: { ally: ['🐉', 'Cindermaw is an ally'], truce: ['🐉', 'Truce with Cindermaw'], slain: ['🗡', 'Cindermaw slain'], tribute: ['💰', 'Tribute paid to Cindermaw'], leashed: ['⛓', 'Cindermaw leashed'], raging: ['🔥', 'Cindermaw rages on'] },
   ilsavel: { saved: ['🌊', 'Ilsavel saved in silence'], redeemed: ['🕯', 'Ilsavel saved; its lord redeemed'], justice: ['⚖', 'Ilsavel saved by stern justice'], defended: ['🛡', 'Ilsavel held its gates'], puppet: ['🎭', 'A goblin rules Ilsavel'], burned: ['🔥', 'Ilsavel was sacked'], exiled: ['⛓', 'You are exiled from Ilsavel'], fallen: ['💀', 'You fell in Ilsavel'] },
   ship: { launched: ['🚀', 'The Lantern flies'], stranded: ['🌲', 'The Lantern sleeps in the Hushwood'], lost: ['🔥', 'The Lantern was lost'] },
+  ysolde: { alive: ['✨', 'Ysolde Thornvale lives, somewhere among the stars'] },
+  planet_veridane: { visited: ['🪐', 'You have set foot on Veridane'] },
+  planet_korrath: { visited: ['🌊', 'You have sailed Korrath Deep'] },
+  planet_ember: { visited: ['🌋', 'You have seen the Ember Reach'] },
+  planet_hollowmere: { visited: ['❄', 'You have walked on Hollowmere'] },
   morvaine: { imprisoned: ['🔒', 'Morvaine imprisoned'], redeemed: ['🕯', 'Morvaine tends the graves'], executed: ['⚖', 'Morvaine executed'], fled: ['🌫', 'Morvaine vanished'], regent: ['👑', 'Morvaine rules as regent'] },
 };
 export function worldLines(s: GameState): [string, string][] {
@@ -47,7 +52,7 @@ export function EndingCard({ s, node, onNext, onTitle }: { s: GameState; node: S
   const newConseq = s.consequences.slice(s.counters.conseqStart ?? 0);
   return (
     <div className={`ending-card tone-${e.tone}`} data-testid="ending">
-      <div className="ending-tone">{TONE[e.tone]}</div>
+      <div className="ending-tone">{e.cliffhanger ? 'To be continued' : TONE[e.tone]}</div>
       <h2>{e.title}</h2>
       <p className="small">{a.title} · one of {total} endings</p>
       {newConseq.length > 0 && (<><h4>What your choices did</h4><ul className="conseq">{newConseq.slice(-12).map((c, i) => <li key={i}>{c}</li>)}</ul></>)}
