@@ -13,6 +13,7 @@ export const redclaw: Adventure = {
   blurb: 'Grimfang Hold has raised its red banners. Three days until the horde marches on Emberhollow. Prepare, recruit, and strike first.',
   cover: 'scene_grimfang',
   minLevel: 3,
+  levelHint: 'Lv 3–5',
   start: 'a2_intro',
   nodes: [
     {

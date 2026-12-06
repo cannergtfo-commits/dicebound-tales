@@ -2,6 +2,7 @@ import { ADVENTURES } from '../stories';
 import type { GameApi } from './App';
 import { art } from './common';
 import { startAdventure } from '../engine/story';
+import { evalCond } from '../engine/state';
 import { CLASSES, RACES } from '../engine/srd';
 import { useState } from 'react';
 import { Panels, type PanelId, PartyStrip } from './Panels';
@@ -24,15 +25,16 @@ export function Select({ api }: { api: GameApi }) {
         {ADVENTURES.map((a, i) => {
           const done = s.completed[a.id];
           const end = done ? a.nodes.find((n) => n.ending?.id === done || n.id === done)?.ending : undefined;
+          const locked = !!a.requires && !evalCond(s, a.requires.if);
           return (
             <div key={a.id} className="adv-card">
               <img src={art(a.cover)} alt="" />
               <div className="adv-body">
-                <span className="adv-num">Tale {i + 1} · Level {a.minLevel}+{a.clock ? ' · ⏳ timed' : ''}</span>
+                <span className="adv-num">Tale {i + 1} · {a.levelHint ? `Suggested ${a.levelHint}` : `Level ${a.minLevel}+`}{a.clock ? ' · ⏳ timed' : ''}</span>
                 <h3>{a.title}</h3>
                 <p>{a.blurb}</p>
                 {end && <span className={`ending-badge tone-${end.tone}`}>Last ending: {end.title}</span>}
-                <button className="btn primary" onClick={() => begin(a.id)}>{done ? 'Play again' : 'Begin'}</button>
+                {locked ? <p className="hint" data-testid={`locked-${a.id}`}>🔒 {a.requires!.hint}</p> : <button className="btn primary" onClick={() => begin(a.id)}>{done ? 'Play again' : 'Begin'}</button>}
               </div>
             </div>
           );

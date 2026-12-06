@@ -8,6 +8,7 @@ import { ADVENTURES, MISSIONS } from '../stories';
 import { rand, d20 } from './dice';
 import { setDmScene } from '../dm/dm';
 import { clearRedoPoint, grantRedo, killHero, markRedoPoint } from './redo';
+import { shipSummary } from './ship';
 
 const extra = new Map<string, Adventure>();
 /** Register extra adventures (missions) so the story engine can run them. */
@@ -26,6 +27,7 @@ export function getNode(advId: string, nodeId: string): StoryNode {
 export function currentNode(s: GameState): StoryNode | undefined { return s.adventure && s.node ? getNode(s.adventure, s.node) : undefined; }
 
 export function fill(s: GameState, t: string): string {
+  if (t.includes('{ship}')) t = t.replace(/\{ship\}/g, shipSummary(s));
   return t.replace(/\{name\}/g, s.hero.name).replace(/\{class\}/g, s.hero.cls).replace(/\{race\}/g, s.hero.race);
 }
 export function nodeText(s: GameState, n: StoryNode): string[] {
@@ -73,7 +75,10 @@ export function enterNode(s: GameState, id: string, ev: FxEvent[]) {
   for (const b of n.banter ?? []) {
     if (s.companions[b.who]?.inParty && evalCond(s, b.if)) ev.push({ type: 'banter', who: b.who, text: fill(s, b.text) });
   }
-  if (n.ending) {
+  if (n.ending && n.ending.cliffhanger) {
+    s.completed[s.adventure!] = n.ending.id;
+    dm(ev, 'endingGood');
+  } else if (n.ending) {
     s.completed[s.adventure!] = n.ending.id;
     const st = stats(s); const eid = `${s.adventure}:${n.ending.id}`;
     const a = adventure(s.adventure!);

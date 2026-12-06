@@ -13,6 +13,7 @@ export const ilsavel: Adventure = {
   blurb: 'High in the Silverspine Mountains, the elven City of Nine Falls prepares for the Moonfall Gala. Someone in its brightest House is raising the dead. Someone much smaller is pulling his strings.',
   cover: 'scene_ilsavel',
   minLevel: 3,
+  levelHint: 'Lv 3–5',
   start: 'a4_intro',
   resetPrefix: 'a4_',
   kind: 'tale',

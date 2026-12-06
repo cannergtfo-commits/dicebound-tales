@@ -73,6 +73,7 @@ export const WEAPONS: Record<string, WeaponDef> = {
   pan: { id: 'pan', name: 'Cast-Iron Pan', dice: '1d6', type: 'bludgeoning', finesse: true },
   // magic
   longsword1: { id: 'longsword1', name: 'Ironhart Longsword +1', dice: '1d8', type: 'slashing', bonus: 1, desc: 'Forged by Borin Ironhart. +1 to hit and damage.' },
+  starbow: { id: 'starbow', name: "Kestra's Starbow +1", dice: '1d8', type: 'piercing', ranged: true, bonus: 1, desc: 'Pale wood strung with something that is not quite silver.' },
   thornbow: { id: 'thornbow', name: 'Thornwood Bow +1', dice: '1d8', type: 'piercing', ranged: true, bonus: 1, desc: 'Living yew that still buds in spring.' },
   emberblade: { id: 'emberblade', name: 'Emberblade', dice: '1d8+1d6', type: 'fire', finesse: true, bonus: 1, desc: 'A dragon-forged blade. +1, deals extra fire.' },
   rapier1: { id: 'rapier1', name: 'Duskfang Rapier +1', dice: '1d8', type: 'piercing', finesse: true, bonus: 1, desc: 'A slim elven blade that never catches the light. +1.' },
@@ -130,6 +131,9 @@ export const ITEMS: Record<string, ItemDef> = {
   heartseed: { id: 'heartseed', name: 'Heart-Seed of the Gloamwood', kind: 'trinket', value: 0, icon: '🌰', desc: 'Pulses like a heartbeat. +1 AC, and the forest knows you.', acBonus: 1 },
   redsignet: { id: 'redsignet', name: 'Red Claw Signet', kind: 'quest', icon: '💠', desc: "Skarn's seal. Orcs obey whoever bears it." },
   hrolvatoken: { id: 'hrolvatoken', name: 'Stonehorn Token', kind: 'quest', icon: '🐂', desc: 'A carved horn tip. Proof of friendship with the herd.' },
+  starcompass: { id: 'starcompass', name: 'Starglass Compass', kind: 'quest', icon: '🧭', desc: "Kestra's mother's compass. The needle points at something that isn't north." },
+  starshard: { id: 'starshard', name: 'Star-Shard', kind: 'quest', icon: '💎', desc: 'A splinter of the fallen star from Starfall Meadow. Warm, and faintly humming.' },
+  skyheart: { id: 'skyheart', name: 'Sky-Iron Heart', kind: 'quest', icon: '🔮', desc: 'A fist-sized core of blue metal the goblins pried out of something. It beats.' },
   dragonegg: { id: 'dragonegg', name: "Cindermaw's Egg", kind: 'quest', icon: '🥚', desc: 'Warm as a hearthstone. Something inside is moving.' },
   oilflask: { id: 'oilflask', name: 'Cultist Oil Flask', kind: 'quest', icon: '🛢️', desc: 'Lamp oil stamped with a flame sigil. Proof the fires were set.' },
   superiorpotion: { id: 'superiorpotion', name: 'Potion of Superior Healing', kind: 'potion', heal: '8d4+8', combat: true, value: 450, icon: '🍷', desc: 'Restores 8d4+8 HP.' },
@@ -242,6 +246,9 @@ export const MONSTERS: Record<string, MonsterDef> = {
   morvaineally: { id: 'morvaineally', name: 'Morvaine (penitent)', art: 'npc_morvaine_penitent', ac: 15, hp: 50, cr: '5', xp: 0, scores: S(9, 14, 12, 18, 12, 15), attacks: [{ name: 'Grave Bolt', bonus: 7, dice: '3d8', type: 'necrotic' }], humanoid: true, srd: true, desc: 'SRD Mage, fighting to undo what he began.' },
   silverguard: { id: 'silverguard', name: 'Silver Guard', art: 'foe_silverguard', ac: 17, hp: 40, cr: '3', xp: 0, scores: S(16, 13, 14, 10, 11, 10), attacks: [{ name: 'Longsword', bonus: 5, dice: '1d8+3', type: 'slashing' }], multi: 2, humanoid: true, srd: true, desc: 'SRD Veteran. Elven city guard, fighting beside you.' },
   // Missions (SRD stat blocks)
+  hobgoblin: { id: 'hobgoblin', name: 'Rustgut Hobgoblin', art: 'foe_hobgoblin', ac: 18, hp: 11, cr: '1/2', xp: 100, scores: S(13, 12, 12, 10, 10, 9), attacks: [{ name: 'Longsword', bonus: 3, dice: '1d8+1', type: 'slashing' }, { name: 'Longbow', bonus: 3, dice: '1d8+1', type: 'piercing' }], humanoid: true, srd: true, desc: 'SRD Hobgoblin. Drilled, armored, mean.' },
+  kragg: { id: 'kragg', name: 'Kragg Hollowjaw', art: 'foe_kragg', ac: 16, hp: 52, cr: '2', xp: 450, scores: S(17, 14, 14, 9, 11, 11), attacks: [{ name: 'Morningstar', bonus: 5, dice: '2d8+3', type: 'piercing' }, { name: 'Javelin', bonus: 5, dice: '1d6+3', type: 'piercing' }], humanoid: true, srd: true, desc: 'SRD Bugbear, as a chieftain with more hit points. Chief of the Rustgut goblins.' },
+  hullwarden: { id: 'hullwarden', name: 'Hullwarden', art: 'foe_hullwarden', ac: 17, hp: 33, cr: '1', xp: 200, scores: S(14, 11, 13, 1, 3, 1), attacks: [{ name: 'Slam', bonus: 4, dice: '1d6+2', type: 'bludgeoning' }], multi: 2, immune: ['poison', 'psychic'], srd: true, desc: 'SRD Animated Armor, built into the ship as a guardian.' },
   bandit: { id: 'bandit', name: 'Road Bandit', art: 'foe_bandit', ac: 12, hp: 11, cr: '1/8', xp: 25, scores: S(11, 12, 12, 10, 10, 10), attacks: [{ name: 'Scimitar', bonus: 3, dice: '1d6+1', type: 'slashing' }, { name: 'Light Crossbow', bonus: 3, dice: '1d8+1', type: 'piercing' }], humanoid: true, srd: true, desc: 'SRD Bandit.' },
   thug: { id: 'thug', name: 'Bandit Thug', art: 'foe_thug', ac: 11, hp: 32, cr: '1/2', xp: 100, scores: S(15, 11, 14, 10, 10, 11), attacks: [{ name: 'Mace', bonus: 4, dice: '1d6+2', type: 'bludgeoning' }], multi: 2, special: ['pack'], humanoid: true, srd: true, desc: 'SRD Thug.' },
   banditcaptain: { id: 'banditcaptain', name: 'Bandit Captain', art: 'foe_banditcaptain', ac: 15, hp: 65, cr: '2', xp: 450, scores: S(15, 16, 14, 14, 11, 14), attacks: [{ name: 'Scimitar', bonus: 5, dice: '1d6+3', type: 'slashing' }, { name: 'Dagger', bonus: 5, dice: '1d4+3', type: 'piercing' }], multi: 3, humanoid: true, srd: true, desc: 'SRD Bandit Captain.' },

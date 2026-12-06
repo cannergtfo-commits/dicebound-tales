@@ -7,6 +7,7 @@ export const gloamwood: Adventure = {
   blurb: 'Briars strangle the farms, the wolves weep green tears, and a boy is missing. Something under the Hollow Heart is hungry.',
   cover: 'scene_gloamwood',
   minLevel: 1,
+  levelHint: 'Lv 1–3',
   start: 'a1_start',
   nodes: [
     {

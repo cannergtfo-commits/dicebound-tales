@@ -610,7 +610,7 @@ export function endPlayerTurn(s: GameState, ev: FxEvent[]) { if (!isPlayerTurn(s
 export function foeName(u?: CombatantRef): string { return u ? 'the ' + u.name.replace(/ \d+$/, '').toLowerCase() : 'the enemy'; }
 const KIND: Record<string, string> = {
   skeleton: 'undead', zombie: 'undead', ghoul: 'undead', barrowknight: 'undead', wight: 'undead', morvaine: 'undead', morvaineally: 'undead',
-  goblin: 'goblin', goblinboss: 'goblin', warrengoblin: 'goblin', goblinsneak: 'goblin', snivvik: 'goblin', grizzik: 'goblin', kobold: 'goblin', wingedkobold: 'goblin',
+  goblin: 'goblin', goblinboss: 'goblin', hobgoblin: 'goblin', bugbear: 'goblin', kragg: 'goblin', warrengoblin: 'goblin', goblinsneak: 'goblin', snivvik: 'goblin', grizzik: 'goblin', kobold: 'goblin', wingedkobold: 'goblin',
   orc: 'orc', orcally: 'orc', warchief: 'orc', orcraider: 'orc', ghorza: 'orc',
   wolf: 'beast', worg: 'beast', direwolf: 'beast', spider: 'beast', owlbear: 'beast',
   ogre: 'giant', troll: 'giant', hillgiant: 'giant', minotaur: 'giant', minotaurally: 'giant',

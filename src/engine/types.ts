@@ -52,6 +52,7 @@ export type Cond = {
   counter?: { key: string; lt?: number; gte?: number };
   gold?: number; minLevel?: number; skill?: Skill;
   ability?: { a: Ability; gte: number }; // hero ability score
+  ship?: ShipStatus; // the persisted star-ship (see engine/ship.ts) has this status
   all?: Cond[]; any?: Cond[]; not?: Cond;
 };
 
@@ -66,6 +67,8 @@ export type Effect = {
   attitude?: { npc: string; n: number };
   world?: { key: string; val: string };
   inc?: string; // counter +1
+  add?: { key: string; n: number }; // counter += n (may be negative; never below 0)
+  ship?: { status: ShipStatus; outcome: string }; // record the star-ship for later tales (engine/ship.ts)
   join?: string; leave?: string;
   condition?: ConditionId;
   rest?: 'short' | 'long';
@@ -104,7 +107,7 @@ export interface Encounter {
   boss?: boolean;
 }
 
-export interface Ending { id: string; title: string; tone: 'triumph' | 'good' | 'bitter' | 'dark' | 'defeat'; }
+export interface Ending { id: string; title: string; tone: 'triumph' | 'good' | 'bitter' | 'dark' | 'defeat'; /** a 'to be continued' stop: no Redo reward, not counted as a finished tale */ cliffhanger?: boolean }
 
 export interface Banter { who: string; text: string; if?: Cond }
 
@@ -136,6 +139,10 @@ export interface Adventure {
   /** a visible day/doom counter */
   clock?: { key: string; label: string; max: number; stages: { at: number; text: string }[] };
   mission?: MissionMeta;
+  /** shown on the tale card, e.g. 'Lv 2–4' */
+  levelHint?: string;
+  /** the tale is locked until this holds */
+  requires?: { if: Cond; hint: string };
 }
 
 export interface MissionMeta {
@@ -216,6 +223,18 @@ export interface GameState {
   redoPoint?: { snap: string; label: string; at: number; restored?: boolean }; // restored: we're standing on this point after a rewind
   /** Set when the hero has died; the UI shows the death screen until a Redo or the archive. */
   dead?: DeathInfo;
+  /** The star-ship from 'The Sleeping Star', kept for the planet tales. */
+  ship?: ShipState;
+}
+
+export type ShipStatus = 'launched' | 'stranded' | 'lost';
+export interface ShipState {
+  name: string; status: ShipStatus; outcome: string;
+  hull: number; power: number;
+  supplies: { food: number; parts: number; potions: number; gold: number };
+  crew: string[]; // display names of everyone aboard (companions and hired hands)
+  companions: string[]; // companion ids aboard
+  at: number;
 }
 
 export interface DeathInfo { cause: string; place: string; tale: string; taleId: string; node: string; at: number; mission: boolean }

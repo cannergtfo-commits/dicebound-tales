@@ -1,6 +1,7 @@
 import type { GameState, StoryNode } from '../engine/types';
 import { companionsSummary } from '../engine/story';
 import { adventure } from '../engine/story';
+import { shipLines } from '../engine/ship';
 
 const WORLD: Record<string, Record<string, [string, string]>> = {
   gloamwood: { healed: ['🌿', 'The Gloamwood is healed'], bound: ['⛓', 'The Gloamwood is bound by a bargain'], wild: ['🌑', 'The Gloamwood is still hungry'], burned: ['🔥', 'The Gloamwood burned'] },
@@ -9,6 +10,7 @@ const WORLD: Record<string, Record<string, [string, string]>> = {
   stonehorn: { allied: ['🐂', 'Stonehorn herd allied'], hostile: ['🐂', 'Stonehorn herd hostile'] },
   dragon: { ally: ['🐉', 'Cindermaw is an ally'], truce: ['🐉', 'Truce with Cindermaw'], slain: ['🗡', 'Cindermaw slain'], tribute: ['💰', 'Tribute paid to Cindermaw'], leashed: ['⛓', 'Cindermaw leashed'], raging: ['🔥', 'Cindermaw rages on'] },
   ilsavel: { saved: ['🌊', 'Ilsavel saved in silence'], redeemed: ['🕯', 'Ilsavel saved; its lord redeemed'], justice: ['⚖', 'Ilsavel saved by stern justice'], defended: ['🛡', 'Ilsavel held its gates'], puppet: ['🎭', 'A goblin rules Ilsavel'], burned: ['🔥', 'Ilsavel was sacked'], exiled: ['⛓', 'You are exiled from Ilsavel'], fallen: ['💀', 'You fell in Ilsavel'] },
+  ship: { launched: ['🚀', 'The Lantern flies'], stranded: ['🌲', 'The Lantern sleeps in the Hushwood'], lost: ['🔥', 'The Lantern was lost'] },
   morvaine: { imprisoned: ['🔒', 'Morvaine imprisoned'], redeemed: ['🕯', 'Morvaine tends the graves'], executed: ['⚖', 'Morvaine executed'], fled: ['🌫', 'Morvaine vanished'], regent: ['👑', 'Morvaine rules as regent'] },
 };
 export function worldLines(s: GameState): [string, string][] {
@@ -50,6 +52,7 @@ export function EndingCard({ s, node, onNext, onTitle }: { s: GameState; node: S
       <p className="small">{a.title} · one of {total} endings</p>
       {newConseq.length > 0 && (<><h4>What your choices did</h4><ul className="conseq">{newConseq.slice(-12).map((c, i) => <li key={i}>{c}</li>)}</ul></>)}
       {Object.keys(s.world).length > 0 && (<><h4>The state of Thalorin</h4><ul className="conseq world">{worldLines(s).map(([i, t]) => <li key={t}>{i} {t}</li>)}</ul></>)}
+      {s.ship && (a.id === 'lostship' || a.id === 'starward') && (<><h4>The ship</h4><ul className="conseq">{shipLines(s).map((l) => <li key={l}>{l}</li>)}</ul></>)}
       {comps.length > 0 && (<><h4>Companions</h4><ul className="conseq">{comps.map((c) => <li key={c}>{c}</li>)}</ul></>)}
       <div className="ending-buttons">
         <button className="btn primary" onClick={onNext}>Back to Hero Profile ›</button>

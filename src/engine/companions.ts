@@ -107,6 +107,18 @@ export const COMPANIONS: Record<string, CompanionDef> = {
     combatLines: ['Behind you. No, the other behind.', 'Shh.', 'Too slow, darling.', 'That was a secret.'],
     downLine: 'Well... this... was not in the plan...',
   },
+  kestra: {
+    id: 'kestra', name: 'Kestra Thornvale', title: 'Wood-elf huntress of the Hushwood', race: 'elf', cls: 'ranger', portrait: 'comp_kestra', weapon: 'starbow',
+    base: S(12, 17, 14, 11, 15, 11), personality: 'Proud, prickly and blunt, twenty-four and sick of being called young. Warms up slowly and denies every second of it.',
+    likes: 'Competence, honesty, people who keep their word, the forest left whole.', dislikes: 'Flattery, liars, cruelty, being rescued, anyone who calls her cute.',
+    quest: 'Take back her mother\'s Starglass Compass from the Rustgut goblins, and find the sleeping star it points to.',
+    joinLine: "D-don't misunderstand. I'm only coming because you'd get yourself killed without me. That's all. Hmph.",
+    leaveLine: 'I knew it. You are exactly like the rest of them. Do not follow me.',
+    lowApproval: 'Kestra has stopped insulting you. Somehow that is worse.',
+    highApproval: 'Kestra left a fletched arrow by your bedroll with your initial carved on it. She says it was an accident.',
+    combatLines: ['Hmph. Too easy.', "Out of my line, idiot!", "I wasn't worried. Shut up.", 'Stay behind me. Not because I care!'],
+    downLine: "Don't... you dare... look at me like that...",
+  },
 };
 
 export function buildCompanion(id: string, level: number): Character {

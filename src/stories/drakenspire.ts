@@ -13,6 +13,7 @@ export const drakenspire: Adventure = {
   blurb: 'A dragon is burning the farms of Emberhollow, and nobody knows why. Climb the smoking mountain, and find out who lit the match.',
   cover: 'scene_drakenspire',
   minLevel: 4,
+  levelHint: 'Lv 4–6',
   start: 'a3_intro',
   nodes: [
     {

@@ -6,6 +6,7 @@ import { levelForXp, levelUp, longRest, shortRest } from './rules';
 import { roll } from './dice';
 import { dmLine } from '../dm/dm';
 import type { Ability } from './types';
+import { shipFromTale } from './ship';
 
 export const MAX_PARTY = 3;
 
@@ -66,6 +67,7 @@ export function evalCond(s: GameState, c?: Cond): boolean {
   if (c.minLevel !== undefined && s.hero.level < c.minLevel) return false;
   if (c.skill && !s.hero.skills.includes(c.skill)) return false;
   if (c.ability && s.hero.scores[c.ability.a] < c.ability.gte) return false;
+  if (c.ship && s.ship?.status !== c.ship) return false;
   if (c.all && !c.all.every((x) => evalCond(s, x))) return false;
   if (c.any && !c.any.some((x) => evalCond(s, x))) return false;
   if (c.not && evalCond(s, c.not)) return false;
@@ -193,6 +195,8 @@ export function applyEffects(s: GameState, effects: Effect[] | undefined, ev: Fx
     }
     if (e.world) { s.world[e.world.key] = e.world.val; }
     if (e.inc) s.counters[e.inc] = (s.counters[e.inc] ?? 0) + 1;
+    if (e.add) s.counters[e.add.key] = Math.max(0, (s.counters[e.add.key] ?? 0) + e.add.n);
+    if (e.ship) { s.ship = shipFromTale(s, e.ship.status, e.ship.outcome); s.world.ship = e.ship.status; log(s, `The ship: ${e.ship.status}.`, 'system'); }
     if (e.join) joinCompanion(s, e.join, ev);
     if (e.leave) leaveCompanion(s, e.leave, ev, false);
     if (e.condition) { s.hero.conditions.push({ id: e.condition, rounds: 3 }); ev.push({ type: 'toast', text: `Condition: ${e.condition}`, kind: 'cond' }); }
